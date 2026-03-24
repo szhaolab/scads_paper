@@ -1,0 +1,828 @@
+---
+title: "Hematopoieisis traits 2"
+author: "LY"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(dplyr)
+library(purrr)
+library(tidyr)
+library(ggplot2)
+library(patchwork)
+library(tibble)
+```
+
+# Compile results from all traits 
+
+```{r}
+# List of UMAP data frames 
+files <- c( "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_asthma_gc/asthma_umap_df.rds",
+            "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_T1D_gc/T1D_umap_df.rds",
+            "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_HypoThy_gc/HypoThy_umap_df.rds",
+            "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_ra2_gc/ra2_umap_df.rds",
+            "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_pbc_gc/pbc_umap_df.rds",
+           "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_sle_gc/sle_umap_df.rds",
+           "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_eczema_gc/eczema_umap_df.rds",
+           "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc/IBD_umap_df.rds")
+
+get_trait <- function(path) {
+  gsub("_umap_df.rds", "", basename(path))
+}
+
+all_traits <- map_df(files, function(f) {
+  df <- readRDS(f)
+  trait <- get_trait(f)
+
+  df %>%
+    dplyr::select(BioClassification, sig_cs, TotalReads) %>%
+    mutate(trait = trait)
+})
+
+all_traits$trait_label <- dplyr::recode(
+  all_traits$trait,
+  "HypoThy" = "HTD",
+  "pbc"     = "PBC",
+  "ra2"     = "RA",
+  "sle"     = "SLE"
+)
+saveRDS(all_traits, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/all_traits.rds")
+```
+
+```{r eval=F, include=F, echo=F}
+library(viridis)
+library(ComplexHeatmap)
+
+summary_df <- all_traits %>% 
+  group_by(BioClassification, trait_label) %>% 
+  summarise(mean_sig_cs = mean(sig_cs, na.rm = TRUE), .groups = "drop") %>% 
+  pivot_wider(names_from = trait_label, values_from = mean_sig_cs)
+
+mat <- as.matrix(summary_df[,-1])
+rownames(mat) <- summary_df$BioClassification
+
+Heatmap(
+  mat,
+  name = "mean sig_cs",
+  cluster_rows = TRUE,
+  cluster_columns = TRUE,
+  column_title = "Traits",
+  row_title = "Cell Types",
+  col = viridis(100)   
+)
+
+```
+
+## Summary statistics 
+
+We summarize the cell scores (FDR < 0.05) for every trait per cell type using mean CS and CS heterogeneity (SD, IQR, MAD, Range)
+
+```{r}
+summary_df <- all_traits %>%
+  group_by(BioClassification, trait_label) %>%
+  summarise(
+    mean  = mean(sig_cs, na.rm = TRUE),
+    sd    = sd(sig_cs, na.rm = TRUE),
+    iqr   = IQR(sig_cs, na.rm = TRUE),
+    mad   = mad(sig_cs, na.rm = TRUE),
+    range = max(sig_cs, na.rm = TRUE) - min(sig_cs, na.rm = TRUE),
+    cv = sd(sig_cs, na.rm = TRUE) / mean(sig_cs, na.rm = TRUE),
+    Q1 = quantile(sig_cs, 0.25, na.rm = TRUE),
+    Q3 = quantile(sig_cs, 0.75, na.rm = TRUE), 
+    sum_Q1_Q3 = Q1 + Q3,
+    qcd = IQR(sig_cs, na.rm = TRUE) / sum_Q1_Q3,
+    p5 = quantile(sig_cs, probs = 0.05, na.rm = TRUE),
+    p95 = quantile(sig_cs, probs = 0.95, na.rm = TRUE),
+    iqr2 = p95 - p5,
+    sum_p5_p95 = p5 + p95,
+    qcd2 = iqr2 / sum_p5_p95,
+    iqr2_adj = iqr2 / mean(sig_cs, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+
+mean_mat  <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, mean)  %>% 
+  pivot_wider(names_from = trait_label, values_from = mean) %>% as.data.frame()
+
+sd_mat    <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, sd) %>%
+  pivot_wider(names_from = trait_label, values_from = sd) %>% as.data.frame()
+
+iqr_mat   <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, iqr)   %>%
+  pivot_wider(names_from = trait_label, values_from = iqr) %>% as.data.frame()
+
+mad_mat   <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, mad)   %>%
+  pivot_wider(names_from = trait_label, values_from = mad) %>% as.data.frame()
+
+range_mat <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, range) %>%
+  pivot_wider(names_from = trait_label, values_from = range) %>% as.data.frame()
+
+cv_mat <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, cv) %>%
+  pivot_wider(names_from = trait_label, values_from = cv) %>% as.data.frame()
+
+qcd_mat <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, qcd) %>%
+  pivot_wider(names_from = trait_label, values_from = qcd) %>% as.data.frame()
+
+iqr2_mat   <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, iqr2)   %>%
+  pivot_wider(names_from = trait_label, values_from = iqr2) %>% as.data.frame()
+
+qcd2_mat <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, qcd2) %>%
+  pivot_wider(names_from = trait_label, values_from = qcd2) %>% as.data.frame()
+
+iqr2_adj_mat   <- summary_df %>% 
+  dplyr::select(BioClassification, trait_label, iqr2_adj)   %>%
+  pivot_wider(names_from = trait_label, values_from = iqr2_adj) %>% as.data.frame()
+
+```
+
+```{r}
+library(ComplexHeatmap)
+library(viridis)
+
+plot_heatmap <- function(mat_df, title) {
+  mat <- as.matrix(mat_df[,-1])
+  rownames(mat) <- mat_df$BioClassification
+
+  Heatmap(
+    mat,
+    name = title,
+    cluster_rows = FALSE,
+    cluster_columns = TRUE,
+    col = viridis(100),
+    column_title = title,
+    row_title = "Cell Types"
+  )
+}
+
+# Example
+plot_heatmap(mean_mat, "Mean of sig_cs")
+plot_heatmap(cv_mat, "Coefficient of variation (CV) of sig_cs")
+plot_heatmap(qcd_mat, "Quartile Coefficient of Dispersion (QCD) of sig_cs")
+plot_heatmap(sd_mat, "SD of sig_cs")
+plot_heatmap(iqr_mat, "IQR of sig_cs")
+plot_heatmap(mad_mat, "MAD of sig_cs")
+plot_heatmap(range_mat, "Range of sig_cs")
+plot_heatmap(iqr2_mat, "IQR (p95 - p5) of sig_cs")
+plot_heatmap(qcd2_mat, "QCD ((p95 - p5) / sum_p5_p95) of sig_cs")
+plot_heatmap(iqr2_adj_mat, "IQR (p95 - p5)/ mean of sig_cs")
+
+order <- c("BioClassification", "RA", "SLE", "HTD", "IBD", "PBC", "T1D", "eczema", "asthma")
+plot_heatmap(iqr2_mat[,order], "IQR (p95 - p5) of sig_cs ordered by mean")
+
+# pdf(file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/sig_cs_mean_heatmap_CTsorted.pdf", width = 5, height = 5)
+# pdf(file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/sig_cs_mean_heatmap_CTsorted2.pdf", width = 4.5, height = 5)
+# plot_heatmap(mean_mat, "Mean")
+# dev.off()
+
+# pdf(file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/sig_cs_mad_heatmap.pdf", width = 5, height = 5)
+# plot_heatmap(mad_mat, "MAD of sig_cs")
+# dev.off()
+
+```
+
+```{r}
+library(circlize)
+
+plot_heatmap2 <- function(mat_df, title) {
+  mat <- as.matrix(mat_df[,-1])
+  rownames(mat) <- mat_df$BioClassification
+  
+  col_fun <- colorRamp2(
+    breaks = c(0, 0.2, max(mat, na.rm = TRUE)),
+    colors = viridis(3)   # 3 evenly spaced viridis colors
+  )
+
+  Heatmap(
+    mat,
+    name = title,
+    cluster_rows = TRUE,
+    cluster_columns = TRUE,
+    # col = viridis(5),
+    col = col_fun,
+    column_title = title,
+    row_title = "Cell Types"
+  )
+}
+plot_heatmap2(cv_mat, "Coefficient of variation (CV) of sig_cs")
+plot_heatmap2(qcd2_mat, "QCD ((p95 - p5) / sum_p5_p95) of sig_cs")
+```
+
+```{r}
+library(circlize)
+
+plot_heatmap3 <- function(mat_df, title) {
+  mat <- as.matrix(mat_df[,-1])
+  rownames(mat) <- mat_df$BioClassification
+  
+  col_fun <- colorRamp2(
+    breaks = c(0, 5, max(mat, na.rm = TRUE)),
+    colors = viridis(3)   # 3 evenly spaced viridis colors
+  )
+
+  Heatmap(
+    mat,
+    name = title,
+    cluster_rows = FALSE,
+    cluster_columns = FALSE,
+    # col = viridis(5),
+    col = col_fun,
+    column_title = title,
+    row_title = "Cell Types"
+  )
+}
+
+# pdf(file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/sig_cs_iqr2_heatmap.pdf", width = 5, height = 5)
+order <- c("BioClassification", "RA", "SLE", "HTD", "IBD", "PBC", "T1D", "eczema", "asthma")
+plot_heatmap3(iqr2_mat[,order], "IQR (p95 - p5)")
+# dev.off()
+```
+
+
+
+## Summary statistics accounting for read depth per cell
+
+We summarize the cell scores (FDR < 0.05) for every trait per cell type using mean CS and CS heterogeneity (SD, IQR, MAD, Range) but consider accounting by total cell count for the SD/IQR/MAD/range statistics 
+
+```{r}
+library(modelr)
+
+summary_df <- all_traits %>%
+  group_by(BioClassification, trait) %>%
+  do(
+    add_residuals(., lm(sig_cs ~ TotalReads, data = .))
+  ) %>%
+  ungroup() %>%
+  group_by(BioClassification, trait) %>%
+  summarise(
+    mean  = mean(sig_cs, na.rm = TRUE),
+    sd    = sd(resid, na.rm = TRUE),
+    iqr   = IQR(resid, na.rm = TRUE),
+    mad   = mad(resid, na.rm = TRUE),
+    range = max(resid, na.rm = TRUE) - min(resid, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+
+mean_mat  <- summary_df %>% 
+  dplyr::select(BioClassification, trait, mean)  %>% 
+  tidyr::pivot_wider(names_from = trait, values_from = mean) %>% 
+  as.data.frame()
+
+sd_mat    <- summary_df %>% 
+  dplyr::select(BioClassification, trait, sd) %>%
+  tidyr::pivot_wider(names_from = trait, values_from = sd) %>%
+  as.data.frame()
+
+iqr_mat   <- summary_df %>% 
+  dplyr::select(BioClassification, trait, iqr)   %>%
+  tidyr::pivot_wider(names_from = trait, values_from = iqr) %>%
+  as.data.frame()
+
+mad_mat   <- summary_df %>% 
+  dplyr::select(BioClassification, trait, mad)   %>%
+  tidyr::pivot_wider(names_from = trait, values_from = mad) %>%
+  as.data.frame()
+
+range_mat <- summary_df %>% 
+  dplyr::select(BioClassification, trait, range) %>%
+  tidyr::pivot_wider(names_from = trait, values_from = range) %>%
+  as.data.frame()
+
+
+# Example
+plot_heatmap(sd_mat, "SD of sig_cs (normalized)")
+plot_heatmap(iqr_mat, "IQR of sig_cs (normalized)")
+plot_heatmap(mad_mat, "MAD of sig_cs (normalized)")
+plot_heatmap(range_mat, "Range of sig_cs (normalized)")
+plot_heatmap(mean_mat, "Mean sig_cs")
+```
+
+## Plot SCADS score for all cell types of every trait (including IBD)
+
+All cell types 
+
+```{r}
+library(dplyr)
+library(purrr)
+library(tidyr)
+
+get_trait <- function(path) {
+  gsub("_umap_df.rds", "", basename(path))
+}
+
+all_traits_long <- map_df(files, function(f) {
+  df <- readRDS(f)
+  trait <- get_trait(f)
+
+  df %>%
+    tibble::rownames_to_column("CellID") %>%   # <-- key step
+    dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %>%
+    mutate(trait = trait)
+})
+
+all_traits_long$trait_label <- dplyr::recode(
+  all_traits_long$trait,
+  "HypoThy" = "HTD",
+  "pbc"     = "PBC",
+  "ra2"     = "RA",
+  "sle"     = "SLE"
+)
+
+all_traits_wide <- all_traits_long %>%
+  mutate(trait_col = paste0(trait_label, "_sig_cs")) %>%
+  dplyr::select(-c(trait,trait_label)) %>%
+  pivot_wider(
+    names_from = trait_col,
+    values_from = sig_cs
+  )
+
+cell_order <- all_traits_wide %>%
+  arrange(BioClassification, CellID) %>%
+  pull(CellID)
+
+plot_df <- all_traits_wide %>%
+  pivot_longer(
+    cols = ends_with("_sig_cs"),
+    names_to = "trait_label",
+    values_to = "sig_cs"
+  ) %>%
+  mutate(
+    trait_label = sub("_sig_cs$", "", trait_label),
+    CellID = factor(CellID, levels = cell_order)
+  )
+
+p1 <- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = BioClassification)) +
+  geom_col() +
+  facet_grid(trait_label ~ ., switch = "y", scales = "free_y") +
+  theme_bw() +
+  theme(
+    strip.placement = "outside",
+    strip.text.y.left = element_text(angle = 0, hjust = 1),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+p1
+
+# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_allCT_plot.pdf", plot=p1, width = 10, height = 10)
+```
+
+###  Sort by cell score (Asthma) for each cell type first and then plot
+
+```{r}
+# need to sort by cell score (Asthma) and cell type first and then plot
+all_traits_wide2 <- all_traits_wide %>% 
+  arrange(BioClassification, asthma_sig_cs)
+
+cell_order2 <- all_traits_wide2 %>%
+  pull(CellID)
+
+order <- c("RA", "SLE", "HTD", "IBD", "PBC", "T1D", "eczema", "asthma")
+plot_df2 <- all_traits_wide2 %>%
+  pivot_longer(
+    cols = ends_with("_sig_cs"),
+    names_to = "trait_label",
+    values_to = "sig_cs"
+  ) %>%
+  mutate(
+    trait = sub("_sig_cs$", "", trait_label),
+    trait = factor(trait, levels = order),
+    CellID = factor(CellID, levels = cell_order2)
+  )
+
+# p2 <- ggplot(plot_df2, aes(x = CellID, y = sig_cs, fill = BioClassification)) +
+#   geom_col() +
+#   facet_grid(trait ~ ., switch = "y", scales = "free_y") +
+#   theme_bw() +
+#   theme(
+#     strip.placement = "outside",
+#     strip.text.y.left = element_text(angle = 0, hjust = 1),
+#     axis.text.x = element_blank(),
+#     axis.ticks.x = element_blank()
+#   )
+# 
+# p2
+```
+
+Use same y-axis scale
+
+```{r}
+# p_bottom <- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = trait)) +
+#   geom_col() +
+#     scale_fill_manual(values = trait_colors) + 
+#   facet_grid(trait ~ ., switch = "y") +
+#   scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, 10)) +
+#   theme_bw() +
+#   theme(
+#     strip.placement = "outside",
+#     strip.text.y.left = element_text(angle = 0, hjust = 1),
+#     axis.text.x = element_blank(),
+#     axis.ticks.x = element_blank(),
+#     axis.title.x = element_blank(),
+#     legend.position = "none"
+#   ) +
+#   labs(y = "sig_cs")
+
+p2 <- ggplot(plot_df2, aes(x = CellID, y = sig_cs, fill = BioClassification)) +
+  geom_col() +
+  # facet_grid(trait ~ ., switch = "y", scales = "free_y") +
+  facet_grid(trait ~ ., switch = "y") +
+  scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, 10)) +
+  theme_bw() +
+  theme(
+    strip.placement = "outside",
+    strip.text.y.left = element_text(angle = 0, hjust = 1),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+p2
+
+# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_allCT_sorted_plot2.pdf", plot=p2, width = 15, height = 10)
+```
+
+
+
+```{r eval=FALSE, include=FALSE, echo=FALSE}
+
+## Plot SCADS score for specific cell type groups of every trait (including IBD)
+
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+library(patchwork)
+library(tibble)
+
+get_trait <- function(path) {
+  gsub("_umap_df.rds", "", basename(path))
+}
+
+plot_trait_panels <- function(files, celltypes_to_include) {
+  
+  # Step 1 — Load all traits (LONG format)
+  all_traits_long <- map_df(files, function(f) {
+    df <- readRDS(f)
+    trait <- get_trait(f)
+    
+    df %>%
+      tibble::rownames_to_column("CellID") %>%
+      dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %>%
+      mutate(trait = trait)
+  })
+  
+  # Step 2 — Filter for selected cell types
+  filtered <- all_traits_long %>%
+    filter(BioClassification %in% celltypes_to_include)
+  
+  # Step 3 — Pivot to WIDE so each row = 1 cell
+  all_traits_wide <- filtered %>%
+    mutate(trait_col = paste0(trait, "_sig_cs")) %>%
+    dplyr::select(-trait) %>%
+    pivot_wider(
+      names_from = trait_col,
+      values_from = sig_cs
+    )
+  
+  # Step 4 — Create cell ordering (by BioClassification then CellID)
+  cell_order <- all_traits_wide %>%
+    arrange(BioClassification, CellID) %>%
+    pull(CellID)
+  
+  # Step 5 — Long format for plotting
+  plot_df <- all_traits_wide %>%
+    pivot_longer(
+      cols = ends_with("_sig_cs"),
+      names_to = "trait",
+      values_to = "sig_cs"
+    ) %>%
+    mutate(
+      trait = sub("_sig_cs$", "", trait),
+      CellID = factor(CellID, levels = cell_order)
+    )
+  
+  # ---- Top panel: cell type color bar ----
+  top_df <- all_traits_wide %>%
+    dplyr::select(CellID, BioClassification) %>%
+    mutate(CellID = factor(CellID, levels = cell_order))
+  
+  p_top <- ggplot(top_df, aes(x = CellID, y = 1, fill = BioClassification)) +
+    geom_col() +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(y = "Cell type") +
+    theme_bw() +
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      panel.grid = element_blank(),
+      legend.position = "top"
+    )
+  
+  # ---- Bottom panels: sig_cs for each trait ----
+  p_bottom <- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = BioClassification)) +
+    geom_col() +
+    facet_grid(trait ~ ., scales = "free_y", switch = "y") +
+    theme_bw() +
+    theme(
+      strip.placement = "outside",
+      strip.text.y.left = element_text(angle = 0, hjust = 1),
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      legend.position = "none"
+    ) +
+    labs(y = "sig_cs")
+  
+  # Combine using patchwork
+  full_plot <- p_top / p_bottom + plot_layout(heights = c(0.15, 0.85))
+  
+  return(full_plot)
+}
+
+```
+
+```{r eval=FALSE, include=FALSE, echo=FALSE}
+# Choose any set of cell types
+celltypes <- c("01_HSC","06_CLP.1","15_CLP.2", "16_Pre.B", "17_B")
+plot_trait_panels(files, celltypes)
+```
+```{r eval=F,include=F}
+plot_trait_panels <- function(files, celltypes_to_include) {
+  
+  # Step 1 — Load all traits (LONG format)
+  all_traits_long <- map_df(files, function(f) {
+    df <- readRDS(f)
+    trait <- get_trait(f)
+    
+    df %>%
+      tibble::rownames_to_column("CellID") %>%
+      dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %>%
+      mutate(trait = trait)
+  })
+  
+  # Step 2 — Filter for selected cell types
+  filtered <- all_traits_long %>%
+    filter(BioClassification %in% celltypes_to_include)
+  
+  # Step 3 — Pivot to WIDE so each row = 1 cell
+  all_traits_wide <- filtered %>%
+    mutate(trait_col = paste0(trait, "_sig_cs")) %>%
+    dplyr::select(-trait) %>%
+    pivot_wider(
+      names_from = trait_col,
+      values_from = sig_cs
+    )
+  
+  # Step 4 — Create cell ordering
+  cell_order <- all_traits_wide %>%
+    arrange(BioClassification, CellID) %>%
+    pull(CellID)
+  
+  # Step 5 — Long format for plotting
+  plot_df <- all_traits_wide %>%
+    pivot_longer(
+      cols = ends_with("_sig_cs"),
+      names_to = "trait",
+      values_to = "sig_cs"
+    ) %>%
+    mutate(
+      trait = sub("_sig_cs$", "", trait),
+      CellID = factor(CellID, levels = cell_order)
+    )
+  
+  # ---- Top panel: cell type color bar ----
+  top_df <- all_traits_wide %>%
+    dplyr::select(CellID, BioClassification) %>%
+    mutate(CellID = factor(CellID, levels = cell_order))
+  
+  p_top <- ggplot(top_df, aes(x = CellID, y = 1, fill = BioClassification)) +
+    geom_col() +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(y = "Cell type") +
+    theme_bw() +
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      panel.grid = element_blank(),
+      legend.position = "top"
+    )
+  
+  # ---- CHANGED: One color per trait ----
+  trait_colors <- RColorBrewer::brewer.pal(
+    n = max(3, length(unique(plot_df$trait))),
+    name = "Set3"
+  )
+  names(trait_colors) <- unique(plot_df$trait)
+  
+  # ---- Bottom panels ----
+  p_bottom <- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = trait)) +
+    geom_col() +
+    facet_grid(trait ~ ., scales = "free_y", switch = "y") +
+    scale_fill_manual(values = trait_colors) +   # <--- KEY CHANGE
+    theme_bw() +
+    theme(
+      strip.placement = "outside",
+      strip.text.y.left = element_text(angle = 0, hjust = 1),
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      legend.position = "none"
+    ) +
+    labs(y = "sig_cs")
+  
+  # Combine
+  full_plot <- p_top / p_bottom + plot_layout(heights = c(0.15, 0.85))
+  
+  return(full_plot)
+}
+
+```
+
+```{r eval=F,include=F}
+### 1) B cells 
+# Choose any set of cell types
+celltypes <- c("01_HSC","06_CLP.1","15_CLP.2", "16_Pre.B", "17_B")
+plot_trait_panels(files, celltypes)
+```
+
+```{r eval=F,include=F}
+### 2) CD4 T cells
+# Choose any set of cell types
+celltypes <- c("20_CD4.N1", "21_CD4.N2", "22_CD4.M")
+plot_trait_panels(files, celltypes)
+```
+
+```{r eval=F,include=F}
+### 3) CD8 T cells 
+# Choose any set of cell types
+celltypes <- c("19_CD8.N", "23_CD8.EM", "24_CD8.CM")
+plot_trait_panels(files, celltypes)
+```
+
+
+```{r eval=F,include=F}
+
+### 4) NK cells 
+# Choose any set of cell types
+celltypes <- c("25_NK")
+plot_trait_panels(files, celltypes)
+```
+
+## Plot SCADS score for specific cell type groups 
+
+*Adjust so the y-axis scales are the same for each trait
+
+```{r}
+plot_trait_panels <- function(files, celltypes_to_include) {
+  
+  # Step 1 — Load all traits (LONG format)
+  all_traits_long <- map_df(files, function(f) {
+    df <- readRDS(f)
+    trait <- get_trait(f)
+    
+    df %>%
+      tibble::rownames_to_column("CellID") %>%
+      dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %>%
+      mutate(trait = trait)
+  })
+  
+  # Step 2 — Filter for selected cell types
+  filtered <- all_traits_long %>%
+    filter(BioClassification %in% celltypes_to_include)
+  
+  # Step 3 — Pivot to WIDE so each row = 1 cell
+  all_traits_wide <- filtered %>%
+    mutate(trait_col = paste0(trait, "_sig_cs")) %>%
+    dplyr::select(-trait) %>%
+    pivot_wider(
+      names_from = trait_col,
+      values_from = sig_cs
+    )
+  
+  # Step 4 — Create cell ordering
+  cell_order <- all_traits_wide %>%
+    arrange(BioClassification, CellID) %>%
+    pull(CellID)
+  
+  # Step 5 — Long format for plotting
+  plot_df <- all_traits_wide %>%
+    pivot_longer(
+      cols = ends_with("_sig_cs"),
+      names_to = "trait",
+      values_to = "sig_cs"
+    ) %>%
+    mutate(
+      trait = sub("_sig_cs$", "", trait),
+      CellID = factor(CellID, levels = cell_order)
+    )
+  
+  # ---- Top panel: cell type color bar ----
+  top_df <- all_traits_wide %>%
+    dplyr::select(CellID, BioClassification) %>%
+    mutate(CellID = factor(CellID, levels = cell_order))
+  
+  p_top <- ggplot(top_df, aes(x = CellID, y = 1, fill = BioClassification)) +
+    geom_col() +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(y = "Cell type") +
+    theme_bw() +
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      panel.grid = element_blank(),
+      legend.position = "top"
+    )
+  
+  # ---- CHANGED: One color per trait ----
+  trait_colors <- RColorBrewer::brewer.pal(
+    n = max(3, length(unique(plot_df$trait))),
+    name = "Set3"
+  )
+  names(trait_colors) <- unique(plot_df$trait)
+  
+  # ---- Bottom panels ----
+  p_bottom <- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = trait)) +
+  geom_col() +
+    scale_fill_manual(values = trait_colors) + 
+  facet_grid(trait ~ ., switch = "y") +
+  scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, 10)) +
+  theme_bw() +
+  theme(
+    strip.placement = "outside",
+    strip.text.y.left = element_text(angle = 0, hjust = 1),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    axis.title.x = element_blank(),
+    legend.position = "none"
+  ) +
+  labs(y = "sig_cs")
+
+  
+  # Combine
+  full_plot <- p_top / p_bottom + plot_layout(heights = c(0.15, 0.85))
+  
+  return(full_plot)
+}
+
+
+```
+
+### 1) B cells 
+
+```{r warning=FALSE}
+# Choose any set of cell types
+celltypes <- c("01_HSC","06_CLP.1","15_CLP.2", "16_Pre.B", "17_B")
+p1 <- plot_trait_panels(files, celltypes)
+p1
+
+# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_B_CTs_plot.pdf", plot=p1, width = 7, height = 5)
+```
+
+
+### 2) CD4 T cells
+
+```{r}
+# Choose any set of cell types
+celltypes <- c("20_CD4.N1", "21_CD4.N2", "22_CD4.M")
+p1 <- plot_trait_panels(files, celltypes)
+p1
+
+# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_CD4_CTs_plot.pdf", plot=p1, width = 6, height = 4)
+```
+
+
+### 3) CD8 T cells 
+
+```{r}
+# Choose any set of cell types
+celltypes <- c("19_CD8.N", "23_CD8.EM", "24_CD8.CM")
+p1 <- plot_trait_panels(files, celltypes)
+p1
+
+# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_CD8_CTs_plot.pdf", plot=p1, width = 6, height = 4)
+```
+
+### 4) NK cells 
+
+```{r}
+# Choose any set of cell types
+celltypes <- c("25_NK")
+p1 <- plot_trait_panels(files, celltypes)
+p1
+
+# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_NK_CTs_plot.pdf", plot=p1, width = 6, height = 5)
+```
+
+

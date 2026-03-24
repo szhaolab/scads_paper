@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="LY" />
+
+<meta name="date" content="2025-12-01" />
+
+<title>Hematopoieisis traits 2</title>
+
+<script src="site_libs/header-attrs-2.24/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">SCSviaTM</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Hematopoieisis traits 2</h1>
+<h4 class="author">LY</h4>
+<h4 class="date">2025-12-01</h4>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2025-12-01
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 1
+</p>
+<p>
+<strong>Knit directory:</strong> <code>SCSviaTM/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.0). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguptodate"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20240802code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20240802)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20240802code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20240802)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongabsolute">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>File paths:</strong> absolute </a>
+</p>
+</div>
+<div id="strongFilepathsstrongabsolute" class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Using absolute paths to the files within your workflowr project makes it
+difficult for you and others to run your code on a different machine.
+Change the absolute path(s) below to the suggested relative path(s) to
+make your code more reproducible.
+</p>
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th style="text-align:left;">
+absolute
+</th>
+<th style="text-align:left;">
+relative
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_asthma_gc/asthma_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_asthma_gc/asthma_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_T1D_gc/T1D_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_T1D_gc/T1D_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_HypoThy_gc/HypoThy_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_HypoThy_gc/HypoThy_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_ra2_gc/ra2_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_ra2_gc/ra2_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_pbc_gc/pbc_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_pbc_gc/pbc_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_sle_gc/sle_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_sle_gc/sle_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_eczema_gc/eczema_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20251030_eczema_gc/eczema_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc/IBD_umap_df.rds
+</td>
+<td style="text-align:left;">
+analysis/part1/scads_20250617_hg19_fdr_gc/IBD_umap_df.rds
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/sig_cs_mean_heatmap.pdf
+</td>
+<td style="text-align:left;">
+analysis/Hema_traits/sig_cs_mean_heatmap.pdf
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_allCT_plot.pdf
+</td>
+<td style="text-align:left;">
+analysis/Hema_traits/Hema_traits_allCT_plot.pdf
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_B_CTs_plot.pdf
+</td>
+<td style="text-align:left;">
+analysis/Hema_traits/Hema_traits_B_CTs_plot.pdf
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_CD4_CTs_plot.pdf
+</td>
+<td style="text-align:left;">
+analysis/Hema_traits/Hema_traits_CD4_CTs_plot.pdf
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_CD8_CTs_plot.pdf
+</td>
+<td style="text-align:left;">
+analysis/Hema_traits/Hema_traits_CD8_CTs_plot.pdf
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_NK_CTs_plot.pdf
+</td>
+<td style="text-align:left;">
+analysis/Hema_traits/Hema_traits_NK_CTs_plot.pdf
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabSCSviaTMtree807855e9845eebe1b9bb2c1b3f7e60073c7c1b20targetblank807855ea">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/szhaolab/SCSviaTM/tree/807855e9845eebe1b9bb2c1b3f7e60073c7c1b20" target="_blank">807855e</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabSCSviaTMtree807855e9845eebe1b9bb2c1b3f7e60073c7c1b20targetblank807855ea"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/szhaolab/SCSviaTM/tree/807855e9845eebe1b9bb2c1b3f7e60073c7c1b20" target="_blank">807855e</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    analysis/.DS_Store
+    Ignored:    analysis/.Rhistory
+    Ignored:    code/.DS_Store
+    Ignored:    code/workflow3/.DS_Store
+    Ignored:    code/workflow3/log/
+    Ignored:    data/.DS_Store
+
+Untracked files:
+    Untracked:  Rplot.png
+    Untracked:  VennDiagram.2025-09-16_11-38-04.938506.log
+    Untracked:  VennDiagram.2025-09-22_10-08-27.299709.log
+    Untracked:  VennDiagram.2025-09-22_12-24-22.548711.log
+    Untracked:  VennDiagram.2025-09-22_13-11-58.77913.log
+    Untracked:  VennDiagram.2025-09-22_14-25-28.177886.log
+    Untracked:  VennDiagram.2025-09-23_13-46-45.07364.log
+    Untracked:  VennDiagram.2025-10-12_23-59-59.816395.log
+    Untracked:  VennDiagram.2025-10-13_00-06-51.19528.log
+    Untracked:  VennDiagram.2025-10-13_00-40-01.092894.log
+    Untracked:  VennDiagram.2025-10-15_15-01-17.372085.log
+    Untracked:  analysis/CRISPRi_experiment1c.Rmd
+    Untracked:  analysis/Catlas_data2.Rmd
+    Untracked:  analysis/Fontan_liver_data.Rmd
+    Untracked:  analysis/GBC_data.Rmd
+    Untracked:  analysis/Hema_traits/
+    Untracked:  analysis/Hickey_data.Rmd
+    Untracked:  analysis/Liu_kidney_data3.Rmd
+    Untracked:  analysis/SCAVENGE/
+    Untracked:  analysis/Salas_kidney_data2.Rmd
+    Untracked:  analysis/UMAP_by_celltype_cs.pdf
+    Untracked:  analysis/VennDiagram.2025-09-16_11-38-33.347229.log
+    Untracked:  analysis/Y_sim1/
+    Untracked:  analysis/Y_sim2/
+    Untracked:  analysis/abstract_250516.Rmd
+    Untracked:  analysis/abstract_p1_r2b_analysis3.knit.md
+    Untracked:  analysis/abstract_p1_r2b_analysis4b.Rmd
+    Untracked:  analysis/abstract_p2_check.Rmd
+    Untracked:  analysis/abstract_p2_r2_analysis2.Rmd
+    Untracked:  analysis/abstract_p2b_r2.Rmd
+    Untracked:  analysis/abstract_p2c_r2.Rmd
+    Untracked:  analysis/abstract_p4_r3.Rmd
+    Untracked:  analysis/abstract_p6_r2_bad.Rmd
+    Untracked:  analysis/abstract_p6b_r2.Rmd
+    Untracked:  analysis/abstract_p7_r2b_bad.Rmd
+    Untracked:  analysis/analysis_pipeline.Rmd
+    Untracked:  analysis/archive/
+    Untracked:  analysis/ash/
+    Untracked:  analysis/fastTopics/
+    Untracked:  analysis/gbcd.Rmd
+    Untracked:  analysis/null_simulation2.Rmd
+    Untracked:  analysis/p1.2_method.Rmd
+    Untracked:  analysis/p1_method_old.Rmd
+    Untracked:  analysis/part1/
+    Untracked:  analysis/pbmc/
+    Untracked:  analysis/scads_check.Rmd
+    Untracked:  analysis/scads_cs_approx.Rmd
+    Untracked:  analysis/scads_output_template.Rmd
+    Untracked:  analysis/scads_p1a_v2.Rmd
+    Untracked:  analysis/scads_p1c3.Rmd
+    Untracked:  analysis/scads_p2b5.Rmd
+    Untracked:  analysis/scads_p2c.Rmd
+    Untracked:  analysis/scads_p3a3b.Rmd
+    Untracked:  analysis/scads_p3b2.Rmd
+    Untracked:  analysis/scads_p3c.Rmd
+    Untracked:  analysis/scads_pbmc_old.Rmd
+    Untracked:  analysis/simu_20240919/
+    Untracked:  analysis/simu_20241009/
+    Untracked:  analysis/simu_20241013/
+    Untracked:  analysis/simu_20241028/
+    Untracked:  analysis/simu_20241028_check/
+    Untracked:  analysis/simu_20241101/
+    Untracked:  analysis/simu_20241118/
+    Untracked:  analysis/snakemake.Rmd
+    Untracked:  code/R/analysis_func.R
+    Untracked:  code/R/config-simu5-3.yaml
+    Untracked:  code/R/convert_annot_beds.R
+    Untracked:  code/R/preprocess_scATAC.R
+    Untracked:  code/R/preprocess_scATAC2.R
+    Untracked:  code/R/run_scads.R
+    Untracked:  code/R/scads_command.R
+    Untracked:  code/R/sim_GWAS_Y_old.R
+    Untracked:  code/R/sim_GWAS_Y_wlift.R
+    Untracked:  code/finemapping/
+    Untracked:  code/homer_annotpeak.sbatch
+    Untracked:  code/workflow/snakefile-simu_20240919.smk
+    Untracked:  code/workflow2/
+    Untracked:  code/workflow3/.snakemake/
+    Untracked:  code/workflow3/R/
+    Untracked:  code/workflow3/cellNames_missing_demuxlet_tag.txt
+    Untracked:  code/workflow3/cluster_config.json
+    Untracked:  code/workflow3/cluster_config10.json
+    Untracked:  code/workflow3/cluster_config11.json
+    Untracked:  code/workflow3/cluster_config2.json
+    Untracked:  code/workflow3/cluster_config3.json
+    Untracked:  code/workflow3/cluster_config4.json
+    Untracked:  code/workflow3/cluster_config4_2.json
+    Untracked:  code/workflow3/cluster_config4_3.json
+    Untracked:  code/workflow3/cluster_config5.json
+    Untracked:  code/workflow3/cluster_config6.json
+    Untracked:  code/workflow3/cluster_config7.json
+    Untracked:  code/workflow3/cluster_config8.json
+    Untracked:  code/workflow3/cluster_config_1annot_qx.json
+    Untracked:  code/workflow3/cluster_config_mult1.json
+    Untracked:  code/workflow3/config-simu3-2-2.yaml
+    Untracked:  code/workflow3/config-simu3-2.yaml
+    Untracked:  code/workflow3/config-simu3-2_r3.yaml
+    Untracked:  code/workflow3/config-simu3-3.yaml
+    Untracked:  code/workflow3/config-simu3-3_r2.yaml
+    Untracked:  code/workflow3/config-simu3-3_r3.yaml
+    Untracked:  code/workflow3/config-simu3-4.yaml
+    Untracked:  code/workflow3/config-simu3-5.yaml
+    Untracked:  code/workflow3/config-simu3-6.yaml
+    Untracked:  code/workflow3/config-simu3-testseed.yaml
+    Untracked:  code/workflow3/config-simu3.yaml
+    Untracked:  code/workflow3/config-simu3_r2.yaml
+    Untracked:  code/workflow3/config-simu4-2.yaml
+    Untracked:  code/workflow3/config-simu4-3.yaml
+    Untracked:  code/workflow3/config-simu4-3b.yaml
+    Untracked:  code/workflow3/config-simu4-3s1.yaml
+    Untracked:  code/workflow3/config-simu4-4.yaml
+    Untracked:  code/workflow3/config-simu4-4b.yaml
+    Untracked:  code/workflow3/config-simu4-4c.yaml
+    Untracked:  code/workflow3/config-simu4-4s1.yaml
+    Untracked:  code/workflow3/config-simu4-5.yaml
+    Untracked:  code/workflow3/config-simu4-5b.yaml
+    Untracked:  code/workflow3/config-simu4-5c.yaml
+    Untracked:  code/workflow3/config-simu4-new.yaml
+    Untracked:  code/workflow3/config-simu4.yaml
+    Untracked:  code/workflow3/config-simu5-2.yaml
+    Untracked:  code/workflow3/config-simu5-3-2.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-3.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-4.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-batch-k26.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-batch-k3.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-batch.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-k26-batch.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-k26.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-k3-rerun.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2-k3.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-null2.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s24.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s36.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s48.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s50.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s51.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s52.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s53.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s54.yaml
+    Untracked:  code/workflow3/config-simu5-3-3-s55.yaml
+    Untracked:  code/workflow3/config-simu5-3-3.yaml
+    Untracked:  code/workflow3/config-simu5-3-4-s12.yaml
+    Untracked:  code/workflow3/config-simu5-3-test.yaml
+    Untracked:  code/workflow3/config-simu5-3.yaml
+    Untracked:  code/workflow3/config-simu5-4-2.yaml
+    Untracked:  code/workflow3/config-simu5-4.yaml
+    Untracked:  code/workflow3/config-simu5-5.yaml
+    Untracked:  code/workflow3/config-simu5-5b.yaml
+    Untracked:  code/workflow3/config-simu5-6.yaml
+    Untracked:  code/workflow3/config-simu5-7.yaml
+    Untracked:  code/workflow3/config-simu5-7a.yaml
+    Untracked:  code/workflow3/config-simu5-7b.yaml
+    Untracked:  code/workflow3/config-simu5-8.yaml
+    Untracked:  code/workflow3/config-simu5-8a.yaml
+    Untracked:  code/workflow3/config-simu5-8b.yaml
+    Untracked:  code/workflow3/config-simu6-2k.yaml
+    Untracked:  code/workflow3/config-simu6-cont.yaml
+    Untracked:  code/workflow3/config-simu6-mult.yaml
+    Untracked:  code/workflow3/config-simu6-mult2.yaml
+    Untracked:  code/workflow3/config-simu6-mult3.yaml
+    Untracked:  code/workflow3/config.yaml
+    Untracked:  code/workflow3/config2.yaml
+    Untracked:  code/workflow3/config3.yaml
+    Untracked:  code/workflow3/config4.yaml
+    Untracked:  code/workflow3/config4_2.yaml
+    Untracked:  code/workflow3/config4_3.yaml
+    Untracked:  code/workflow3/config5.yaml
+    Untracked:  code/workflow3/config5_2.yaml
+    Untracked:  code/workflow3/config6.yaml
+    Untracked:  code/workflow3/config7.yaml
+    Untracked:  code/workflow3/config8.yaml
+    Untracked:  code/workflow3/config8_2.yaml
+    Untracked:  code/workflow3/config9.yaml
+    Untracked:  code/workflow3/config_mult1.yaml
+    Untracked:  code/workflow3/config_sim_1annot_qx.yaml
+    Untracked:  code/workflow3/run_ldsc_v2.2.sbatch
+    Untracked:  code/workflow3/run_scavenge.sh
+    Untracked:  code/workflow3/run_scavenge.smk
+    Untracked:  code/workflow3/run_scavenge_array.sbatch
+    Untracked:  code/workflow3/run_smk_sim_1annot_qx.sh
+    Untracked:  code/workflow3/run_snakefile_null.sbatch
+    Untracked:  code/workflow3/run_snakefile_null_array.sbatch
+    Untracked:  code/workflow3/run_snakefile_null_array_k3.sbatch
+    Untracked:  code/workflow3/run_snakefile_seed.sbatch
+    Untracked:  code/workflow3/scads_check_gc.sbatch
+    Untracked:  code/workflow3/smk_sim_1annot_qx.smk
+    Untracked:  code/workflow3/snakefile-simu3_20250210.smk
+    Untracked:  code/workflow3/snakefile-simu3_20250301.smk
+    Untracked:  code/workflow3/snakefile-simu3_20250306.smk
+    Untracked:  code/workflow3/snakefile-simu3_20250310.smk
+    Untracked:  code/workflow3/snakefile-simu3_testseed.smk
+    Untracked:  code/workflow3/snakefile-simu4_20250311.smk
+    Untracked:  code/workflow3/snakefile-simu4_20250316.smk
+    Untracked:  code/workflow3/snakefile-simu5_20250328.smk
+    Untracked:  code/workflow3/snakefile-simu5_20250328_null.smk
+    Untracked:  code/workflow3/snakefile-simu5_20250328_null2.smk
+    Untracked:  code/workflow3/snakefile-simu5_20250328_v2.smk
+    Untracked:  code/workflow3/snakefile-simu5_20250408.smk
+    Untracked:  code/workflow3/snakefile-simu5_20250420.smk
+    Untracked:  code/workflow3/snakefile-simu6_20250424.smk
+    Untracked:  code/workflow3/snakefile-simu6_20250502.smk
+    Untracked:  code/workflow3/snakefile-simu6_20250507
+    Untracked:  code/workflow3/snakefile-simu6_20250507.smk
+    Untracked:  code/workflow3/snakefile-simu_20241220.smk
+    Untracked:  code/workflow3/snakefile-simu_20250112.smk
+    Untracked:  code/workflow3/snakefile-simu_20250114.smk
+    Untracked:  code/workflow3/snakefile-simu_20250115.smk
+    Untracked:  code/workflow3/snakefile-simu_20250115_2.smk
+    Untracked:  code/workflow3/snakefile-simu_20250115_3.smk
+    Untracked:  code/workflow3/snakefile-simu_20250117.smk
+    Untracked:  code/workflow3/snakefile-simu_20250117_2.smk
+    Untracked:  code/workflow3/snakefile-simu_20250120.smk
+    Untracked:  code/workflow3/snakefile-simu_20250124.smk
+    Untracked:  code/workflow3/snakefile-simu_20250128.smk
+    Untracked:  code/workflow3/snakefile-simu_20250129.smk
+    Untracked:  code/workflow3/snakefile-simu_20250130.smk
+    Untracked:  data/41588_2016_BFng3646_MOESM39_ESM.xlsx
+    Untracked:  data/Fontan_liver/
+    Untracked:  data/GBC/
+    Untracked:  data/Hema/
+    Untracked:  data/Hickey_2023/
+    Untracked:  data/JASPAR2020_pwm.rds
+    Untracked:  data/Kidney_comb/
+    Untracked:  data/Salas_kidney/
+    Untracked:  data/Wang_kidney/
+    Untracked:  data/catlas/
+    Untracked:  data/descartes/
+    Untracked:  data/pbmc/
+    Untracked:  data/snATAC.zip
+    Untracked:  data/snATAC_kidney/
+    Untracked:  data/topics_annot_5K_peaks.RData
+    Untracked:  data/~$41588_2016_BFng3646_MOESM39_ESM.xlsx
+    Untracked:  example/
+    Untracked:  p1_method.RData
+    Untracked:  scATAC-seq_data_list.xlsx
+    Untracked:  scads_.github/
+    Untracked:  umap_embedding.rds
+    Untracked:  umap_embedding2.rds
+    Untracked:  ~$scATAC-seq_data_list.xlsx
+
+Unstaged changes:
+    Modified:   analysis/Catlas_data.Rmd
+    Modified:   analysis/Hema_data.Rmd
+    Modified:   analysis/Hema_traits.Rmd
+    Modified:   analysis/Kidney_data.Rmd
+    Modified:   analysis/Liu_kidney_data.Rmd
+    Modified:   analysis/Liu_kidney_data2.Rmd
+    Modified:   analysis/abstract_p1.Rmd
+    Modified:   analysis/abstract_p1_r2.Rmd
+    Modified:   analysis/abstract_p1_r2b_analysis.Rmd
+    Modified:   analysis/abstract_p1_r2b_analysis2.Rmd
+    Modified:   analysis/abstract_p1_r2b_analysis3.Rmd
+    Modified:   analysis/abstract_p1_r2b_analysis3b.Rmd
+    Modified:   analysis/abstract_p1_r2b_new2.Rmd
+    Modified:   analysis/abstract_p1_r4.Rmd
+    Modified:   analysis/abstract_p2.Rmd
+    Modified:   analysis/abstract_p2_r2_analysis.Rmd
+    Modified:   analysis/abstract_p2_r2b.Rmd
+    Modified:   analysis/abstract_p2_r2b_analysis2.Rmd
+    Modified:   analysis/abstract_p2b.Rmd
+    Modified:   analysis/abstract_p2b_r4.Rmd
+    Modified:   analysis/abstract_p2b_r4_new.Rmd
+    Modified:   analysis/abstract_p2b_r5b.Rmd
+    Modified:   analysis/abstract_p2c.Rmd
+    Modified:   analysis/abstract_p3.Rmd
+    Modified:   analysis/abstract_p3_r2.Rmd
+    Modified:   analysis/abstract_p3_r2_analysis.Rmd
+    Modified:   analysis/abstract_p3_r2_new.Rmd
+    Modified:   analysis/abstract_p3_r3_analysis.Rmd
+    Modified:   analysis/abstract_p3_r3_analysis2.Rmd
+    Modified:   analysis/abstract_p5.Rmd
+    Modified:   analysis/abstract_p6.Rmd
+    Modified:   analysis/abstract_p6b.Rmd
+    Modified:   analysis/abstract_p7_r2.Rmd
+    Modified:   analysis/abstract_p7_r2b.Rmd
+    Modified:   analysis/abstract_p7_r2b_analysis.Rmd
+    Modified:   analysis/null_simulation.Rmd
+    Modified:   analysis/p1_method.Rmd
+    Modified:   analysis/p1a_method.Rmd
+    Modified:   analysis/scads_null.Rmd
+    Modified:   analysis/scads_p1a.Rmd
+    Modified:   analysis/scads_p1a2.Rmd
+    Modified:   analysis/scads_p1c.Rmd
+    Modified:   analysis/scads_p1c2.Rmd
+    Modified:   analysis/scads_p2a.Rmd
+    Modified:   analysis/scads_p2a2.Rmd
+    Modified:   analysis/scads_p2a4.Rmd
+    Modified:   analysis/scads_p2a5.Rmd
+    Modified:   analysis/scads_p2b.Rmd
+    Modified:   analysis/scads_p2b2.Rmd
+    Modified:   analysis/scads_p2b4.Rmd
+    Modified:   analysis/scads_p2b4a.Rmd
+    Modified:   analysis/scads_p2b4c.Rmd
+    Modified:   analysis/scads_p2b4d.Rmd
+    Modified:   analysis/scads_p2b4d2.Rmd
+    Modified:   analysis/scads_p2b4d2b.Rmd
+    Modified:   analysis/scads_p4.Rmd
+    Modified:   analysis/scads_pbmc.Rmd
+    Modified:   analysis/scads_pbmc2.Rmd
+    Modified:   code/R/clean_sumstats2.R
+    Modified:   code/R/sim_GWAS_Y.R
+    Modified:   code/R/sim_scATAC.R
+    Modified:   code/workflow/cluster_config.json
+    Modified:   code/workflow/config.yaml
+    Modified:   code/workflow/run_snakefile.sbatch
+    Modified:   code/workflow/snakefile-simu_20241009.smk
+    Modified:   code/workflow3/cluster_config9.json
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+
+<p>
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/Hema_traits2.Rmd</code>) and HTML
+(<code>docs/Hema_traits2.html</code>) files. If you’ve configured a
+remote Git repository (see <code>?wflow_git_remote</code>), click on the
+hyperlinks in the table below to view the files as they were in that
+past version.
+</p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/807855e9845eebe1b9bb2c1b3f7e60073c7c1b20/analysis/Hema_traits2.Rmd" target="_blank">807855e</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-12-01
+</td>
+<td>
+Update
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/SCSviaTM/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/Hema_traits2.html" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+<td>
+Build site.
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/db1660b2b029ebc4b2674aa7648e9b62b13f32ab/analysis/Hema_traits2.Rmd" target="_blank">db1660b</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-29
+</td>
+<td>
+Update
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div id="compile-results-from-all-traits" class="section level1">
+<h1>Compile results from all traits</h1>
+<pre class="r"><code># List of UMAP data frames 
+files &lt;- c( &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_asthma_gc/asthma_umap_df.rds&quot;,
+            &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_T1D_gc/T1D_umap_df.rds&quot;,
+            &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_HypoThy_gc/HypoThy_umap_df.rds&quot;,
+            &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_ra2_gc/ra2_umap_df.rds&quot;,
+            &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_pbc_gc/pbc_umap_df.rds&quot;,
+           &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_sle_gc/sle_umap_df.rds&quot;,
+           &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20251030_eczema_gc/eczema_umap_df.rds&quot;,
+           &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc/IBD_umap_df.rds&quot;)
+
+get_trait &lt;- function(path) {
+  gsub(&quot;_umap_df.rds&quot;, &quot;&quot;, basename(path))
+}
+
+all_traits &lt;- map_df(files, function(f) {
+  df &lt;- readRDS(f)
+  trait &lt;- get_trait(f)
+
+  df %&gt;%
+    dplyr::select(BioClassification, sig_cs, TotalReads) %&gt;%
+    mutate(trait = trait)
+})
+
+
+summary_df &lt;- all_traits %&gt;% 
+  group_by(BioClassification, trait) %&gt;% 
+  summarise(mean_sig_cs = mean(sig_cs, na.rm = TRUE), .groups = &quot;drop&quot;) %&gt;% 
+  pivot_wider(names_from = trait, values_from = mean_sig_cs)</code></pre>
+<div id="summary-statistics" class="section level2">
+<h2>Summary statistics</h2>
+<p>We summarize the cell scores (FDR &lt; 0.05) for every trait per cell
+type using mean CS and CS heterogeneity (SD, IQR, MAD, Range)</p>
+<pre class="r"><code>summary_df &lt;- all_traits %&gt;%
+  group_by(BioClassification, trait) %&gt;%
+  summarise(
+    mean  = mean(sig_cs, na.rm = TRUE),
+    sd    = sd(sig_cs, na.rm = TRUE),
+    iqr   = IQR(sig_cs, na.rm = TRUE),
+    mad   = mad(sig_cs, na.rm = TRUE),
+    range = max(sig_cs, na.rm = TRUE) - min(sig_cs, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  )
+
+
+mean_mat  &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, mean)  %&gt;% 
+  pivot_wider(names_from = trait, values_from = mean) %&gt;% as.data.frame()
+
+sd_mat    &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, sd) %&gt;%
+  pivot_wider(names_from = trait, values_from = sd) %&gt;% as.data.frame()
+
+iqr_mat   &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, iqr)   %&gt;%
+  pivot_wider(names_from = trait, values_from = iqr) %&gt;% as.data.frame()
+
+mad_mat   &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, mad)   %&gt;%
+  pivot_wider(names_from = trait, values_from = mad) %&gt;% as.data.frame()
+
+range_mat &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, range) %&gt;%
+  pivot_wider(names_from = trait, values_from = range) %&gt;% as.data.frame()</code></pre>
+<pre class="r"><code>library(ComplexHeatmap)</code></pre>
+<pre><code>Loading required package: grid</code></pre>
+<pre><code>========================================
+ComplexHeatmap version 2.10.0
+Bioconductor page: http://bioconductor.org/packages/ComplexHeatmap/
+Github page: https://github.com/jokergoo/ComplexHeatmap
+Documentation: http://jokergoo.github.io/ComplexHeatmap-reference
+
+If you use it in published research, please cite:
+Gu, Z. Complex heatmaps reveal patterns and correlations in multidimensional 
+  genomic data. Bioinformatics 2016.
+
+The new InteractiveComplexHeatmap package can directly export static 
+complex heatmaps into an interactive Shiny app with zero effort. Have a try!
+
+This message can be suppressed by:
+  suppressPackageStartupMessages(library(ComplexHeatmap))
+========================================</code></pre>
+<pre class="r"><code>library(viridis)</code></pre>
+<pre><code>Loading required package: viridisLite</code></pre>
+<pre class="r"><code>plot_heatmap &lt;- function(mat_df, title) {
+  mat &lt;- as.matrix(mat_df[,-1])
+  rownames(mat) &lt;- mat_df$BioClassification
+
+  Heatmap(
+    mat,
+    name = title,
+    cluster_rows = TRUE,
+    cluster_columns = TRUE,
+    col = viridis(100),
+    column_title = title,
+    row_title = &quot;Cell Types&quot;
+  )
+}
+
+# Example
+plot_heatmap(sd_mat, &quot;SD of sig_cs&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-4-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-1">
+Past versions of unnamed-chunk-4-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-4-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(iqr_mat, &quot;IQR of sig_cs&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-4-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-2">
+Past versions of unnamed-chunk-4-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-4-2.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(mad_mat, &quot;MAD of sig_cs&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-4-3.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-3">
+Past versions of unnamed-chunk-4-3.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-4-3.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(range_mat, &quot;Range of sig_cs&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-4-4.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-4">
+Past versions of unnamed-chunk-4-4.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-4" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-4-4.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(mean_mat, &quot;Mean sig_cs&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-4-5.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-5">
+Past versions of unnamed-chunk-4-5.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-5" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-4-5.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="summary-statistics-accounting-for-read-depth-per-cell"
+class="section level2">
+<h2>Summary statistics accounting for read depth per cell</h2>
+<p>We summarize the cell scores (FDR &lt; 0.05) for every trait per cell
+type using mean CS and CS heterogeneity (SD, IQR, MAD, Range) but
+consider accounting by total cell count for the SD/IQR/MAD/range
+statistics</p>
+<pre class="r"><code>library(modelr)
+
+summary_df &lt;- all_traits %&gt;%
+  group_by(BioClassification, trait) %&gt;%
+  do(
+    add_residuals(., lm(sig_cs ~ TotalReads, data = .))
+  ) %&gt;%
+  ungroup() %&gt;%
+  group_by(BioClassification, trait) %&gt;%
+  summarise(
+    mean  = mean(sig_cs, na.rm = TRUE),
+    sd    = sd(resid, na.rm = TRUE),
+    iqr   = IQR(resid, na.rm = TRUE),
+    mad   = mad(resid, na.rm = TRUE),
+    range = max(resid, na.rm = TRUE) - min(resid, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  )
+
+
+mean_mat  &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, mean)  %&gt;% 
+  tidyr::pivot_wider(names_from = trait, values_from = mean) %&gt;% 
+  as.data.frame()
+
+sd_mat    &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, sd) %&gt;%
+  tidyr::pivot_wider(names_from = trait, values_from = sd) %&gt;%
+  as.data.frame()
+
+iqr_mat   &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, iqr)   %&gt;%
+  tidyr::pivot_wider(names_from = trait, values_from = iqr) %&gt;%
+  as.data.frame()
+
+mad_mat   &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, mad)   %&gt;%
+  tidyr::pivot_wider(names_from = trait, values_from = mad) %&gt;%
+  as.data.frame()
+
+range_mat &lt;- summary_df %&gt;% 
+  dplyr::select(BioClassification, trait, range) %&gt;%
+  tidyr::pivot_wider(names_from = trait, values_from = range) %&gt;%
+  as.data.frame()
+
+
+# Example
+plot_heatmap(sd_mat, &quot;SD of sig_cs (normalized)&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-5-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-1">
+Past versions of unnamed-chunk-5-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-5-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(iqr_mat, &quot;IQR of sig_cs (normalized)&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-5-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-2">
+Past versions of unnamed-chunk-5-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-5-2.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(mad_mat, &quot;MAD of sig_cs (normalized)&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-5-3.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-3">
+Past versions of unnamed-chunk-5-3.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-5-3.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(range_mat, &quot;Range of sig_cs (normalized)&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-5-4.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-4">
+Past versions of unnamed-chunk-5-4.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-4" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-5-4.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>plot_heatmap(mean_mat, &quot;Mean sig_cs&quot;)</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-5-5.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-5">
+Past versions of unnamed-chunk-5-5.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-5" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-5-5.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>pdf(file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/sig_cs_mean_heatmap.pdf&quot;, width = 5, height = 5)
+plot_heatmap(mean_mat, &quot;Mean sig_cs&quot;)
+dev.off()</code></pre>
+<pre><code>png 
+  2 </code></pre>
+</div>
+<div
+id="plot-scads-score-for-all-cell-types-of-every-trait-including-ibd"
+class="section level2">
+<h2>Plot SCADS score for all cell types of every trait (including
+IBD)</h2>
+<p>All cell types</p>
+<pre class="r"><code>library(dplyr)
+library(purrr)
+library(tidyr)
+
+get_trait &lt;- function(path) {
+  gsub(&quot;_umap_df.rds&quot;, &quot;&quot;, basename(path))
+}
+
+all_traits_long &lt;- map_df(files, function(f) {
+  df &lt;- readRDS(f)
+  trait &lt;- get_trait(f)
+
+  df %&gt;%
+    tibble::rownames_to_column(&quot;CellID&quot;) %&gt;%   # &lt;-- key step
+    dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %&gt;%
+    mutate(trait = trait)
+})
+
+all_traits_wide &lt;- all_traits_long %&gt;%
+  mutate(trait_col = paste0(trait, &quot;_sig_cs&quot;)) %&gt;%
+  dplyr::select(-trait) %&gt;%
+  pivot_wider(
+    names_from = trait_col,
+    values_from = sig_cs
+  )
+
+cell_order &lt;- all_traits_wide %&gt;%
+  arrange(BioClassification, CellID) %&gt;%
+  pull(CellID)
+
+plot_df &lt;- all_traits_wide %&gt;%
+  pivot_longer(
+    cols = ends_with(&quot;_sig_cs&quot;),
+    names_to = &quot;trait&quot;,
+    values_to = &quot;sig_cs&quot;
+  ) %&gt;%
+  mutate(
+    trait = sub(&quot;_sig_cs$&quot;, &quot;&quot;, trait),
+    CellID = factor(CellID, levels = cell_order)
+  )
+
+p1 &lt;- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = BioClassification)) +
+  geom_col() +
+  facet_grid(trait ~ ., switch = &quot;y&quot;, scales = &quot;free_y&quot;) +
+  theme_bw() +
+  theme(
+    strip.placement = &quot;outside&quot;,
+    strip.text.y.left = element_text(angle = 0, hjust = 1),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+p1</code></pre>
+<pre><code>Warning: Removed 43040 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-6-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-6-1">
+Past versions of unnamed-chunk-6-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-6-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-6-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_allCT_plot.pdf&quot;, plot=p1, width = 10, height = 10)</code></pre>
+</div>
+<div
+id="plot-scads-score-for-specific-cell-type-groups-of-every-trait-including-ibd"
+class="section level2">
+<h2>Plot SCADS score for specific cell type groups of every trait
+(including IBD)</h2>
+<pre class="r"><code>plot_trait_panels &lt;- function(files, celltypes_to_include) {
+  
+  # Step 1 — Load all traits (LONG format)
+  all_traits_long &lt;- map_df(files, function(f) {
+    df &lt;- readRDS(f)
+    trait &lt;- get_trait(f)
+    
+    df %&gt;%
+      tibble::rownames_to_column(&quot;CellID&quot;) %&gt;%
+      dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %&gt;%
+      mutate(trait = trait)
+  })
+  
+  # Step 2 — Filter for selected cell types
+  filtered &lt;- all_traits_long %&gt;%
+    filter(BioClassification %in% celltypes_to_include)
+  
+  # Step 3 — Pivot to WIDE so each row = 1 cell
+  all_traits_wide &lt;- filtered %&gt;%
+    mutate(trait_col = paste0(trait, &quot;_sig_cs&quot;)) %&gt;%
+    dplyr::select(-trait) %&gt;%
+    pivot_wider(
+      names_from = trait_col,
+      values_from = sig_cs
+    )
+  
+  # Step 4 — Create cell ordering
+  cell_order &lt;- all_traits_wide %&gt;%
+    arrange(BioClassification, CellID) %&gt;%
+    pull(CellID)
+  
+  # Step 5 — Long format for plotting
+  plot_df &lt;- all_traits_wide %&gt;%
+    pivot_longer(
+      cols = ends_with(&quot;_sig_cs&quot;),
+      names_to = &quot;trait&quot;,
+      values_to = &quot;sig_cs&quot;
+    ) %&gt;%
+    mutate(
+      trait = sub(&quot;_sig_cs$&quot;, &quot;&quot;, trait),
+      CellID = factor(CellID, levels = cell_order)
+    )
+  
+  # ---- Top panel: cell type color bar ----
+  top_df &lt;- all_traits_wide %&gt;%
+    dplyr::select(CellID, BioClassification) %&gt;%
+    mutate(CellID = factor(CellID, levels = cell_order))
+  
+  p_top &lt;- ggplot(top_df, aes(x = CellID, y = 1, fill = BioClassification)) +
+    geom_col() +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(y = &quot;Cell type&quot;) +
+    theme_bw() +
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      panel.grid = element_blank(),
+      legend.position = &quot;top&quot;
+    )
+  
+  # ---- CHANGED: One color per trait ----
+  trait_colors &lt;- RColorBrewer::brewer.pal(
+    n = max(3, length(unique(plot_df$trait))),
+    name = &quot;Set3&quot;
+  )
+  names(trait_colors) &lt;- unique(plot_df$trait)
+  
+  # ---- Bottom panels ----
+  p_bottom &lt;- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = trait)) +
+    geom_col() +
+    facet_grid(trait ~ ., scales = &quot;free_y&quot;, switch = &quot;y&quot;) +
+    scale_fill_manual(values = trait_colors) +   # &lt;--- KEY CHANGE
+    theme_bw() +
+    theme(
+      strip.placement = &quot;outside&quot;,
+      strip.text.y.left = element_text(angle = 0, hjust = 1),
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      legend.position = &quot;none&quot;
+    ) +
+    labs(y = &quot;sig_cs&quot;)
+  
+  # Combine
+  full_plot &lt;- p_top / p_bottom + plot_layout(heights = c(0.15, 0.85))
+  
+  return(full_plot)
+}</code></pre>
+<div id="b-cells" class="section level3">
+<h3>1) B cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;01_HSC&quot;,&quot;06_CLP.1&quot;,&quot;15_CLP.2&quot;, &quot;16_Pre.B&quot;, &quot;17_B&quot;)
+plot_trait_panels(files, celltypes)</code></pre>
+<pre><code>Warning: Removed 6168 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-10-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-10-1">
+Past versions of unnamed-chunk-10-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-10-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-10-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="cd4-t-cells" class="section level3">
+<h3>2) CD4 T cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;20_CD4.N1&quot;, &quot;21_CD4.N2&quot;, &quot;22_CD4.M&quot;)
+plot_trait_panels(files, celltypes)</code></pre>
+<pre><code>Warning: Removed 61 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-11-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-11-1">
+Past versions of unnamed-chunk-11-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-11-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-11-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="cd8-t-cells" class="section level3">
+<h3>3) CD8 T cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;19_CD8.N&quot;, &quot;23_CD8.EM&quot;, &quot;24_CD8.CM&quot;)
+plot_trait_panels(files, celltypes)</code></pre>
+<pre><code>Warning: Removed 4 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-12-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-12-1">
+Past versions of unnamed-chunk-12-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-12-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-12-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="nk-cells" class="section level3">
+<h3>4) NK cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;25_NK&quot;)
+plot_trait_panels(files, celltypes)</code></pre>
+<pre><code>Warning: Removed 8 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-13-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-13-1">
+Past versions of unnamed-chunk-13-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-13-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-13-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="plot-scads-score-for-specific-cell-type-groups-ii"
+class="section level2">
+<h2>Plot SCADS score for specific cell type groups II</h2>
+<p>*Adjust so the y-axis scales are the same for each trait</p>
+<pre class="r"><code>plot_trait_panels &lt;- function(files, celltypes_to_include) {
+  
+  # Step 1 — Load all traits (LONG format)
+  all_traits_long &lt;- map_df(files, function(f) {
+    df &lt;- readRDS(f)
+    trait &lt;- get_trait(f)
+    
+    df %&gt;%
+      tibble::rownames_to_column(&quot;CellID&quot;) %&gt;%
+      dplyr::select(CellID, BioClassification, TotalReads, sig_cs) %&gt;%
+      mutate(trait = trait)
+  })
+  
+  # Step 2 — Filter for selected cell types
+  filtered &lt;- all_traits_long %&gt;%
+    filter(BioClassification %in% celltypes_to_include)
+  
+  # Step 3 — Pivot to WIDE so each row = 1 cell
+  all_traits_wide &lt;- filtered %&gt;%
+    mutate(trait_col = paste0(trait, &quot;_sig_cs&quot;)) %&gt;%
+    dplyr::select(-trait) %&gt;%
+    pivot_wider(
+      names_from = trait_col,
+      values_from = sig_cs
+    )
+  
+  # Step 4 — Create cell ordering
+  cell_order &lt;- all_traits_wide %&gt;%
+    arrange(BioClassification, CellID) %&gt;%
+    pull(CellID)
+  
+  # Step 5 — Long format for plotting
+  plot_df &lt;- all_traits_wide %&gt;%
+    pivot_longer(
+      cols = ends_with(&quot;_sig_cs&quot;),
+      names_to = &quot;trait&quot;,
+      values_to = &quot;sig_cs&quot;
+    ) %&gt;%
+    mutate(
+      trait = sub(&quot;_sig_cs$&quot;, &quot;&quot;, trait),
+      CellID = factor(CellID, levels = cell_order)
+    )
+  
+  # ---- Top panel: cell type color bar ----
+  top_df &lt;- all_traits_wide %&gt;%
+    dplyr::select(CellID, BioClassification) %&gt;%
+    mutate(CellID = factor(CellID, levels = cell_order))
+  
+  p_top &lt;- ggplot(top_df, aes(x = CellID, y = 1, fill = BioClassification)) +
+    geom_col() +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(y = &quot;Cell type&quot;) +
+    theme_bw() +
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.title.x = element_blank(),
+      panel.grid = element_blank(),
+      legend.position = &quot;top&quot;
+    )
+  
+  # ---- CHANGED: One color per trait ----
+  trait_colors &lt;- RColorBrewer::brewer.pal(
+    n = max(3, length(unique(plot_df$trait))),
+    name = &quot;Set3&quot;
+  )
+  names(trait_colors) &lt;- unique(plot_df$trait)
+  
+  # ---- Bottom panels ----
+  p_bottom &lt;- ggplot(plot_df, aes(x = CellID, y = sig_cs, fill = trait)) +
+  geom_col() +
+    scale_fill_manual(values = trait_colors) + 
+  facet_grid(trait ~ ., switch = &quot;y&quot;) +
+  scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, 10)) +
+  theme_bw() +
+  theme(
+    strip.placement = &quot;outside&quot;,
+    strip.text.y.left = element_text(angle = 0, hjust = 1),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    axis.title.x = element_blank(),
+    legend.position = &quot;none&quot;
+  ) +
+  labs(y = &quot;sig_cs&quot;)
+
+  
+  # Combine
+  full_plot &lt;- p_top / p_bottom + plot_layout(heights = c(0.15, 0.85))
+  
+  return(full_plot)
+}</code></pre>
+<div id="b-cells-1" class="section level3">
+<h3>1) B cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;01_HSC&quot;,&quot;06_CLP.1&quot;,&quot;15_CLP.2&quot;, &quot;16_Pre.B&quot;, &quot;17_B&quot;)
+p1 &lt;- plot_trait_panels(files, celltypes)
+p1</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-15-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-15-1">
+Past versions of unnamed-chunk-15-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-15-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-15-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_B_CTs_plot.pdf&quot;, plot=p1, width = 7, height = 5)</code></pre>
+</div>
+<div id="cd4-t-cells-1" class="section level3">
+<h3>2) CD4 T cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;20_CD4.N1&quot;, &quot;21_CD4.N2&quot;, &quot;22_CD4.M&quot;)
+p1 &lt;- plot_trait_panels(files, celltypes)
+p1</code></pre>
+<pre><code>Warning: Removed 1351 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-16-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-16-1">
+Past versions of unnamed-chunk-16-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-16-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-16-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_CD4_CTs_plot.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+</div>
+<div id="cd8-t-cells-1" class="section level3">
+<h3>3) CD8 T cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;19_CD8.N&quot;, &quot;23_CD8.EM&quot;, &quot;24_CD8.CM&quot;)
+p1 &lt;- plot_trait_panels(files, celltypes)
+p1</code></pre>
+<pre><code>Warning: Removed 94 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-17-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-17-1">
+Past versions of unnamed-chunk-17-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-17-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-17-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_CD8_CTs_plot.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+</div>
+<div id="nk-cells-1" class="section level3">
+<h3>4) NK cells</h3>
+<pre class="r"><code># Choose any set of cell types
+celltypes &lt;- c(&quot;25_NK&quot;)
+p1 &lt;- plot_trait_panels(files, celltypes)
+p1</code></pre>
+<pre><code>Warning: Removed 8 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+<p><img src="figure/Hema_traits2.Rmd/unnamed-chunk-18-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-18-1">
+Past versions of unnamed-chunk-18-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-18-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/SCSviaTM/blob/d91a1e7c4b3094789078ea708a4a959208fafd2d/docs/figure/Hema_traits2.Rmd/unnamed-chunk-18-1.png" target="_blank">d91a1e7</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2025-11-30
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Hema_traits/Hema_traits_NK_CTs_plot.pdf&quot;, plot=p1, width = 6, height = 5)</code></pre>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.3.2 (2023-10-31)
+Platform: x86_64-conda-linux-gnu (64-bit)
+Running under: Red Hat Enterprise Linux 8.10 (Ootpa)
+
+Matrix products: default
+BLAS/LAPACK: /dartfs/rc/lab/S/Szhao/liyang/conda/base_clone/lib/libopenblasp-r0.3.23.so;  LAPACK version 3.11.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] modelr_0.1.11         viridis_0.6.4         viridisLite_0.4.2    
+ [4] ComplexHeatmap_2.10.0 patchwork_1.3.2.9000  lubridate_1.9.2      
+ [7] forcats_1.0.0         stringr_1.5.0         dplyr_1.1.4          
+[10] purrr_1.0.2           readr_2.1.5           tidyr_1.3.0          
+[13] tibble_3.2.1          ggplot2_4.0.0         tidyverse_2.0.0      
+[16] workflowr_1.7.0      
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.0    farver_2.1.2        S7_0.2.0           
+ [4] fastmap_1.1.1       promises_1.2.1      digest_0.6.33      
+ [7] timechange_0.2.0    lifecycle_1.0.4     cluster_2.1.4      
+[10] processx_3.8.1      magrittr_2.0.3      compiler_4.3.2     
+[13] rlang_1.1.3         sass_0.4.7          tools_4.3.2        
+[16] utf8_1.2.4          yaml_2.3.7          knitr_1.43         
+[19] labeling_0.4.3      RColorBrewer_1.1-3  withr_3.0.2        
+[22] BiocGenerics_0.46.0 stats4_4.3.2        fansi_1.0.6        
+[25] git2r_0.32.0        colorspace_2.1-0    scales_1.4.0       
+[28] iterators_1.0.14    dichromat_2.0-0.1   cli_3.6.2          
+[31] rmarkdown_2.24      crayon_1.5.2        generics_0.1.3     
+[34] rstudioapi_0.14     httr_1.4.7          tzdb_0.4.0         
+[37] rjson_0.2.21        cachem_1.0.8        parallel_4.3.2     
+[40] matrixStats_1.0.0   vctrs_0.6.5         jsonlite_1.8.7     
+[43] callr_3.7.3         IRanges_2.34.1      hms_1.1.3          
+[46] GetoptLong_1.0.5    S4Vectors_0.38.1    clue_0.3-64        
+[49] foreach_1.5.2       jquerylib_0.1.4     glue_1.7.0         
+[52] codetools_0.2-19    ps_1.7.5            stringi_1.8.3      
+[55] gtable_0.3.6        shape_1.4.6.1       later_1.3.1        
+[58] pillar_1.9.0        htmltools_0.5.6     circlize_0.4.15    
+[61] R6_2.6.1            doParallel_1.0.17   rprojroot_2.0.3    
+[64] evaluate_0.21       highr_0.10          backports_1.4.1    
+[67] png_0.1-8           broom_1.0.5         httpuv_1.6.11      
+[70] bslib_0.5.1         Rcpp_1.0.12         gridExtra_2.3      
+[73] whisker_0.4.1       xfun_0.40           fs_1.6.3           
+[76] getPass_0.2-2       pkgconfig_2.0.3     GlobalOptions_0.1.2</code></pre>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
