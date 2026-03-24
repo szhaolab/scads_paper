@@ -10,7 +10,11 @@ editor_options:
 
 Below are analyses associated with SCADS paper for the sake of reproducibility.
 
-* Figure 2 [sample result](scads_p3_setup2_final.html).
+* Figure 2 [result](scads_p3_setup2_final.html)
+* Figure 3 [result](scads_p2a2_add.html)
+* Figure 4 [result]()
+* Figure 5 [result](abstract_p1_r2b_new6.html)
+* Figure 6 [result]()
 
 
 
