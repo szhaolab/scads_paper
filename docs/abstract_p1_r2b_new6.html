@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="LY" />
+
+<meta name="date" content="2026-01-23" />
+
+<title>Abstract results p1 - run 2b - new (1/23/26)</title>
+
+<script src="site_libs/header-attrs-2.24/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/htmlwidgets-1.6.2/htmlwidgets.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="site_libs/datatables-binding-0.28/datatables.js"></script>
+<link href="site_libs/dt-core-1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="site_libs/dt-core-1.13.4/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="site_libs/dt-core-1.13.4/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+<script src="site_libs/jszip-1.13.4/jszip.min.js"></script>
+<script src="site_libs/pdfmake-1.13.4/pdfmake.js"></script>
+<script src="site_libs/pdfmake-1.13.4/vfs_fonts.js"></script>
+<link href="site_libs/dt-ext-buttons-1.13.4/css/buttons.dataTables.min.css" rel="stylesheet" />
+<script src="site_libs/dt-ext-buttons-1.13.4/js/dataTables.buttons.min.js"></script>
+<script src="site_libs/dt-ext-buttons-1.13.4/js/buttons.html5.min.js"></script>
+<script src="site_libs/dt-ext-buttons-1.13.4/js/buttons.colVis.min.js"></script>
+<script src="site_libs/dt-ext-buttons-1.13.4/js/buttons.print.min.js"></script>
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">scads_paper</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Abstract results p1 - run 2b - new
+(1/23/26)</h1>
+<h4 class="author">LY</h4>
+<h4 class="date">2026-01-23</h4>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
+</a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-03-24
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 0
+</p>
+<p>
+<strong>Knit directory:</strong> <code>scads_paper/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.0). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguptodate"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20260323code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20260323)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20260323code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20260323)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree9f1d583da19d20866e130aa224fb40dc2fa6e54btargetblank9f1d583a">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/szhaolab/scads_paper/tree/9f1d583da19d20866e130aa224fb40dc2fa6e54b" target="_blank">9f1d583</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree9f1d583da19d20866e130aa224fb40dc2fa6e54btargetblank9f1d583a"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/szhaolab/scads_paper/tree/9f1d583da19d20866e130aa224fb40dc2fa6e54b" target="_blank">9f1d583</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+working directory clean
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+
+<p>
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/abstract_p1_r2b_new6.Rmd</code>)
+and HTML (<code>docs/abstract_p1_r2b_new6.html</code>) files. If you’ve
+configured a remote Git repository (see <code>?wflow_git_remote</code>),
+click on the hyperlinks in the table below to view the files as they
+were in that past version.
+</p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/9f1d583da19d20866e130aa224fb40dc2fa6e54b/analysis/abstract_p1_r2b_new6.Rmd" target="_blank">9f1d583</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-24
+</td>
+<td>
+Update
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div id="run-scads-with-de-using-gc-baseline-matrix-and-fdr-one-sided"
+class="section level2">
+<h2>Run scads with DE using gc baseline (matrix) and FDR
+(one-sided)</h2>
+<p>Corrected de_analysis2 and apply ASH adjustment to topic enrichment
+from S-LDSC</p>
+<pre class="bash"><code># run again 1/22 (for checking) - ns = 1000
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/
+
+cp /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc/fasTopics_fit.rds .
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/run_snakefile2.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/snakefile_20250810.smk /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/config4_hg19_r2_k25_fdr_gc_new2.yaml /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/cluster_config.json 10 60 /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/
+
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/</code></pre>
+<div id="scads-results" class="section level3">
+<h3>scads results</h3>
+<pre class="r"><code># load results
+res &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/scads_25Topics_results.rds&quot;)</code></pre>
+<pre class="r"><code># check topic sizes in terms of read count
+cm &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new/scATAC_Hema1_33K_counts_matrix.rds&quot;)
+s &lt;- colSums(cm)
+
+L_counts &lt;- sweep(res$out1$Lmat, MARGIN = 1, STATS = s, FUN = &quot;*&quot;)
+topic_sizes &lt;- colSums(L_counts)</code></pre>
+<p>Check the L after running fastTopics</p>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-4-1.png" width="1536" style="display: block; margin: auto;" /></p>
+<p>Check the F after running fastTopics</p>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-5-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p>Heatmap of a sample of 100K peaks</p>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-6-1.png" width="672" style="display: block; margin: auto;" /></p>
+</div>
+<div id="visualize-topics-on-structure-plot" class="section level3">
+<h3>2. Visualize topics on structure plot</h3>
+<pre><code>Running tsne on 2000 x 25 matrix.</code></pre>
+<pre><code>Read the 2000 x 25 data matrix successfully!
+OpenMP is working. 1 threads.
+Using no_dims = 1, perplexity = 100.000000, and theta = 0.100000
+Computing input similarities...
+Building tree...
+Done in 0.67 seconds (sparsity = 0.201397)!
+Learning embedding...
+Iteration 50: error is 61.631987 (50 iterations in 0.41 seconds)
+Iteration 100: error is 54.336607 (50 iterations in 0.40 seconds)
+Iteration 150: error is 53.325066 (50 iterations in 0.40 seconds)
+Iteration 200: error is 52.954651 (50 iterations in 0.40 seconds)
+Iteration 250: error is 52.786849 (50 iterations in 0.40 seconds)
+Iteration 300: error is 0.954742 (50 iterations in 0.39 seconds)
+Iteration 350: error is 0.705978 (50 iterations in 0.38 seconds)
+Iteration 400: error is 0.608250 (50 iterations in 0.39 seconds)
+Iteration 450: error is 0.560547 (50 iterations in 0.38 seconds)
+Iteration 500: error is 0.534557 (50 iterations in 0.38 seconds)
+Iteration 550: error is 0.519285 (50 iterations in 0.38 seconds)
+Iteration 600: error is 0.509859 (50 iterations in 0.38 seconds)
+Iteration 650: error is 0.503928 (50 iterations in 0.38 seconds)
+Iteration 700: error is 0.500039 (50 iterations in 0.38 seconds)
+Iteration 750: error is 0.497560 (50 iterations in 0.38 seconds)
+Iteration 800: error is 0.495924 (50 iterations in 0.38 seconds)
+Iteration 850: error is 0.494833 (50 iterations in 0.38 seconds)
+Iteration 900: error is 0.494105 (50 iterations in 0.39 seconds)
+Iteration 950: error is 0.493567 (50 iterations in 0.38 seconds)
+Iteration 1000: error is 0.493180 (50 iterations in 0.38 seconds)
+Fitting performed in 7.77 seconds.</code></pre>
+<pre><code>Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`.
+ℹ See also `vignette(&quot;ggplot2-in-packages&quot;)` for more information.
+ℹ The deprecated feature was likely used in the fastTopics package.
+  Please report the issue at
+  &lt;https://github.com/stephenslab/fastTopics/issues&gt;.
+This warning is displayed once every 8 hours.
+Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+generated.</code></pre>
+<pre><code>Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead.
+ℹ The deprecated feature was likely used in the cowplot package.
+  Please report the issue at &lt;https://github.com/wilkelab/cowplot/issues&gt;.
+This warning is displayed once every 8 hours.
+Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+generated.</code></pre>
+<pre><code>Warning: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead.
+ℹ The deprecated feature was likely used in the cowplot package.
+  Please report the issue at &lt;https://github.com/wilkelab/cowplot/issues&gt;.
+This warning is displayed once every 8 hours.
+Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+generated.</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-7-1.png" width="672" style="display: block; margin: auto;" /></p>
+</div>
+<div id="examine-ldsc-enrichment-results" class="section level3">
+<h3>3. Examine LDSC enrichment results</h3>
+<p>Number of open peaks per topic (p_jk &gt; 0.5)</p>
+<pre><code>    k1     k2     k3     k4     k5     k6     k7     k8     k9    k10    k11 
+ 94192 112550 141704  93769 135668 131018 134452 100260 115048  98166 126039 
+   k12    k13    k14    k15    k16    k17    k18    k19    k20    k21    k22 
+208995 119076 129638 133466  99651 136636 104673  95330 105963 135573 109341 
+   k23    k24    k25 
+121692 123567 130858 </code></pre>
+<p>LDSC enrichment results</p>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-8a09c6974c5a26378ca6" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-8a09c6974c5a26378ca6">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],["k1","k2","k3","k4","k5","k6","k7","k8","k9","k10","k11","k12","k13","k14","k15","k16","k17","k18","k19","k20","k21","k22","k23","k24","k25"],[0.015295,0.019027,0.023884,0.015309,0.021051,0.02165,0.022506,0.016319,0.019348,0.01595,0.020838,0.035852,0.018818,0.021305,0.021997,0.016659,0.021248,0.017739,0.015772,0.017932,0.022702,0.01828,0.020381,0.020207,0.02181],[0.20161,0.30799,0.23191,0.064654,0.26927,0.20081,0.28501,0.34637,0.16856,0.32832,0.19635,0.16663,0.23412,0.15751,0.26793,0.27947,0.34063,0.21436,0.30946,0.21294,0.32951,0.12638,0.24242,0.08598699999999999,0.25715],[0.055084,0.073087,0.08112800000000001,0.059027,0.069059,0.09748999999999999,0.078815,0.066175,0.069096,0.060748,0.083245,0.08619400000000001,0.062682,0.06561400000000001,0.080189,0.06272,0.070162,0.067985,0.059256,0.056183,0.090721,0.08624,0.10495,0.09909999999999999,0.12008],[13.181,16.187,9.7097,4.2234,12.791,9.274900000000001,12.664,21.225,8.712,20.585,9.422700000000001,4.6476,12.441,7.3931,12.181,16.776,16.031,12.084,19.62,11.875,14.515,6.9135,11.895,4.2553,11.791],[3.6014,3.8412,3.3968,3.8558,3.2806,4.5029,3.502,4.0551,3.5712,3.8087,3.9948,2.4042,3.3309,3.0798,3.6455,3.7649,3.3021,3.8326,3.7569,3.1332,3.9962,4.7178,5.1496,4.9041,5.506],[0.001372,5.702e-05,0.012475,0.40058,0.0009705,0.072088,0.0005941,1.1116e-05,0.029292,2.439e-06,0.032637,0.13685,0.00079709,0.043,0.0016763,1.3452e-05,1.4319e-05,0.0049047,4.9108e-06,0.00083586,0.00054227,0.20609,0.040988,0.50491,0.058323],[3.7927e-08,4.8618e-08,2.1633e-08,-1.1292e-08,4.2338e-08,1.9181e-08,3.0613e-08,8.7529e-08,1.491e-08,8.3194e-08,1.7184e-08,5.1062e-09,3.878e-08,4.4538e-09,2.7268e-08,5.7976e-08,6.071099999999999e-08,3.4131e-08,7.4686e-08,2.873e-08,4.6978e-08,5.2823e-09,3.4773e-08,-7.6987e-09,3.4685e-08],[1.9171e-08,1.986e-08,1.7707e-08,1.932e-08,1.851e-08,2.2415e-08,1.8392e-08,2.4401e-08,1.9057e-08,2.2321e-08,2.0678e-08,1.1616e-08,1.809e-08,1.5926e-08,1.9389e-08,1.9163e-08,1.8569e-08,1.8573e-08,2.0227e-08,1.4942e-08,2.1244e-08,2.4871e-08,2.6985e-08,2.5155e-08,2.9099e-08],[1.9784,2.4481,1.2217,-0.58448,2.2873,0.8557,1.6644,3.5872,0.78239,3.7272,0.83104,0.43956,2.1437,0.27966,1.4064,3.0254,3.2695,1.8377,3.6925,1.9228,2.2113,0.21239,1.2886,-0.30605,1.192]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Category<\/th>\n      <th>Prop._SNPs<\/th>\n      <th>Prop._h2<\/th>\n      <th>Prop._h2_std_error<\/th>\n      <th>Enrichment<\/th>\n      <th>Enrichment_std_error<\/th>\n      <th>Enrichment_p<\/th>\n      <th>Coefficient<\/th>\n      <th>Coefficient_std_error<\/th>\n      <th>Coefficient_z-score<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6,7,8,9,10]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,15,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="examine-cell-score" class="section level3">
+<h3>Examine cell score</h3>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-10-1.png" width="672" style="display: block; margin: auto;" /></p>
+<div id="updated-cell-score-with-ash" class="section level4">
+<h4>Updated Cell Score with ASH</h4>
+<pre class="r"><code>setwd(&quot;/dartfs/rc/lab/S/Szhao/liyang/scads&quot;)
+devtools::load_all()</code></pre>
+<pre><code>ℹ Loading scads</code></pre>
+<pre class="r"><code>cs_res &lt;- get_cs(topic_res = res$out1,
+                 ldsc_res_dir = &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/&quot;,
+                 trait = &quot;IBD&quot;, 
+                 nTopics = 25)</code></pre>
+<pre><code>
+Running ASH on enrichment estimates
+Accounting for correlation
+Median peak width:  501 </code></pre>
+<pre class="r"><code># saveRDS(cs_res, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cs_res.rds&quot;)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-12-1.png" width="672" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="umap-plots" class="section level3">
+<h3>UMAP plots</h3>
+<p>Original plot</p>
+<pre class="r"><code>Hema_MPAL_subset &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;)
+
+# library(SummarizedExperiment)
+# umap_df &lt;-as.data.frame( colData(Hema_MPAL_subset) )
+
+umap_df &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/IBD_umap_df.rds&quot;)
+
+  cat(&quot;Plotting UMAP...\n&quot;)</code></pre>
+<pre><code>Plotting UMAP...</code></pre>
+<pre class="r"><code>  p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = BioClassification)) +
+    geom_point(alpha = 1, size = 0.1) +
+    # scale_color_gradient(low = &quot;blue&quot;, high = &quot;red&quot;) +  # Customize color gradient
+    # scale_color_gradientn(
+    #   colours = purple_ramp,
+    #   values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
+    # ) +
+    labs(title = &quot;UMAP of scATAC-seq Data (Colored by cell type)&quot;,
+         x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;, color = &quot;Cell type&quot;) +
+    theme_minimal() +
+  theme(
+    legend.text = element_text(size = 8),
+    legend.title = element_text(size = 9),
+    legend.key.size = unit(0.4, &quot;cm&quot;)
+  ) +
+  guides(color = guide_legend(override.aes = list(size = 4)))
+  
+print(p1)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-13-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/Hema_all_umap.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+<div id="plotting-cell-scores" class="section level4">
+<h4>Plotting cell scores</h4>
+<pre class="r"><code># Hema_MPAL_subset &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;)
+
+# library(SummarizedExperiment)
+umap_df &lt;-as.data.frame( colData(Hema_MPAL_subset) )
+umap_df$cs &lt;- cs_res$cs
+purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+  
+  cat(&quot;Plotting UMAP...\n&quot;)</code></pre>
+<pre><code>Plotting UMAP...</code></pre>
+<pre class="r"><code>  p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
+    geom_point(alpha = 0.7, size = 0.5) +
+    # scale_color_gradient(low = &quot;blue&quot;, high = &quot;red&quot;) +  # Customize color gradient
+    scale_color_gradientn(
+      colours = purple_ramp,
+      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
+    ) +
+    labs(title = &quot;UMAP of scATAC-seq Data (Colored by cell score)&quot;,
+         x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;, color = &quot;scads cell score&quot;) +
+    theme_minimal()
+  
+print(p1)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-14-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/Hema_all_IBD_umap_purple.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+<pre class="r"><code>res$cs_res$fdr_cell &lt;- p.adjust(res$cs_res$p_cell, method = &quot;BH&quot;)
+umap_df$fdr_cell &lt;- res$cs_res$fdr_cell
+umap_df$z_cell &lt;- res$cs_res$z_cell</code></pre>
+<pre class="r"><code># Hema_MPAL_subset &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;)
+
+# Create a new column that is NA for insignificant cells
+umap_df$sig_cs &lt;- ifelse(umap_df$fdr_cell &lt; 0.05, umap_df$cs, NA)
+
+purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+GREY_COLOR &lt;- &quot;darkgray&quot;
+
+cat(&quot;Plotting UMAP...\n&quot;)</code></pre>
+<pre><code>Plotting UMAP...</code></pre>
+<pre class="r"><code>p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = sig_cs)) +
+  geom_point(alpha = 1, size = 0.2) +
+  
+  # # --- KEY CHANGE: Use na.value to map all NA points to grey ---
+  # scale_color_gradientn(
+  #   colours = purple_ramp,
+  #   limits  = c(3, max(umap_df$sig_cs)), # Ensure the gradient starts at 0
+  #   na.value = GREY_COLOR,           # Maps all NA values to grey
+  #   name = &quot;SCADS cell score&quot;
+  # ) +
+  
+  scale_color_gradientn(
+    colours = purple_ramp,
+    limits  = c(3, max(umap_df$sig_cs, na.rm = TRUE)), 
+    na.value = GREY_COLOR, 
+    # --- KEY CHANGE: Keep low values purple instead of grey ---
+    oob = scales::squish, 
+    name = &quot;SCADS cell score&quot;
+  ) +
+  
+  labs(title = &quot;UMAP of scATAC-seq Data (Significance Filtered)&quot;,
+       x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;) +
+  theme_minimal()
+  
+print(p1)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-16-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/Hema_all_IBD_umap_purple_fdr.pdf&quot;, plot=p1, width = 6, height = 4)
+
+# ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/Hema_all_IBD_umap_purple_fdr.pdf&quot;, plot=p1, width = 6, height = 4)
+
+# saveRDS(umap_df, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/IBD_umap_df.rds&quot;) </code></pre>
+</div>
+</div>
+<div id="finemapping" class="section level3">
+<h3>Finemapping</h3>
+<pre class="bash"><code>mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/bed_dir
+
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/
+cp ../k*_output/k*_annotations.bed bed_dir/
+
+for bed_file in bed_dir/*_annotations.bed; do
+  # Remove the &quot;chr&quot; prefix and ensure tab-delimited columns
+  awk &#39;BEGIN {OFS=&quot;\t&quot;} {gsub(/^chr/, &quot;&quot;, $1); print $0}&#39; &quot;$bed_file&quot; &gt; &quot;${bed_file%.bed}_modified.bed&quot;
+  
+  # Rename the modified file back to the original file name
+  mv &quot;${bed_file%.bed}_modified.bed&quot; &quot;$bed_file&quot;
+done</code></pre>
+<p>L = 5</p>
+<pre class="bash"><code>cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/finemapping/submit_smk.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/finemapping/snake-ldsc-ly-7-ibd2.smk</code></pre>
+<pre class="r"><code>polyfun_res &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/IBD_finemapped_susie_L1.txt.gz&quot;)
+
+loci &lt;- polyfun_res[which(polyfun_res$PIP&gt;0.3),]
+datatable(loci)</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-55b7f4886a417aa8a885" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-55b7f4886a417aa8a885">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159","160","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177"],[9,9,9,1,1,1,10,10,10,10,10,10,10,10,1,1,11,11,11,12,12,13,13,13,13,13,14,14,1,1,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,2,2,2,2,17,17,17,17,2,18,18,18,19,19,19,1,19,19,2,2,2,19,20,20,20,20,20,20,20,20,20,21,21,21,22,22,22,2,1,2,2,1,2,2,2,2,2,3,1,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,1,1,6,6,6,6,1,7,1,1,7,7,7,7,7,7,1,7,8,8,1,8,8,8,8,8,8,9,9,9,9,9],["rs11145770","rs17567909","rs10781507","rs2816972","rs12132349","rs12132298","rs10761659","rs2244860","rs1992625","rs1870148","rs1250569","rs11187157","rs116821238","rs10884966","rs3024505","rs75944240","rs11236797","rs7933433","rs7117768","rs184710645","rs11066188","rs73432869","rs140933577","rs9315757","rs9594415","rs9603754","rs194746","rs194747","rs1317209","rs7553638","rs116986130","rs17293632","rs140334412","rs3743427","rs191241541","rs71381201","rs6498114","rs62028152","rs12922863","rs11645239","rs146528649","rs78534766","rs72790317","rs8056255","rs1143687","rs11548656","rs7191245","rs16940202","rs16940186","rs78519238","rs143730975","rs75060829","rs7578575","rs159282","rs11870407","rs112401631","rs744166","rs11677002","rs72870519","rs11663253","rs7240004","rs4807569","rs12720356","rs75407602","rs34963268","rs34635674","rs62126608","rs7605725","rs149290349","rs112694524","rs180865472","rs4256018","rs6017342","rs2143607","rs4811031","rs3746703","rs259958","rs6062496","rs138504748","rs8122494","rs2284553","rs4817987","rs116829833","rs9611131","rs5757584","rs137965","rs2110563","rs2748384","rs72850698","rs6740847","rs112936798","rs3792111","rs4260233","rs4676408","rs4676410","rs2055567","rs77272631","rs12097268","rs74597888","rs112741837","rs77980086","rs150252215","rs73082331","rs9834996","rs111875034","rs11130213","rs2593853","rs56116661","rs4303859","rs6677188","rs11581607","rs11209026","rs7527919","rs633059","rs337633","rs73243351","rs79408363","rs1020360","rs72748445","rs348621","rs1239346","rs72748447","rs1697890","rs395157","rs185034120","rs6873866","rs148102932","rs139188347","rs341295","rs2057657","rs12517950","rs35260072","rs153146","rs2961704","rs10051379","rs17056705","rs10045431","rs10046001","rs62377655","rs755374","rs56235845","rs10051765","rs17119","rs67289879","rs13206037","rs116043817","rs7524424","rs11152949","rs76257900","rs6927172","rs212399","rs1336900","rs76380568","rs4845604","rs78703675","rs1456896","rs140020875","rs801011","rs62482552","rs221791","rs10953551","rs10800314","rs243519","rs78771661","rs73549523","rs12136659","rs2445610","rs1551398","rs28510097","rs13255292","rs13254990","rs77239361","rs1887428","rs79355698","rs11142085","rs6478109","rs3181374"],[139427066,139369212,139272058,200085004,200875242,200875095,64445564,63521087,63520698,82271341,81045207,94502244,101283250,112185596,206939904,206990419,76299649,128194450,128383924,41357148,112610714,28196321,40836270,40699795,41012665,41012575,69282887,69281878,20140036,20198937,67320321,67442596,80197133,80189894,2167122,11357860,10964118,11082347,10965126,23847062,50660964,50335074,50507986,50885211,81922813,81916912,86052420,86014241,86009740,26576087,25523096,25013941,25488819,32694042,32592905,38764524,40514201,28614401,12776139,12789556,46395022,1123378,10469975,10397230,22710877,33741951,33743897,43641627,43451957,43453721,52033967,6093889,43065028,42838712,48956954,57556488,57828583,62329099,62586968,62496511,34776695,40465901,44814095,39662480,39662550,40306193,102628433,1225641,145417530,182308352,39802381,234179690,233946936,241574401,241563739,242480111,17184935,2477358,47305025,47506411,47563770,49296234,48994943,48754877,50239080,49712297,71175357,188401160,188040834,67740403,67707690,67705958,67709155,38132999,38602202,38335067,39456134,40258578,40245696,40286967,38861514,40245698,38864663,38867732,40378816,96247810,110998611,111090173,111848890,131809316,131731326,131630852,141394714,141596520,141501662,158769253,158814533,158814577,158871681,158829294,176798040,176799992,14719496,42007403,42008203,9155538,8173369,106449085,111858489,138002175,159473761,150679033,20581696,151801680,151788495,50304461,75115713,74236723,100522355,100278554,107480901,161472789,148423624,21986850,21984765,172844250,128197088,126540051,126541090,129076573,129076451,129569372,4984530,90689022,90696337,117568766,117665187],["T","A","G","G","A","C","G","C","C","A","C","C","C","A","A","C","A","T","G","G","A","G","C","C","C","G","T","C","A","G","A","T","A","G","T","G","T","A","A","G","T","A","G","A","T","G","A","C","C","A","G","C","A","A","A","A","G","C","C","G","G","C","C","T","C","G","C","G","A","A","T","G","C","G","G","T","A","A","T","A","G","T","C","C","T","T","G","A","C","G","C","T","A","A","A","A","C","A","T","C","A","A","A","T","T","T","T","T","A","A","A","A","C","G","G","A","A","T","A","C","G","C","C","T","A","C","A","A","T","G","G","C","A","T","G","A","C","G","A","T","G","C","A","T","G","C","T","G","A","G","A","A","C","A","A","T","C","T","A","G","G","A","A","T","T","C","G","A","G","T","T","A","C","C","A","G","G"],["C","G","A","A","T","T","A","T","T","G","T","T","T","G","G","T","C","G","C","T","G","A","T","T","G","C","C","T","G","A","T","C","C","A","C","T","G","G","G","C","G","C","A","T","C","A","C","T","T","T","T","A","T","G","C","T","A","T","T","A","A","A","A","C","G","A","A","A","G","G","G","T","A","C","A","C","C","G","C","C","A","C","T","T","C","C","T","C","G","A","A","C","T","G","G","G","G","T","C","T","G","T","G","G","G","C","C","C","G","T","G","G","T","A","C","G","G","C","C","T","A","T","T","C","G","T","T","G","C","A","A","A","G","C","T","G","A","T","T","C","T","T","G","C","C","T","C","A","G","C","G","G","T","G","G","C","G","C","G","A","A","C","G","C","C","T","A","G","C","C","C","C","G","T","G","A","A"],[1.8001e-07,1.8372e-07,6.2034e-07,3.7629e-07,7.4267e-07,7.4264e-07,2.1838e-08,2.5303e-07,2.5305e-07,3.7671e-07,1.0808e-06,8.3173e-07,8.422900000000001e-08,6.3896e-07,3.4749e-07,2.9905e-07,5.8116e-07,5.3837e-07,5.6756e-07,1.351e-08,3.6294e-08,4.2304e-07,1.351e-08,2.6201e-07,3.5536e-07,3.6818e-07,7.8529e-07,9.7375e-07,1.351e-08,1.057e-07,3.6835e-07,8.034e-07,1.351e-08,5.1928e-07,1.351e-08,7.0868e-07,8.2842e-07,6.0241e-07,1.1209e-06,6.6456e-07,5.339600000000001e-07,1.351e-08,1.351e-08,1.351e-08,1.351e-08,1.351e-08,6.6532e-07,1.4645e-08,1.351e-08,4.8782e-07,1.351e-08,3.0128e-07,2.477e-07,5.6495e-07,3.0086e-07,8.1746e-07,7.6154e-07,6.7504e-07,3.3776e-07,5.4007e-07,5.357e-07,2.9486e-07,1.351e-08,1.5939e-07,9.8042e-08,2.7108e-07,4.2998e-07,2.649e-08,3.8895e-07,5.9591e-07,1.351e-08,1.4488e-08,1.7795e-08,4.9138e-07,4.7699e-07,5.3324e-07,6.616500000000001e-07,1.351e-08,7.2857e-07,6.3693e-07,7.298600000000001e-07,2.5867e-07,1.4856e-07,7.9109e-07,7.952e-07,3.7045e-07,3.5343e-07,3.0769e-07,7.6728e-07,2.3051e-08,1.351e-08,3.0623e-07,3.4222e-07,1.9255e-07,7.7375e-08,3.8034e-07,1.351e-08,6.5654e-07,2.0349e-08,5.3104e-07,4.2432e-07,1.6151e-08,2.816e-08,6.0525e-07,1.351e-08,2.7732e-07,2.5642e-07,5.7061e-08,7.1825e-07,3.7969e-07,1.351e-08,1.351e-08,3.5981e-08,3.8612e-07,6.4904e-07,2.8724e-07,1.8029e-07,4.9169e-07,6.5785e-08,1.351e-08,1.351e-08,6.5785e-08,1.351e-08,1.351e-08,5.6192e-07,1.7079e-08,1.351e-08,1.351e-08,1.351e-08,7.4913e-07,3.6235e-07,2.3691e-07,4.3457e-07,1.351e-08,1.7625e-07,5.9286e-07,3.2441e-08,3.2404e-08,2.3242e-08,1.7564e-08,3.9458e-07,4.9519e-07,3.745e-07,5.2746e-07,4.5711e-07,1.351e-08,5.9633e-07,2.723e-08,6.7642e-07,3.8099e-07,8.4043e-07,2.6151e-08,4.19e-07,3.1259e-07,5.6845e-07,5.8906e-07,2.9471e-07,2.7737e-08,2.4018e-08,2.7451e-07,1.351e-08,3.2135e-07,2.0502e-07,1.484e-07,1.351e-08,2.9457e-07,3.9753e-07,9.5292e-07,8.0551e-07,6.0052e-07,6.0047e-07,7.4542e-07,2.2518e-08,1.351e-08,1.351e-08,8.7135e-07,7.6976e-07],[2.8889,-7.402,12.528,5.4802,-9.5786,-9.550000000000001,12.579,4.974,4.9675,6.5633,-6.6614,4.993,1.7017,5.9248,11.598,-3.6384,11.904,4.1163,5.5676,-4.1548,6.7231,4.3628,-6.0885,4.5,-4.9315,-4.9178,6.7177,6.6613,7.275,-9.122,3.9984,9.4621,5.8261,1.2748,7.8736,-5.0952,-5.4161,-3.1893,5.3087,-5.6154,11.542,7.1377,11.875,8.4557,-5.506,-6.558,4.0711,6.6864,6.5444,-3.7159,4.4396,3.6748,6.3824,5.4108,-7.2143,3.8915,-8.801600000000001,-7.3889,-1.0198,7.9512,-5.4737,8.4276,7.4065,-6.6997,-7.9217,-7.9858,8.305899999999999,-6.1894,6.5536,6.3596,-5.4551,5.6957,8.563000000000001,-4.5859,-5.4627,3.9438,-6.04,10.62,3.6682,5.1151,5.7969,-11.212,3.9631,-10.094,8.7683,-3.3468,-5.935,5.4493,-5.3061,-7.392,-5.5542,11.218,2.8222,7.7769,7.6562,-5.471,5.4988,-5.4016,-5.6013,4.0031,-4.8519,4.0897,5.4249,7.7935,-5.3797,12.466,-5.791,-6.135,-4.8162,-7.5278,-22.374,-22.374,3.0552,5.1145,-4.4923,4.8967,2.1833,6.6914,-7.8014,7.1458,6.2109,-7.7286,5.968,6.2581,1.9815,-7.1797,5.6098,-0.28817,5.6613,-8.1645,10.88,10.824,-5.0263,-6.4273,-3.9489,-3.3607,11.784,11.777,-8.983499999999999,13.187,6.3551,6.2963,6.4906,5.5432,5.5062,4.7359,7.8476,7.6617,6.3388,5.6757,-5.5692,-6.625,-5.4895,-7.5027,5.7647,6.609,-4.661,4.5163,-5.626,-4.3705,-8.133900000000001,-9.0526,-6.2598,-5.7519,1.8618,6.1268,-4.1615,7,6.9844,-4.4403,-4.4963,-5.1854,-12.542,-0.048662,5.8822,10.709,1.0565],[80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000],[0.00386592,1.34149e-13,5.24692e-36,4.24845e-08,9.83693e-22,1.29696e-21,2.75495e-36,6.55853e-07,6.78216e-07,5.26298e-11,2.71231e-11,5.94486e-07,0.0888116,3.12678e-09,4.21821e-31,0.000274337,1.12807e-32,3.85003e-05,2.58272e-08,3.25572e-05,1.77898e-11,1.28408e-05,1.13973e-09,6.79535e-06,8.16006e-07,8.75223e-07,1.84615e-11,2.71416e-11,3.4642e-13,7.37505e-20,6.377210000000001e-05,3.0182e-21,5.67376e-09,0.20238,3.44579e-15,3.48373e-07,6.0913e-08,0.00142618,1.1041e-07,1.96108e-08,8.10192e-31,9.490549999999999e-13,1.59634e-32,2.77418e-17,3.67079e-08,5.45342e-11,4.67917e-05,2.28727e-11,5.97347e-11,0.000202482,9.01262e-06,0.000238036,1.74334e-10,6.27438e-08,5.42121e-13,9.96264e-05,1.34879e-18,1.48048e-13,0.307823,1.84713e-15,4.40735e-08,3.52827e-17,1.29676e-13,2.08848e-11,2.34285e-15,1.39614e-15,9.90656e-17,6.03937e-10,5.61663e-11,2.0228e-10,4.89453e-08,1.22867e-08,1.09968e-17,4.52035e-06,4.68947e-08,8.02006e-05,1.54114e-09,2.40561e-26,0.000244264,3.13575e-07,6.75519e-09,3.56056e-29,7.39828e-05,5.87266e-24,1.81384e-18,0.000817502,2.93845e-09,5.05685e-08,1.11996e-07,1.44637e-13,2.78886e-08,3.3271e-29,0.00476954,7.43233e-15,1.91515e-14,4.47503e-08,3.82385e-08,6.60491e-08,2.1275e-08,6.251790000000001e-05,1.22284e-06,4.31931e-05,5.7987e-08,6.51781e-15,7.46101e-08,1.14427e-35,6.99686e-09,8.51592e-10,1.46318e-06,5.16023e-14,7.05212e-111,7.05212e-111,0.0022491,3.14573e-07,7.04581e-06,9.74595e-07,0.0290137,2.21046e-11,6.12241e-15,8.94733e-13,5.2682e-10,1.08736e-14,2.40179e-09,3.89696e-10,0.0475352,6.98646e-13,2.02561e-08,0.773217,1.50231e-08,3.22769e-16,1.43563e-27,2.64956e-27,5.00033e-07,1.2989e-10,7.85111e-05,0.000777452,4.71989e-32,5.12861e-32,2.62287e-19,1.04252e-39,2.08291e-10,3.04834e-10,8.54952e-11,2.96993e-08,3.66662e-08,2.18085e-06,4.24074e-15,1.83488e-14,2.31562e-10,1.38123e-08,2.55912e-08,3.47248e-11,4.03073e-08,6.251649999999999e-14,8.180320000000001e-09,3.86925e-11,3.14677e-06,6.29295e-06,1.84436e-08,1.23962e-05,4.15695e-16,1.39604e-19,3.85472e-10,8.824599999999999e-09,0.0626313,8.96641e-10,3.16164e-05,2.55963e-12,2.86076e-12,8.98336e-06,6.91462e-06,2.15552e-07,4.39755e-36,0.961189,4.04849e-09,9.2354e-27,0.29074],[0.738389,0.7196129999999999,0.452123,0.746221,0.5012259999999999,0.38222,0.999999,0.312415,0.304273,0.439121,0.390661,0.810495,0.85273,0.9286799999999999,0.894193,0.444417,0.93896,0.395322,0.331329,0.9795199999999999,0.539104,0.516779,0.6027940000000001,0.504296,0.402916,0.391467,0.469927,0.396453,0.995828,0.71397,0.951729,0.870233,1,1,1,0.741972,0.364103,0.331535,0.313291,0.424116,0.999996,0.931689,0.729334,0.510395,0.81418,0.5130130000000001,0.853262,0.651826,0.339828,0.991981,0.8231810000000001,0.779826,0.6482250000000001,0.560998,0.362676,0.838051,0.808469,0.832388,0.895293,0.415997,0.936734,0.916594,0.8676199999999999,0.660681,0.465433,0.9259540000000001,0.691028,0.589569,0.421807,0.300712,0.990992,0.373391,1,0.9091050000000001,0.808902,0.7393729999999999,0.539957,0.998946,0.820811,0.468276,0.949503,0.624435,0.913874,0.980818,0.543443,0.303293,0.388929,0.586831,0.533449,0.326719,0.991916,0.363702,0.333317,0.991196,0.864336,0.555945,0.988631,0.347352,0.589243,0.336914,0.321437,0.774567,0.640354,0.319416,0.530541,0.315192,0.48974,0.8700290000000001,0.517377,0.815839,0.419509,0.419509,0.326735,0.796451,0.381693,0.371415,0.809164,0.50104,0.49934,0.424364,0.367878,0.344719,0.321497,0.307104,0.677044,0.468683,1,0.999728,0.647414,0.462586,0.428954,0.312824,0.8043630000000001,0.613677,0.474301,0.718768,0.446838,0.40746,0.975645,0.954502,0.511432,0.440996,0.367294,0.507366,0.361831,0.801283,0.435527,0.338188,0.354673,0.581464,0.835276,0.900958,0.882746,0.997221,0.989584,0.48654,0.687377,0.369171,0.8562959999999999,0.529806,0.40436,0.686433,0.306052,1,0.852843,0.43219,0.7548820000000001,0.517954,0.391989,0.608366,0.329776,0.321302,1,1,1,0.6423140000000001,0.466435],[0.0124679,-0.012467,0.0195793,0.0139622,-0.0168946,-0.0128184,0.0425651,0.00450201,0.00437787,0.0106462,-0.009758569999999999,0.0110143,0.013926,0.0194786,0.0367445,-0.00602336,0.0396978,0.00520291,0.00623265,-0.0179882,0.0128137,0.00778532,-0.0119479,0.008384809999999999,-0.00662973,-0.00642163,0.011014,0.00919071,0.0226428,-0.022744,0.0161683,0.0304577,2.97306,-2.95244,0.0277796,-0.0107926,-0.00660153,-0.00394633,0.00556921,-0.008148799999999999,0.035826,0.0244965,0.0252469,0.0156162,-0.017364,-0.0127321,0.0125548,0.014913,0.00766992,-0.0170244,0.0144437,0.0139911,0.012699,0.008410259999999999,-0.008254610000000001,0.0127629,-0.0229469,-0.0212594,-0.0217493,0.0166359,-0.0180327,0.0274779,0.0240742,-0.0162255,-0.0131543,-0.0205996,0.015337,-0.010553,0.00793341,0.00546289,-0.0190939,0.00730706,0.0316336,-0.0152863,-0.0154736,0.010339,-0.0114393,0.0303418,0.0113441,0.00614195,0.018596,-0.0251768,0.0161359,-0.0293299,0.012515,-0.00379436,-0.00777705,0.00977722,-0.009595869999999999,-0.008407990000000001,-0.0188507,0.0145315,0.00430142,0.0195394,0.0165969,-0.0105759,0.0190127,-0.00628954,-0.0112226,0.00358898,-0.00531065,0.0154302,0.0162588,0.0105905,-0.008629690000000001,0.0138268,-0.0096764,-0.0182081,-0.00782091,-0.0226064,-0.0326182,-0.0326182,0.0103625,0.0139896,-0.0062883,0.00487104,0.0132662,0.0111307,-0.0133802,0.0101954,0.009263459999999999,-0.009178250000000001,0.00807444,0.00770612,0.009305829999999999,-0.0120611,0.0595662,-0.0493746,0.0124272,-0.00860402,0.0132734,0.0096924,-0.0128742,-0.0157948,-0.008276550000000001,-0.0137436,0.0205758,0.0187521,-0.0227544,0.0404869,0.0115868,0.009875119999999999,0.0082565,0.00956635,0.00675926,0.0139892,0.0119568,0.008816279999999999,0.00774935,0.0117281,-0.0164461,-0.0212167,-0.0178858,-0.0240468,0.019161,0.0110664,-0.0112906,0.00569821,-0.0158151,-0.00728866,-0.0112105,-0.0223992,-0.00658765,-0.0310674,0.0190935,0.00920617,-0.0121429,0.0131684,0.00992489,-0.0102464,-0.0053843,-0.00582572,-0.043749,-4.09265,4.11344,0.0269313,-0.00970827],[0.00799804,0.008322670000000001,0.0217621,0.00867776,0.0170914,0.0165114,0.00351958,0.00695324,0.00688971,0.0122903,0.0125096,0.00616774,0.0066061,0.00637266,0.0130804,0.00713811,0.0107059,0.00680922,0.009117429999999999,0.00430975,0.0121259,0.00795065,0.010068,0.00867804,0.00838,0.00831081,0.0119771,0.0116039,0.00377876,0.0146987,0.00496872,0.0122305,0.00475833,0.00767744,0.00350635,0.00702553,0.00899925,0.00596782,0.00851145,0.00984173,0.00350875,0.00744107,0.015669,0.0154981,0.00887192,0.0126565,0.00610912,0.0112588,0.0108836,0.00377319,0.00739318,0.008039930000000001,0.009765070000000001,0.00787379,0.0111432,0.00643641,0.0116377,0.0101448,0.00814398,0.0198696,0.00578342,0.008946239999999999,0.00995441,0.0119745,0.0143127,0.00672773,0.0106703,0.00919932,0.00959632,0.008615589999999999,0.00391192,0.00970298,0.00351105,0.00585139,0.00815427,0.00682747,0.0109275,0.00364285,0.00614433,0.00695457,0.00549949,0.0197389,0.00596016,0.005388,0.0118176,0.00607129,0.0101068,0.008643629999999999,0.00947981,0.0122436,0.00385838,0.0193422,0.00638466,0.00392883,0.00733283,0.009839880000000001,0.00401451,0.008959399999999999,0.009742020000000001,0.00540945,0.0079828,0.00886983,0.0125034,0.0156518,0.008494140000000001,0.0205428,0.0101975,0.00775305,0.007966839999999999,0.0111933,0.038437,0.038437,0.0150086,0.00772468,0.008309189999999999,0.00669854,0.00715055,0.0113804,0.0136246,0.0120903,0.0123269,0.0128205,0.0118966,0.0117364,0.00701173,0.0130669,0.00352668,0.00361623,0.009588009999999999,0.00958501,0.0155008,0.014511,0.00706665,0.0128287,0.009037069999999999,0.00909682,0.0230162,0.0227274,0.00498218,0.00948507,0.0116417,0.0114217,0.0110806,0.009786700000000001,0.00926388,0.00762266,0.0138468,0.0125042,0.0106577,0.0103255,0.007978910000000001,0.00777748,0.00730408,0.00371922,0.00398609,0.0116672,0.008145940000000001,0.00773942,0.00723209,0.00732762,0.0137886,0.0154185,0.0101404,0.00351303,0.008561940000000001,0.0108311,0.00755021,0.0130135,0.0126213,0.00867281,0.007963029999999999,0.008741799999999999,0.00352076,0.00455456,0.00557124,0.0203648,0.0106947],[203124,145270,48116,396099,11948,11801,122340,1046817,1047206,625459,600675,135810,525417,745884,507150,456635,694608,1070767,881293,119763,810596,74660,862557,726082,1038952,1038862,279185,280194,573861,632762,736062,613787,508866,501627,180725,384965,8777,109452,7769,502550,138926,186964,14052,363173,337319,343220,400088,361909,357408,785074,267917,777072,302194,468431,367294,921150,322479,293908,396586,383169,439985,231230,208687,135942,299109,237832,239778,170069,359739,357975,225643,187124,694473,920789,737030,129223,401318,244273,13596,76861,24537,869816,528012,264264,264194,379449,372835,51832,65055,1004736,336531,170876,403630,280840,291502,136696,98194,260595,113031,314417,371776,775065,473774,233708,334871,861654,313880,527944,167618,32104,609,2341,856,51883,521086,253951,89142,713302,700420,741691,683762,700422,680613,677544,709403,391941,402800,311238,447479,979980,901990,801516,418654,216848,311706,1041833,1087113,1087157,528414,570801,450161,452113,713459,815485,816285,849324,132845,305149,533997,216248,74154,384621,734257,557864,571049,139295,219090,659900,175928,419729,749112,342962,404062,292831,294916,1016492,662125,994912,993873,443684,443806,49115,736805,643450,636135,97930,194351],[2,0,1,1,1,1,1,0,0,1,2,0,0,1,1,0,1,0,1,1,1,0,2,0,1,1,1,1,1,2,1,2,2,1,1,0,1,0,1,1,1,4,3,2,2,1,0,1,1,1,0,0,3,2,1,0,1,1,2,1,1,1,1,2,1,1,2,0,1,1,1,0,1,2,1,0,1,1,0,0,1,1,2,1,2,0,1,0,1,1,1,1,0,1,2,1,1,1,0,0,0,3,2,1,0,1,1,1,0,3,1,1,2,1,0,0,0,1,2,1,3,2,3,3,0,1,1,2,3,2,1,1,0,1,0,1,2,2,2,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,2,1,1,0,0,0,1,1,1,1,2,1,2,1,1,2,2,1,1,2,1,3,1],[1009,1009,1009,102,103,103,1052,1052,1052,1061,1061,1069,1074,1079,107,107,1137,1175,1175,1205,1246,1268,1276,1276,1276,1276,1355,1355,13,13,1410,1410,1416,1416,1431,1440,1440,1440,1440,1449,1456,1456,1456,1456,1475,1475,1479,1479,1479,148,148,148,148,1503,1503,1506,1508,150,1539,1539,1557,1580,1587,1587,15,1601,1601,160,160,160,1613,1622,1645,1645,1647,1651,1651,1655,1655,1655,1669,1673,1677,1695,1695,1695,192,1,219,243,24,270,270,276,276,277,289,2,310,310,310,311,311,311,312,312,325,392,392,42,42,42,42,430,430,430,547,547,547,547,547,547,547,547,548,578,587,587,587,600,600,600,605,605,605,614,614,614,615,615,627,627,643,663,663,6,6,702,705,722,734,75,762,76,76,779,791,791,805,805,809,81,835,865,865,86,925,925,925,926,926,926,942,981,981,995,995]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>CHR<\/th>\n      <th>SNP<\/th>\n      <th>BP<\/th>\n      <th>A1<\/th>\n      <th>A2<\/th>\n      <th>SNPVAR<\/th>\n      <th>Z<\/th>\n      <th>N<\/th>\n      <th>P<\/th>\n      <th>PIP<\/th>\n      <th>BETA_MEAN<\/th>\n      <th>BETA_SD<\/th>\n      <th>DISTANCE_FROM_CENTER<\/th>\n      <th>CREDIBLE_SET<\/th>\n      <th>LOCUS<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[1,3,6,7,8,9,10,11,12,13,14,15]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+<pre class="r"><code>count_matrix &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/scATAC_Hema1_33K_counts_matrix.rds&quot;)
+dim(count_matrix) </code></pre>
+<pre><code>[1] 452004  33819</code></pre>
+<pre class="r"><code># rownames(count_matrix) &lt;- gsub(&quot;[:\\-]&quot;, &quot;_&quot;, rownames(count_matrix))</code></pre>
+</div>
+</div>
+<div id="nk-cells-and-ibd" class="section level2">
+<h2>NK cells and IBD</h2>
+<ol style="list-style-type: decimal">
+<li>Examine NK cells</li>
+</ol>
+<pre class="r"><code>source(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/R/analysis_func.R&quot;)</code></pre>
+<pre><code>
+Attaching package: &#39;dplyr&#39;</code></pre>
+<pre><code>The following object is masked from &#39;package:scads&#39;:
+
+    select</code></pre>
+<pre><code>The following objects are masked from &#39;package:ensembldb&#39;:
+
+    filter, select</code></pre>
+<pre><code>The following object is masked from &#39;package:AnnotationDbi&#39;:
+
+    select</code></pre>
+<pre><code>The following object is masked from &#39;package:Biobase&#39;:
+
+    combine</code></pre>
+<pre><code>The following objects are masked from &#39;package:GenomicRanges&#39;:
+
+    intersect, setdiff, union</code></pre>
+<pre><code>The following object is masked from &#39;package:GenomeInfoDb&#39;:
+
+    intersect</code></pre>
+<pre><code>The following objects are masked from &#39;package:IRanges&#39;:
+
+    collapse, desc, intersect, setdiff, slice, union</code></pre>
+<pre><code>The following objects are masked from &#39;package:S4Vectors&#39;:
+
+    first, intersect, rename, setdiff, setequal, union</code></pre>
+<pre><code>The following objects are masked from &#39;package:BiocGenerics&#39;:
+
+    combine, intersect, setdiff, union</code></pre>
+<pre><code>The following object is masked from &#39;package:matrixStats&#39;:
+
+    count</code></pre>
+<pre><code>The following object is masked from &#39;package:MASS&#39;:
+
+    select</code></pre>
+<pre><code>The following objects are masked from &#39;package:data.table&#39;:
+
+    between, first, last</code></pre>
+<pre><code>The following objects are masked from &#39;package:stats&#39;:
+
+    filter, lag</code></pre>
+<pre><code>The following objects are masked from &#39;package:base&#39;:
+
+    intersect, setdiff, setequal, union</code></pre>
+<pre class="r"><code>umap_df$UMAP_1 &lt;- umap_df$UMAP1
+umap_df$UMAP_2 &lt;- umap_df$UMAP2
+umap_df$Cell_Score &lt;- umap_df$cs
+umap_df$CellType &lt;- umap_df$BioClassification
+Hema_subset &lt;- subset_and_bin(umap_df,
+                       cell_types = c(&quot;25_NK&quot;),
+                       umap_xlim  = c(10,15),
+                       umap_ylim  = c(2,6),
+                       n_bins     = 5)
+# 942 cells </code></pre>
+<pre class="r"><code>purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+p1 &lt;- Hema_subset %&gt;% ggplot(aes(x = UMAP1, y = UMAP2, color = Cell_Score)) +
+      geom_point(alpha = 1, size = 1.5, pch = 19) +
+       scale_color_gradientn(
+          colours = purple_ramp,
+          limits  = c(5, max(Hema_subset$Cell_Score)), # Ensure the gradient starts at 0
+          na.value = GREY_COLOR,           # Maps all NA values to grey
+          name = &quot;SCADS cell score&quot;
+        ) +
+      labs(
+        title = paste0(&quot;UMAP: &quot;, &quot;NK cells &quot;),
+        x     = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;
+      ) +
+      theme_minimal(base_size = 14) +
+      theme(
+        plot.title      = element_text(hjust = 0.5),
+        axis.title      = element_text(size = 12),
+        axis.text       = element_text(color = &quot;black&quot;),  # ← show numbers
+        axis.ticks       = element_line(color = &quot;black&quot;)  # ← show tick‐marks
+      )
+p1</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-22-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>q &lt;- quantile(Hema_subset$Cell_Score, probs = c(0, 0.25, 0.5, 0.75, 1))
+
+p1 &lt;- Hema_subset %&gt;% ggplot(aes(x = UMAP1, y = UMAP2, color = Cell_Score)) +
+      geom_point(alpha = 0.6, size = 2) +
+       scale_color_gradientn(
+        colours = purple_ramp,
+        values  = scales::rescale(q),  # Map to [0, 1]
+        limits  = c(q[1], q[5]),       # Optional: clamp at min/max
+        oob     = scales::squish       # Prevent values outside range from breaking scale
+      ) + 
+      labs(
+        title = paste0(&quot;UMAP: &quot;, &quot;NK cells &quot;),
+        x     = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;
+      ) +
+      theme_minimal(base_size = 14) +
+      theme(
+        plot.title      = element_text(hjust = 0.5),
+        axis.title      = element_text(size = 12),
+        axis.text       = element_text(color = &quot;black&quot;),  # ← show numbers
+        axis.ticks       = element_line(color = &quot;black&quot;)  # ← show tick‐marks
+      )
+
+p1</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-23-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/HemaNK_IBD_umap_purple.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+<pre class="r"><code>purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+GREY_COLOR &lt;- &quot;darkgray&quot;
+
+q &lt;- quantile(Hema_subset$sig_cs, probs = c(0, 0.25, 0.5, 0.75, 1))
+
+p1 &lt;- Hema_subset %&gt;% ggplot(aes(x = UMAP1, y = UMAP2, color = sig_cs)) +
+      geom_point(alpha = 0.6, size = 2) +
+       scale_color_gradientn(
+        colours = purple_ramp,
+        values  = scales::rescale(q),  # Map to [0, 1]
+        limits  = c(q[1], q[5]),       # Optional: clamp at min/max
+        na.value = GREY_COLOR, 
+        oob     = scales::squish       # Prevent values outside range from breaking scale
+      ) + 
+      labs(
+        title = paste0(&quot;UMAP: &quot;, &quot;NK cells &quot;),
+        x     = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;
+      ) +
+      theme_minimal(base_size = 14) +
+      theme(
+        plot.title      = element_text(hjust = 0.5),
+        axis.title      = element_text(size = 12),
+        axis.text       = element_text(color = &quot;black&quot;),  # ← show numbers
+        axis.ticks       = element_line(color = &quot;black&quot;)  # ← show tick‐marks
+      )
+
+p1</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-24-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/HemaNK_IBD_umap_purple_fdr.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+<pre class="r"><code>bin_summary &lt;- Hema_subset %&gt;%
+  # 1. Group the data by the bin category
+  group_by(cs_bin) %&gt;%
+  
+  # 2. Calculate the min and max for the Cell_Score column in each group
+  summarise(
+    Min_CS = min(Cell_Score, na.rm = TRUE),
+    Max_CS = max(Cell_Score, na.rm = TRUE),
+    Mean_CS = mean(Cell_Score, na.rm = TRUE),
+    .groups = &#39;drop&#39; # Recommended for clean output
+  )
+
+print(bin_summary)</code></pre>
+<pre><code># A tibble: 5 × 4
+  cs_bin Min_CS Max_CS Mean_CS
+   &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1      1   7.35   14.5    13.1
+2      2  14.5    15.3    14.9
+3      3  15.3    15.9    15.6
+4      4  15.9    16.3    16.1
+5      5  16.3    17.2    16.6</code></pre>
+<div id="analysis-of-topics-in-nk-cells" class="section level3">
+<h3>Analysis of topics in NK cells</h3>
+<pre class="r"><code>Lmat &lt;- data.frame(res$out1$Lmat)
+Lmat$Cell_ID &lt;- rownames(Lmat)
+umap_df$Cell_ID &lt;- rownames(umap_df)
+merged_df_L &lt;- merge(umap_df, Lmat, by=c(&quot;Cell_ID&quot;))
+
+merged_df_L_NK &lt;- merged_df_L[which(merged_df_L$CellType==&quot;25_NK&quot;),]</code></pre>
+<pre class="r"><code># Fast correlation analysis instead of full visualization
+analyze_topic_disease_correlation &lt;- function(cell_data,
+                                            disease_score_col = &quot;Cell_Score&quot;,
+                                            topic_cols = NULL) {
+  
+  if (is.null(topic_cols)) {
+    topic_cols &lt;- grep(&quot;^k[0-9]+$&quot;, colnames(cell_data), value = TRUE)
+  }
+  
+  cat(&quot;Computing topic-disease correlations...\n&quot;)
+  
+  correlations &lt;- sapply(topic_cols, function(topic) {
+    cor(cell_data[[disease_score_col]], cell_data[[topic]], use = &quot;complete.obs&quot;)
+  })
+  
+  # Create results dataframe
+  cor_results &lt;- data.frame(
+    Topic = gsub(&quot;^k&quot;, &quot;Topic &quot;, names(correlations)),
+    Correlation = as.numeric(correlations),
+    AbsCorrelation = abs(as.numeric(correlations)),
+    stringsAsFactors = FALSE
+  ) %&gt;%
+    dplyr::arrange(desc(AbsCorrelation))
+  
+  # Plot correlation results
+  p &lt;- ggplot(cor_results, aes(x = reorder(Topic, Correlation), y = Correlation)) +
+    geom_col(aes(fill = Correlation &gt; 0), alpha = 0.8) +
+    coord_flip() +
+    scale_fill_manual(values = c(&quot;TRUE&quot; = &quot;red&quot;, &quot;FALSE&quot; = &quot;blue&quot;),
+                     name = &quot;Correlation&quot;, labels = c(&quot;Negative&quot;, &quot;Positive&quot;)) +
+    theme_minimal() +
+    labs(
+      title = &quot;Topic Correlation with Disease Score&quot;,
+      x = &quot;Topic&quot;,
+      y = &quot;Correlation Coefficient&quot;,
+      subtitle = paste(&quot;Based on&quot;, nrow(cell_data), &quot;cells&quot;)
+    ) +
+    geom_hline(yintercept = 0, linetype = &quot;dashed&quot;)
+  
+  return(list(correlations = cor_results, plot = p))
+}
+
+cor_results &lt;- analyze_topic_disease_correlation(
+  cell_data = merged_df_L_NK,
+  disease_score_col = &quot;Cell_Score&quot;
+)</code></pre>
+<pre><code>Computing topic-disease correlations...</code></pre>
+<pre class="r"><code>print(cor_results$plot)  # Shows which topics correlate with disease</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-27-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>head(cor_results$correlations, 10)</code></pre>
+<pre><code>      Topic Correlation AbsCorrelation
+1  Topic 12  -0.8380064      0.8380064
+2  Topic 19   0.5911538      0.5911538
+3  Topic 21  -0.2832154      0.2832154
+4  Topic 18  -0.2689367      0.2689367
+5   Topic 7  -0.2577863      0.2577863
+6  Topic 11  -0.2552741      0.2552741
+7  Topic 17   0.2477761      0.2477761
+8   Topic 9  -0.2422295      0.2422295
+9   Topic 6  -0.2109275      0.2109275
+10  Topic 5  -0.1978053      0.1978053</code></pre>
+<pre class="r"><code># Modified function to remove cell ID printing and use plot_k list
+plot_stacked_cell_metrics &lt;- function(cell_data, 
+                                     disease_score_col = &quot;Cell_Score&quot;,
+                                     topic_cols = NULL,
+                                     use_rownames_as_cells = TRUE,
+                                     sort_by = &quot;Cell_Score&quot;,
+                                     color_scheme = &quot;viridis&quot;,
+                                     plot_height_ratios = NULL) {
+  
+  # Validate inputs
+  if (!disease_score_col %in% colnames(cell_data)) {
+    stop(paste(&quot;Disease score column&quot;, disease_score_col, &quot;not found&quot;))
+  }
+  
+  # Auto-detect topic columns if not specified, or use plot_k if available
+  if (is.null(topic_cols)) {
+    # First try to use plot_k if it exists in the global environment
+    if (exists(&quot;plot_k&quot;, envir = .GlobalEnv)) {
+      topic_cols &lt;- paste0(&quot;k&quot;, get(&quot;plot_k&quot;, envir = .GlobalEnv))
+    } else {
+      # Fall back to auto-detection
+      topic_cols &lt;- grep(&quot;^k[0-9]+$&quot;, colnames(cell_data), value = TRUE)
+      if (length(topic_cols) == 0) {
+        stop(&quot;No topic columns found (expected k1, k2, k3, etc.). Please specify topic_cols parameter.&quot;)
+      }
+    }
+  }
+  
+  topic_preview &lt;- if(length(topic_cols) &gt; 5) {
+    paste(paste(head(topic_cols, 5), collapse = &quot;, &quot;), &quot;...&quot;)
+  } else {
+    paste(topic_cols, collapse = &quot;, &quot;)
+  }
+  cat(sprintf(&quot;Using %d topic columns: %s\n&quot;, length(topic_cols), topic_preview))
+  
+  # Add cell_id column from rownames if needed
+  if (use_rownames_as_cells) {
+    cell_data$cell_id &lt;- rownames(cell_data)
+    cell_id_col &lt;- &quot;cell_id&quot;
+  } else {
+    stop(&quot;Please set use_rownames_as_cells = TRUE or specify cell_id_col&quot;)
+  }
+  
+  # Sort cells by specified metric
+  if (sort_by %in% colnames(cell_data)) {
+    cell_order &lt;- cell_data[order(cell_data[[sort_by]]), cell_id_col]
+  } else {
+    cell_order &lt;- cell_data[[cell_id_col]]
+  }
+  
+  # Set factor levels for consistent ordering
+  cell_data[[cell_id_col]] &lt;- factor(cell_data[[cell_id_col]], levels = cell_order)
+  
+  # Create individual plots
+  plots &lt;- list()
+  
+  # 1. Disease Score Plot (no cell ID labels)
+  plots$disease &lt;- ggplot(cell_data, aes(x = .data[[cell_id_col]], y = .data[[disease_score_col]])) +
+    geom_col(fill = &quot;red&quot;, alpha = 0.7, width = 1) +
+    theme_minimal() +
+    theme(
+      axis.text.x = element_blank(),  # Remove cell ID labels
+      axis.ticks.x = element_blank(),
+      plot.margin = margin(5, 5, 0, 5),
+      panel.grid = element_blank()
+    ) +
+    labs(y = &quot;Disease\nScore&quot;, x = NULL) +
+    scale_y_continuous(expand = c(0, 0))
+  
+  # 2. Topic Proportion Plots (no cell ID labels)
+  for (i in seq_along(topic_cols)) {
+    topic_col &lt;- topic_cols[i]
+    topic_name &lt;- gsub(&quot;^k&quot;, &quot;Topic &quot;, topic_col)  # Convert k1 -&gt; Topic 1
+    
+    # Choose color based on scheme
+    if (color_scheme == &quot;viridis&quot;) {
+      fill_color &lt;- viridis(length(topic_cols))[i]
+    } else if (color_scheme == &quot;brewer&quot;) {
+      colors &lt;- brewer.pal(min(length(topic_cols), 11), &quot;Spectral&quot;)
+      fill_color &lt;- colors[i %% length(colors) + 1]
+    } else if (color_scheme == &quot;rainbow&quot;) {
+      fill_color &lt;- rainbow(length(topic_cols))[i]
+    } else {
+      fill_color &lt;- &quot;steelblue&quot;
+    }
+    
+    plots[[paste0(&quot;topic_&quot;, i)]] &lt;- ggplot(cell_data, aes(x = .data[[cell_id_col]], y = .data[[topic_col]])) +
+      geom_col(fill = fill_color, alpha = 0.8, width = 1) +
+      theme_minimal() +
+      theme(
+        axis.text.x = element_blank(),  # Remove cell ID labels
+        axis.ticks.x = element_blank(),
+        plot.margin = margin(0, 5, 0, 5),
+        panel.grid = element_blank()
+      ) +
+      labs(y = topic_name, x = NULL) +
+      scale_y_continuous(expand = c(0, 0), limits = c(0, max(cell_data[[topic_col]], na.rm = TRUE)))
+  }
+  
+  # Add x-axis label to last plot (but still no cell ID names)
+  last_plot_name &lt;- names(plots)[length(plots)]
+  plots[[last_plot_name]] &lt;- plots[[last_plot_name]] +
+    labs(x = &quot;Cells (ordered by disease score)&quot;)
+  
+  # Set height ratios
+  if (is.null(plot_height_ratios)) {
+    plot_height_ratios &lt;- c(2, rep(1, length(topic_cols)))  # Disease plot taller
+  }
+  
+  # Combine plots using patchwork
+  combined_plot &lt;- wrap_plots(plots, ncol = 1, heights = plot_height_ratios)
+  
+  return(combined_plot)
+}</code></pre>
+<pre class="r"><code>plot_topics &lt;- cor_results$correlations[which(cor_results$correlations$AbsCorrelation &gt;= 0.25),]
+plot_k &lt;- c(as.numeric(gsub(&quot;Topic &quot;, &quot;&quot;, plot_topics$Topic)))
+
+
+stacked_plot &lt;- plot_stacked_cell_metrics(
+  cell_data = merged_df_L_NK,
+  disease_score_col = &quot;Cell_Score&quot;,
+  topic_cols = paste0(&quot;k&quot;, plot_k),  # Use your plot_k list
+  sort_by = &quot;Cell_Score&quot;,
+  color_scheme = &quot;viridis&quot;
+)</code></pre>
+<pre><code>Using 6 topic columns: k12, k19, k21, k18, k7 ...</code></pre>
+<pre class="r"><code>print(stacked_plot)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-29-1.png" width="576" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/HemaNK_cs_topic_corr.pdf&quot;, plot=stacked_plot, width = 6, height = 10)</code></pre>
+<p>Topic 19 peaks may be useful for inferring what pathways are
+important for disease in NK cells.</p>
+<p>HOMER enrichment of selected topic(s)</p>
+<pre class="bash"><code>cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k19_output/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k19_output k19_annotations /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k19_output</code></pre>
+<p>Check results in
+<code>/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k19_output/motifs/knownResults.html</code></p>
+</div>
+<div id="cd8-t-cells" class="section level3">
+<h3>CD8 T cells</h3>
+<ol style="list-style-type: decimal">
+<li>Examine CD8T cells</li>
+</ol>
+<pre class="r"><code>source(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/R/analysis_func.R&quot;)
+umap_df$UMAP_1 &lt;- umap_df$UMAP1
+umap_df$UMAP_2 &lt;- umap_df$UMAP2
+umap_df$Cell_Score &lt;- umap_df$cs
+umap_df$CellType &lt;- umap_df$BioClassification
+Hema_subset &lt;- subset_and_bin(umap_df,
+                       cell_types = c(&quot;24_CD8.CM&quot;),
+                       umap_xlim  = c(7,15),
+                       umap_ylim  = c(-2,4),
+                       n_bins     = 5)</code></pre>
+<pre class="r"><code>purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+p1 &lt;- Hema_subset %&gt;% ggplot(aes(x = UMAP1, y = UMAP2, color = Cell_Score)) +
+      geom_point(alpha = 1, size = 1.5, pch = 19) +
+       scale_color_gradientn(
+          colours = purple_ramp,
+          limits  = c(10, max(Hema_subset$Cell_Score)),
+          na.value = &quot;white&quot;,           # Maps all NA values to grey
+          name = &quot;SCADS cell score&quot;
+        ) + 
+      labs(
+        title = paste0(&quot;UMAP: &quot;, &quot;CD8T cells &quot;),
+        x     = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;
+      ) +
+      theme_minimal(base_size = 14) +
+      theme(
+        plot.title      = element_text(hjust = 0.5),
+        axis.title      = element_text(size = 12),
+        axis.text       = element_text(color = &quot;black&quot;),  # ← show numbers
+        axis.ticks       = element_line(color = &quot;black&quot;)  # ← show tick‐marks
+      )
+p1</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-32-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_IBD_umap_purple.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
+<pre class="r"><code>bin_summary &lt;- Hema_subset %&gt;%
+  # 1. Group the data by the bin category
+  group_by(cs_bin) %&gt;%
+  
+  # 2. Calculate the min and max for the Cell_Score column in each group
+  summarise(
+    Min_CS = min(Cell_Score, na.rm = TRUE),
+    Max_CS = max(Cell_Score, na.rm = TRUE),
+    Mean_CS = mean(Cell_Score, na.rm = TRUE),
+    .groups = &#39;drop&#39; # Recommended for clean output
+  )
+
+print(bin_summary)</code></pre>
+<pre><code># A tibble: 5 × 4
+  cs_bin Min_CS Max_CS Mean_CS
+   &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1      1   7.26   14.6    13.6
+2      2  14.6    15.4    15.0
+3      3  15.4    15.8    15.6
+4      4  15.8    16.3    16.1
+5      5  16.3    17.7    16.7</code></pre>
+</div>
+<div id="analysis-of-topics-in-cd8t-cells" class="section level3">
+<h3>Analysis of topics in CD8T cells</h3>
+<pre class="r"><code>Lmat &lt;- data.frame(res$out1$Lmat)
+Lmat$Cell_ID &lt;- rownames(Lmat)
+umap_df$Cell_ID &lt;- rownames(umap_df)
+merged_df_L &lt;- merge(umap_df, Lmat, by=c(&quot;Cell_ID&quot;))
+
+merged_df_L_CD8 &lt;- merged_df_L[which(merged_df_L$BioClassification==&quot;24_CD8.CM&quot;),]</code></pre>
+<pre class="r"><code># Fast correlation analysis instead of full visualization
+analyze_topic_disease_correlation &lt;- function(cell_data,
+                                            disease_score_col = &quot;Cell_Score&quot;,
+                                            topic_cols = NULL) {
+  
+  if (is.null(topic_cols)) {
+    topic_cols &lt;- grep(&quot;^k[0-9]+$&quot;, colnames(cell_data), value = TRUE)
+  }
+  
+  cat(&quot;Computing topic-disease correlations...\n&quot;)
+  
+  correlations &lt;- sapply(topic_cols, function(topic) {
+    cor(cell_data[[disease_score_col]], cell_data[[topic]], use = &quot;complete.obs&quot;)
+  })
+  
+  # Create results dataframe
+  cor_results &lt;- data.frame(
+    Topic = gsub(&quot;^k&quot;, &quot;Topic &quot;, names(correlations)),
+    Correlation = as.numeric(correlations),
+    AbsCorrelation = abs(as.numeric(correlations)),
+    stringsAsFactors = FALSE
+  ) %&gt;%
+    dplyr::arrange(desc(AbsCorrelation))
+  
+  # Plot correlation results
+  p &lt;- ggplot(cor_results, aes(x = reorder(Topic, Correlation), y = Correlation)) +
+    geom_col(aes(fill = Correlation &gt; 0), alpha = 0.8) +
+    coord_flip() +
+    scale_fill_manual(values = c(&quot;TRUE&quot; = &quot;red&quot;, &quot;FALSE&quot; = &quot;blue&quot;),
+                     name = &quot;Correlation&quot;, labels = c(&quot;Negative&quot;, &quot;Positive&quot;)) +
+    theme_minimal() +
+    labs(
+      title = &quot;Topic Correlation with Disease Score&quot;,
+      x = &quot;Topic&quot;,
+      y = &quot;Correlation Coefficient&quot;,
+      subtitle = paste(&quot;Based on&quot;, nrow(cell_data), &quot;cells&quot;)
+    ) +
+    geom_hline(yintercept = 0, linetype = &quot;dashed&quot;)
+  
+  return(list(correlations = cor_results, plot = p))
+}
+
+cor_results &lt;- analyze_topic_disease_correlation(
+  cell_data = merged_df_L_CD8,
+  disease_score_col = &quot;Cell_Score&quot;
+)</code></pre>
+<pre><code>Computing topic-disease correlations...</code></pre>
+<pre class="r"><code>print(cor_results$plot)  # Shows which topics correlate with disease</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-35-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>head(cor_results$correlations, 10)</code></pre>
+<pre><code>      Topic Correlation AbsCorrelation
+1  Topic 12  -0.7719295      0.7719295
+2   Topic 8   0.6023514      0.6023514
+3   Topic 5  -0.3707833      0.3707833
+4  Topic 24  -0.2308458      0.2308458
+5  Topic 17   0.2139579      0.2139579
+6  Topic 11  -0.2015111      0.2015111
+7  Topic 22  -0.1946707      0.1946707
+8   Topic 9  -0.1837813      0.1837813
+9   Topic 2  -0.1765740      0.1765740
+10 Topic 21  -0.1513359      0.1513359</code></pre>
+<pre class="r"><code>plot_topics &lt;- cor_results$correlations[which(cor_results$correlations$AbsCorrelation &gt;= 0.22),]
+plot_k &lt;- c(as.numeric(gsub(&quot;Topic &quot;, &quot;&quot;, plot_topics$Topic)))
+
+
+stacked_plot &lt;- plot_stacked_cell_metrics(
+  cell_data = merged_df_L_CD8,
+  disease_score_col = &quot;Cell_Score&quot;,
+  topic_cols = paste0(&quot;k&quot;, plot_k),  # Use your plot_k list
+  sort_by = &quot;Cell_Score&quot;,
+  color_scheme = &quot;viridis&quot;
+)</code></pre>
+<pre><code>Using 4 topic columns: k12, k8, k5, k24</code></pre>
+<pre class="r"><code>print(stacked_plot)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-36-1.png" width="576" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_cs_topic_corr.pdf&quot;, plot=stacked_plot, width = 6, height = 10)</code></pre>
+<p>Topic 8 peaks may be useful for inferring what pathways are important
+for disease in CD8T cells.</p>
+<p>HOMER enrichment of selected topic(s)</p>
+<pre class="bash"><code>cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output k8_annotations /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output</code></pre>
+<p>Check results in
+<code>/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/motifs/knownResults.html</code></p>
+<p>Re-run HOMER enrichment with corrected background</p>
+<pre class="r"><code># create background peaks 
+head(rownames(count_matrix))</code></pre>
+<pre><code>[1] &quot;chr1_10234_10734&quot;   &quot;chr1_115475_115975&quot; &quot;chr1_237504_238004&quot;
+[4] &quot;chr1_240799_241299&quot; &quot;chr1_243908_244408&quot; &quot;chr1_540715_541215&quot;</code></pre>
+<pre class="r"><code>peak_ids &lt;- rownames(count_matrix)
+peak_split &lt;- do.call(rbind, strsplit(peak_ids, &quot;_&quot;))
+
+# BED files require: chrom, start, end (and optionally name/id)
+all_peaks_bed &lt;- data.frame(
+  chrom = peak_split[, 1],
+  start = as.numeric(peak_split[, 2]),
+  end   = as.numeric(peak_split[, 3]),
+  name  = peak_ids
+)
+
+write.table(all_peaks_bed, 
+            file = &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/all_peaks_background.bed&quot;, 
+            sep = &quot;\t&quot;, 
+            quote = FALSE, 
+            row.names = FALSE, 
+            col.names = FALSE)</code></pre>
+<pre class="bash"><code>mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/rerun
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/rerun
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak2_bg.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/ k8_annotations /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/rerun/ all_peaks_background</code></pre>
+</div>
+<div
+id="assess-scads-cell-scores-correlation-with-chromatin-accessibility"
+class="section level3">
+<h3>Assess SCADS cell scores correlation with chromatin
+accessibility</h3>
+<p>Normalize reads by cells in cell score bin</p>
+<pre class="r"><code># ——————————————————————————
+# 0) assume these exist:
+#    count_matrix  # peak×cell dgCMatrix (Hema_mat)
+#    loci          # data.frame with CHR, BP, SNP
+#    cell_subset   # tibble with rownames=Cell_ID,
+#                  #   TotalReads, cs, (and later cs_bin_all)
+#
+
+# count_matrix &lt;- count_matrix 
+cell_subset  &lt;- Hema_subset  # does not include TotalReads 
+
+# ——————————————————————————
+# 1) build your GRanges for SNPs &amp; peaks 
+snp_gr &lt;- loci %&gt;%
+ dplyr::select(CHR,BP,SNP) %&gt;%
+  mutate(CHR = paste0(&quot;chr&quot;,CHR)) %&gt;%
+  makeGRangesFromDataFrame(., 
+    seqnames.field     = &quot;CHR&quot;,
+    start.field        = &quot;BP&quot;,
+    end.field          = &quot;BP&quot;,
+    keep.extra.columns = TRUE
+  )
+
+peak_df &lt;- tibble(raw = rownames(count_matrix)) %&gt;%
+  separate(raw, into = c(&quot;CHR&quot;,&quot;start&quot;,&quot;end&quot;), sep=&quot;[:_\\-]&quot;, convert=TRUE)
+
+peak_gr &lt;- makeGRangesFromDataFrame(peak_df,
+    seqnames.field     = &quot;CHR&quot;,
+    start.field        = &quot;start&quot;,
+    end.field          = &quot;end&quot;,
+    keep.extra.columns = TRUE
+)
+
+# ——————————————————————————
+# 2) find overlaps &amp; pull out only those peaks with a snp
+hits &lt;- findOverlaps(snp_gr, peak_gr)
+matched &lt;- tibble(
+  SNP      = snp_gr$SNP[queryHits(hits)],
+  Peak_raw = rownames(count_matrix)[subjectHits(hits)]
+)
+
+# ————————————————
+# 3) pull out counts for only those peaks per cell, melt long
+dt_counts &lt;- as.matrix(count_matrix[matched$Peak_raw, ]) %&gt;%
+  as.data.frame() %&gt;%
+  tibble::rownames_to_column(&quot;Peak_raw&quot;) %&gt;%
+  pivot_longer(-Peak_raw, names_to=&quot;Cell_ID&quot;, values_to=&quot;reads&quot;) %&gt;%
+  right_join(matched, by=&quot;Peak_raw&quot;, relationship = &quot;many-to-many&quot;)
+
+
+# get TotalReads for each cell 
+# (1) get a named vector of total reads per cell
+total_reads_vec &lt;- colSums(count_matrix)
+
+# (2) make that into a two‐column tibble
+total_reads_df &lt;- tibble(
+  Cell_ID    = names(total_reads_vec),
+  TotalReadsSubset = as.integer(total_reads_vec)
+)
+
+# (3) left‐join onto your existing cell_subset
+cell_subset &lt;- cell_subset %&gt;%
+  left_join(total_reads_df, by = &quot;Cell_ID&quot;)
+
+# ——————————————————————————
+# B) join cell‐bins back to the peak‐read rows (get read counts for peaks in cell subset)
+dt_subset_counts &lt;- dt_counts %&gt;%
+  inner_join(cell_subset %&gt;% dplyr::select(Cell_ID, cs_bin, TotalReadsSubset),
+             by=&quot;Cell_ID&quot;)
+
+# ——————————————————————————
+# C) summarize raw and then normalize
+summary_bins &lt;- dt_subset_counts %&gt;%
+  group_by(SNP, cs_bin) %&gt;%
+  summarise(
+    total_reads = sum(reads, na.rm=TRUE),
+    n_cells     = n_distinct(Cell_ID),
+    n_peaks     = n_distinct(Peak_raw),
+    .groups     = &quot;drop&quot;
+  )
+
+# 1) compute per‐bin library size (sum of TotalReads)
+bin_lib &lt;- cell_subset %&gt;%
+  group_by(cs_bin) %&gt;%
+  summarise(
+    bin_lib_size = sum(TotalReadsSubset, na.rm=TRUE),
+    .groups      = &quot;drop&quot;
+  )
+
+# 2) join &amp; add CPM
+result_norm &lt;- summary_bins %&gt;%
+  left_join(bin_lib, by=&quot;cs_bin&quot;) %&gt;%
+  mutate(
+    cpm = total_reads / bin_lib_size * 1e6
+  )</code></pre>
+<p>filter for those that have at least 5 reads (cpm) in 2 bins</p>
+<pre class="r"><code>snps_with_signal_some_bins &lt;- result_norm %&gt;%
+  group_by(SNP) %&gt;%
+  summarise(n_bins_with_signal = sum(cpm &gt;= 5), .groups = &quot;drop&quot;) %&gt;%
+  dplyr::filter(n_bins_with_signal &gt;= 2) # (31)
+
+filtered_result &lt;- result_norm %&gt;%
+  semi_join(snps_with_signal_some_bins, by = &quot;SNP&quot;)</code></pre>
+<pre class="r"><code># ——————————————————————————
+# D) correlation on the normalized value
+# safe p‐value helper
+safe_pval &lt;- function(x,y){
+  ok &lt;- is.finite(x)&amp;is.finite(y)
+  if(sum(ok)&lt;2||sd(x[ok])==0||sd(y[ok])==0) return(NA_real_)
+  tryCatch(cor.test(x[ok], y[ok])$p.value, error=function(e)NA_real_)
+}
+
+corr_df &lt;- filtered_result %&gt;%
+  group_by(SNP) %&gt;%
+  #plyr::filter(n_distinct(cs_bin) &gt;= 2) %&gt;%
+  dplyr::summarise(
+    n_bins = n(),
+    cor    = cor(cs_bin, cpm, method=&quot;pearson&quot;),
+    pval   = safe_pval(cs_bin, cpm),
+    .groups=&quot;drop&quot;
+  )
+corr_df$fdr &lt;- p.adjust(corr_df$pval, method = &quot;fdr&quot;)
+
+# examine top hits
+corr_df  &lt;- corr_df %&gt;% arrange(desc(abs(cor))) # %&gt;% head(10)
+datatable(corr_df, extensions = &#39;Buttons&#39;,
+  options = list(
+    dom        = &#39;Bfrtip&#39;,
+    buttons    = c(&#39;copy&#39;, &#39;csv&#39;, &#39;excel&#39;, &#39;pdf&#39;, &#39;print&#39;),
+    pageLength = 10
+  ))</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-65ad964e570fde5b5adc" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-65ad964e570fde5b5adc">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42"],["rs67289879","rs7933433","rs194746","rs17056705","rs9834996","rs259958","rs6677188","rs3746703","rs185034120","rs12922863","rs72850698","rs3181374","rs12097268","rs1551398","rs7524424","rs744166","rs28510097","rs8122494","rs7240004","rs77980086","rs3024505","rs77239361","rs72870519","rs78703675","rs71381201","rs75944240","rs4303859","rs3743427","rs2057657","rs138504748","rs112401631","rs149290349","rs112694524","rs140020875","rs633059","rs11645239","rs56235845","rs137965","rs11677002","rs12132298","rs12132349","rs153146"],[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[0.99208213458559,0.9644069947117125,0.9525412297501491,0.9435392622966364,-0.9392452251898652,0.9373586921751965,0.9344879921860144,-0.9041579084308775,0.9007960159693232,0.8983028514578256,0.8697469656717958,0.8660896274725217,-0.8593930515569661,0.855474320157313,0.8440306155580395,0.8300854365064615,0.8294845064681809,-0.8219616634943371,0.8202052535767753,-0.8056856175139149,0.7758432345844264,0.7555155458111358,0.7312616955795814,0.634395649832699,0.6137120428411846,0.60651750413667,0.5906290959724941,0.4845508763196683,0.4752259476650464,-0.4305195612019111,0.3985123537995937,0.3903101511570073,-0.376217417921327,0.3732356596631059,0.2997306539405334,-0.2299242467176201,0.1642927809746369,0.09281400759373989,0.06228522349222697,0.03741273966458813,0.03741273966458813,-0.007319653830477988],[0.0008447526359817612,0.008017675913983158,0.01232232165094518,0.01596765054152061,0.01781174993143495,0.01864239679762077,0.01992970411533168,0.03510137804317821,0.0369451249635435,0.03833175135019201,0.05531502593770835,0.05762800410131191,0.06193918905469648,0.06450672641681862,0.07218752805579093,0.08190096329302483,0.08232796827659286,0.08773077441083016,0.08900728859672044,0.09977216850148515,0.123024457451076,0.1396706759988015,0.1603231774514237,0.2503040206705486,0.2708808597482953,0.2781387016247074,0.2943436935074879,0.4081238457710345,0.4185401997497051,0.4692836968061266,0.5063681882486003,0.5159649175332904,0.5325379751706755,0.5360578359647364,0.6241648251700718,0.7098515742690559,0.7917608352152957,0.8819954229487821,0.9207472962544876,0.9523757353605689,0.9523757353605689,0.9906804105104655],[0.03547961071123397,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1609933556708064,0.1609933556708064,0.1609933556708064,0.1935201792504559,0.1935201792504559,0.1935201792504559,0.1935201792504559,0.1967529537401189,0.1967529537401189,0.1967529537401189,0.1967529537401189,0.1967529537401189,0.2095215538531188,0.2460489149021521,0.2666440178158938,0.292764063172165,0.43803203617346,0.4493009795476042,0.4493009795476042,0.4578679676783145,0.6061616686030211,0.6061616686030211,0.6569971755285773,0.6621890914858509,0.6621890914858509,0.6621890914858509,0.6621890914858509,0.7489977902040861,0.8281601699805652,0.8987555426768221,0.974837046417075,0.9756044118327779,0.9756044118327779,0.9756044118327779,0.9906804105104655]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>SNP<\/th>\n      <th>n_bins<\/th>\n      <th>cor<\/th>\n      <th>pval<\/th>\n      <th>fdr<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Bfrtip","buttons":["copy","csv","excel","pdf","print"],"pageLength":10,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+<pre class="r"><code># saveRDS(corr_df, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8t.rds&quot;) 
+# write.csv(corr_df, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8t.csv&quot;)
+
+# ——————————————————————————
+# E) merge back to your plotting table and call your function
+result2 &lt;- result_norm %&gt;%
+  left_join(corr_df, by=&quot;SNP&quot;) %&gt;%
+  left_join(loci, by=&quot;SNP&quot;)
+
+# saveRDS(result2, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/result2_CD8T.rds&quot;) </code></pre>
+<div id="plotting-fdr" class="section level4">
+<h4>Plotting FDR</h4>
+<pre class="r"><code>result2_plot &lt;- result2[which(result2$pval&lt;0.05),]
+
+plot_snp_cs_correlation_cpm(
+  df        = result2_plot,
+  cor_col   = &quot;cor&quot;,
+  pval_col  = &quot;pval&quot;,
+  threshold = 0.5,
+  facet_ncol= 4
+)</code></pre>
+<pre><code>Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead.
+This warning is displayed once every 8 hours.
+Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+generated.</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-43-1.png" width="1536" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>combos &lt;- result2[which(result2$fdr&lt;0.15),] %&gt;%
+  distinct(LOCUS, SNP) %&gt;%
+  arrange(LOCUS, SNP)
+  
+finedir &lt;- &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/&quot;
+
+# 3) loop over all pairs, save PDF
+for(i in seq_len(nrow(combos))){
+  L &lt;- combos$LOCUS[i]
+  S &lt;- combos$SNP[i]
+  cat(sprintf(&quot;Plotting %s / %s …\n&quot;, L, S))
+  # pdf(file=sprintf(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/HemaNK_%s_%s.pdf&quot;,L, S) , width = 6, height = 6)
+  print(make_pair_plot(trait = &quot;IBD&quot;, L, S,flank=3e5))
+  # dev.off()
+}</code></pre>
+<pre><code>Plotting 42 / rs6677188 …</code></pre>
+<pre><code>rs6677188, chromosome 1, position 67440403 to 68040403</code></pre>
+<pre><code>1866 SNPs/datapoints</code></pre>
+<pre><code>rs6677188, chromosome 1, position 67440403 to 68040403</code></pre>
+<pre><code>1866 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)
+Plotting 311 / rs9834996 …</code></pre>
+<pre><code>rs9834996, chromosome 3, position 48454877 to 49054877</code></pre>
+<pre><code>709 SNPs/datapoints</code></pre>
+<pre><code>8 tracks needed to show all genes</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-2.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>rs9834996, chromosome 3, position 48454877 to 49054877</code></pre>
+<pre><code>709 SNPs/datapoints</code></pre>
+<pre><code>8 tracks needed to show all genes</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-3.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)
+Plotting 614 / rs17056705 …</code></pre>
+<pre><code>rs17056705, chromosome 5, position 158469253 to 159069253</code></pre>
+<pre><code>911 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-4.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>rs17056705, chromosome 5, position 158469253 to 159069253
+911 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-5.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)
+Plotting 663 / rs67289879 …</code></pre>
+<pre><code>rs67289879, chromosome 6, position 41707403 to 42307403</code></pre>
+<pre><code>842 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-6.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>rs67289879, chromosome 6, position 41707403 to 42307403
+842 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-7.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)
+Plotting 1175 / rs7933433 …</code></pre>
+<pre><code>rs7933433, chromosome 11, position 127894450 to 128494450</code></pre>
+<pre><code>907 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-8.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>rs7933433, chromosome 11, position 127894450 to 128494450
+907 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-9.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)
+Plotting 1355 / rs194746 …</code></pre>
+<pre><code>rs194746, chromosome 14, position 68982887 to 69582887</code></pre>
+<pre><code>2125 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-10.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>rs194746, chromosome 14, position 68982887 to 69582887
+2125 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-11.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)
+Plotting 1651 / rs259958 …</code></pre>
+<pre><code>rs259958, chromosome 20, position 57528583 to 58128583</code></pre>
+<pre><code>1787 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-12.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>rs259958, chromosome 20, position 57528583 to 58128583
+1787 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-13.png" width="672" style="display: block; margin: auto;" /><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-44-14.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>integer(0)</code></pre>
+<pre class="r"><code>make_pair_plot &lt;- function(trait, locus_id, snp_id, flank = 5e5){
+  # a) read the susie file for this locus
+  fname &lt;- file.path(finedir,
+                     sprintf(&quot;%s_%s_susie_L1_finemapping_polyfun.txt.gz&quot;, trait, locus_id))
+  ss &lt;- fread(fname)
+  
+  # b) rename to the names locuszoomr expects
+  ss2 &lt;- ss %&gt;%
+    dplyr::rename(
+      rsid         = SNP,
+      chrom        = CHR,
+      pos          = BP,
+      other_allele = A1,
+      effect_allele= A2,
+      p            = P      # for the first plot
+    ) %&gt;%
+    # keep the PIP column around
+    mutate(PIP2 = 10^(-PIP))
+  # 
+  # # c) panel 1: classic –log10(P)
+  # loc1 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank,
+  #            ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+  # p1 &lt;- locus_plot(loc1, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – LP&quot;))
+  
+  # d) panel 2: PIP² as y
+  ss2 &lt;- ss %&gt;%
+    # keep the PIP column around
+    mutate(PIP2 = 10^(-PIP))%&gt;%
+    dplyr::rename(
+      rsid         = SNP,
+      chrom        = CHR,
+      pos          = BP,
+      other_allele = A1,
+      effect_allele= A2,
+      p            = PIP2      # for the first plot
+    ) 
+  loc2 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank,
+             ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+  p2 &lt;- locus_plot(loc2, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – PIP&quot;))
+  
+  # e) combine side‐by‐side
+  # p1 + 
+  p2
+}</code></pre>
+<pre class="r"><code>combos1 &lt;- combos[combos$SNP==&quot;rs7933433&quot;,]
+# 3) loop over all pairs, save PDF
+for(i in seq_len(nrow(combos1))){
+  L &lt;- combos1$LOCUS[i]
+  S &lt;- combos1$SNP[i]
+  cat(sprintf(&quot;Plotting %s / %s …\n&quot;, L, S))
+  # pdf(file=sprintf(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/HemaNK_%s_%s_5e3.pdf&quot;,L, S) , width = 6, height = 6)
+  print(make_pair_plot(trait = &quot;IBD&quot;, L, S,flank=5e3))
+  # dev.off()
+}</code></pre>
+<pre><code>Plotting 1175 / rs7933433 …</code></pre>
+<pre><code>rs7933433, chromosome 11, position 128189450 to 128199450</code></pre>
+<pre><code>32 SNPs/datapoints</code></pre>
+<pre><code>No gene transcripts</code></pre>
+<pre><code>No genes to plot</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-46-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>NULL</code></pre>
+<pre class="r"><code>make_pair_plot2 &lt;- function(trait, locus_id, snp_id, start = NULL, stop = NULL, flank = 5e5){
+  # a) read the susie file for this locus
+  fname &lt;- file.path(finedir,
+                     sprintf(&quot;%s_%s_susie_L1_finemapping_polyfun.txt.gz&quot;, trait, locus_id))
+  ss &lt;- fread(fname)
+  
+  # b) rename to the names locuszoomr expects
+  ss2 &lt;- ss %&gt;%
+    dplyr::rename(
+      rsid         = SNP,
+      chrom        = CHR,
+      pos          = BP,
+      other_allele = A1,
+      effect_allele= A2,
+      p            = P      # for the first plot
+    ) %&gt;%
+    # keep the PIP column around
+    mutate(PIP2 = 10^(-PIP))
+  
+  # d) panel 2: PIP² as y
+  ss2 &lt;- ss %&gt;%
+    # keep the PIP column around
+    mutate(PIP2 = 10^(-PIP)) %&gt;%
+    dplyr::rename(
+      rsid         = SNP,
+      chrom        = CHR,
+      pos          = BP,
+      other_allele = A1,
+      effect_allele= A2,
+      p            = PIP2      # for the second plot
+    ) 
+  
+  # Create locus object with either start/stop OR flank
+  if (!is.null(start) &amp;&amp; !is.null(stop)) {
+    # Use explicit genomic coordinates
+    loc2 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank,
+             ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+    loc2$xrange &lt;- c(start, stop)
+  } else {
+    # Use flank distance
+    loc2 &lt;- locus(data = ss2, 
+                  index_snp = snp_id, 
+                  flank = flank,
+                  ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+  }
+  
+  p2 &lt;- locus_plot(loc2, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – PIP&quot;))
+  
+  # e) return plot
+  p2
+}</code></pre>
+<pre class="r"><code>for(i in seq_len(nrow(combos1))){
+  L &lt;- combos1$LOCUS[i]
+  S &lt;- combos1$SNP[i]
+  cat(sprintf(&quot;Plotting %s / %s …\n&quot;, L, S))
+  # pdf(file=sprintf(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/HemaNK_%s_%s_4.pdf&quot;,L, S) , width = 6, height = 3)
+  print(make_pair_plot2(trait = &quot;IBD&quot;, L, S, start = 128190000, stop = 128380000, flank=3e6))
+  # dev.off()
+}</code></pre>
+<pre><code>Plotting 1175 / rs7933433 …</code></pre>
+<pre><code>rs7933433, chromosome 11, position 125194450 to 131194450</code></pre>
+<pre><code>6749 SNPs/datapoints</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-48-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre><code>NULL</code></pre>
+<pre class="r"><code>plot_snp_accessibility &lt;- function(chr,
+                                   snp_pos,
+                                   window_size = 5e4,
+                                   peak_mat,            # SummarizedExperiment or dgCMatrix
+                                   Hema_NK,             # data frame with Cell_ID and cs_bin
+                                   bin_lib,             # tibble with cs_bin and bin_lib_size
+                                   genome_build = &quot;hg19&quot;,
+                                   gene_annotation = TRUE,
+                                   snp_id = NULL) {
+
+  region_start &lt;- snp_pos - window_size
+  region_end   &lt;- snp_pos + window_size
+
+  # 1. Extract peaks
+  if (inherits(peak_mat, &quot;SummarizedExperiment&quot;)) {
+    peak_gr &lt;- rowRanges(peak_mat)
+    counts_mat &lt;- assay(peak_mat, &quot;counts&quot;)
+  } else if (inherits(peak_mat, &quot;dgCMatrix&quot;)) {
+    stop(&quot;dgCMatrix provided but no rowRanges. Please supply SummarizedExperiment with rowRanges.&quot;)
+  } else {
+    stop(&quot;Unsupported peak_mat format.&quot;)
+  }
+
+  sel_peaks &lt;- subset(peak_gr,
+                      seqnames == chr &amp;
+                      start &lt;= region_end &amp;
+                      end &gt;= region_start)
+
+  if (length(sel_peaks) == 0) {
+    warning(&quot;No peaks found in window.&quot;)
+    return(NULL)
+  }
+
+  # 2. Cells per cs_bin
+  cells_by_bin &lt;- Hema_NK %&gt;%
+    group_by(cs_bin) %&gt;%
+    summarize(cells = list(Cell_ID), .groups = &quot;drop&quot;) %&gt;%
+    deframe()
+
+  # 3. Subset count matrix
+  peak_names &lt;- names(sel_peaks)
+  counts_mat_sub &lt;- counts_mat[peak_names, , drop = FALSE]
+
+  # 4. Bin counts
+  bin_counts &lt;- lapply(cells_by_bin, function(cells) {
+    valid_cells &lt;- intersect(cells, colnames(counts_mat_sub))
+    rowSums(counts_mat_sub[, valid_cells, drop = FALSE])
+  })
+  names(bin_counts) &lt;- paste0(&quot;bin&quot;, names(bin_counts))
+
+  # 5. Normalize to CPM
+  bin_lib_vec &lt;- bin_lib %&gt;% dplyr::select(cs_bin, bin_lib_size) %&gt;% deframe()
+
+  bin_counts_cpm &lt;- mapply(function(raw_counts, bin_name) {
+    bin_idx &lt;- sub(&quot;.*bin&quot;, &quot;&quot;, bin_name)
+    lib_size &lt;- bin_lib_vec[bin_idx]
+    (raw_counts / lib_size) * 1e6
+  }, raw_counts = bin_counts, bin_name = names(bin_counts), SIMPLIFY = FALSE)
+
+  # 6. Tracks
+  dt_tracks &lt;- mapply(function(counts, bin_name) {
+    DataTrack(
+      range = sel_peaks,
+      data = counts,
+      genome = genome_build,
+      chromosome = chr,
+      name = bin_name,
+      type = &quot;histogram&quot;,
+      ylim = c(0, max(unlist(bin_counts_cpm)) * 1.05),
+      # *** Make background white ***
+      background.panel = &quot;white&quot;,
+      background.title = &quot;white&quot;,
+      col.histogram = &quot;#1f78b4&quot;,
+      fill.histogram = &quot;#a6cee3&quot;,
+      cex.axis = 0.7,
+      cex.title  = 0.6,
+      just.group = &quot;right&quot;,
+      fontsize  = 12
+    )
+  }, counts = bin_counts_cpm, bin_name = names(bin_counts_cpm), SIMPLIFY = FALSE)
+  
+  axisTrack &lt;- GenomeAxisTrack()
+
+  # 7. Optional Gene Track
+  geneTrack &lt;- NULL
+  if (gene_annotation) {
+    if (!requireNamespace(&quot;EnsDb.Hsapiens.v75&quot;, quietly = TRUE)) {
+      warning(&quot;EnsDb.Hsapiens.v75 not available. Skipping gene track.&quot;)
+    } else {
+      library(EnsDb.Hsapiens.v75)
+      library(AnnotationFilter)
+      chr_ensembl &lt;- sub(&quot;^chr&quot;, &quot;&quot;, chr)
+      # Construct gene annotation using filters
+      genes_gr &lt;- genes(
+        EnsDb.Hsapiens.v75,
+        filter = AnnotationFilterList(
+          SeqNameFilter(chr_ensembl),
+          GeneStartFilter(region_end, condition = &quot;&lt;=&quot;),
+          GeneEndFilter(region_start, condition = &quot;&gt;=&quot;)
+        ),
+        return.type = &quot;GRanges&quot;
+      )
+      # Build GeneRegionTrack from that GRanges
+      geneTrack &lt;- GeneRegionTrack(
+        range     = genes_gr,
+        genome    = &quot;GRCh37&quot;,
+        chromosome = chr,
+        name      = &quot;Genes&quot;,
+        transcriptAnnotation = &quot;symbol&quot;,
+        stacking  = &quot;squish&quot;,
+        rotation.title = 0,
+        cex.title = 0.6,
+        fontsize  = 12,
+        rotation.title = 0
+      )
+    }
+  }
+
+  # 8. SNP annotation
+  snpTrack &lt;- AnnotationTrack(
+    GRanges(chr, IRanges(snp_pos, snp_pos)),
+    name   = ifelse(is.null(snp_id), paste0(&quot;SNP @&quot;, snp_pos), snp_id),
+    genome = genome_build,
+    fill   = &quot;red&quot;,
+    col    = &quot;red&quot;,
+    lwd = 5,
+    fontsize  = 8,
+    rotation.title = 0
+  )
+
+  # 9. Plot
+  plotTracks(
+    c(list(axisTrack, snpTrack), if (!is.null(geneTrack)) list(geneTrack), dt_tracks),
+    from = region_start,
+    to = region_end,
+    transcriptAnnotation = &quot;symbol&quot;,
+    main = paste0(ifelse(is.null(snp_id), &quot;&quot;, snp_id), &quot; ±&quot;, window_size/1000, &quot;kb&quot;),
+    background.panel = &quot;white&quot;,
+    col.axis = &quot;black&quot;,
+    cex.title = 0.6,
+    fontfamily.title = &quot;sans&quot;,
+    type = &quot;histogram&quot;,
+    grid = TRUE,
+    col.grid = &quot;gray&quot;,
+    lty.grid = &quot;dotted&quot;
+  )
+}</code></pre>
+<pre class="r"><code>Hema_NK &lt;- Hema_subset
+
+# pdf(file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_rs7933433_5e3.pdf&quot;, width = 6, height = 6)
+plot_snp_accessibility(
+  chr         = &quot;chr11&quot;,
+  snp_pos     = 128194450,
+  window_size = 5e3,
+  peak_mat    = Hema_MPAL_subset,
+  Hema_NK     = Hema_NK,
+  bin_lib     = bin_lib,
+  snp_id      = &quot;rs7933433&quot;
+)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-50-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># dev.off()</code></pre>
+</div>
+</div>
+<div
+id="obtain-scenic-regulon-from-murim-chois-group-from-covid19-paper"
+class="section level3">
+<h3>Obtain SCENIC regulon from Murim Choi’s group from COVID19
+paper</h3>
+<pre class="r"><code>regulons &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/qtl_mapping/Regulon/regulons.rds&quot;)
+head(regulons, n = 2)</code></pre>
+<pre><code>$`AR_(+)`
+ [1] &quot;SPOCD1&quot;  &quot;PPP1R21&quot; &quot;SPARC&quot;   &quot;PACSIN1&quot; &quot;PNOC&quot;    &quot;FAM221B&quot; &quot;RHOBTB1&quot;
+ [8] &quot;PNMA1&quot;   &quot;MAP1A&quot;   &quot;ARHGAP6&quot;
+
+$`ARNTL_(+)`
+  [1] &quot;C1orf174&quot;  &quot;PER3&quot;      &quot;RUNX3&quot;     &quot;POU3F1&quot;    &quot;RLF&quot;       &quot;LRP8&quot;     
+  [7] &quot;ALG6&quot;      &quot;SYDE2&quot;     &quot;ZNF644&quot;    &quot;TRIM33&quot;    &quot;ZNF697&quot;    &quot;UBE2Q1&quot;   
+ [13] &quot;COPA&quot;      &quot;C1orf21&quot;   &quot;ASPM&quot;      &quot;KLHL12&quot;    &quot;LPGAT1&quot;    &quot;RAB3GAP2&quot; 
+ [19] &quot;WDR26&quot;     &quot;NUP133&quot;    &quot;ARID4B&quot;    &quot;GRHL1&quot;     &quot;EML4&quot;      &quot;DYNC2LI1&quot; 
+ [25] &quot;CLASP1&quot;    &quot;UBXN4&quot;     &quot;EPC2&quot;      &quot;FASTKD1&quot;   &quot;CASP8&quot;     &quot;SGPP2&quot;    
+ [31] &quot;HRH1&quot;      &quot;COLQ&quot;      &quot;NKTR&quot;      &quot;SNRK&quot;      &quot;SACM1L&quot;    &quot;FYCO1&quot;    
+ [37] &quot;CXCR6&quot;     &quot;ARHGEF3&quot;   &quot;ZBTB11&quot;    &quot;SPICE1&quot;    &quot;USF3&quot;      &quot;UMPS&quot;     
+ [43] &quot;NPHP3&quot;     &quot;GK5&quot;       &quot;ATP11B&quot;    &quot;UBXN7&quot;     &quot;ZNF141&quot;    &quot;TRMT44&quot;   
+ [49] &quot;DHX15&quot;     &quot;KLF3&quot;      &quot;PDGFRA&quot;    &quot;YTHDC1&quot;    &quot;CNOT6L&quot;    &quot;GPRIN3&quot;   
+ [55] &quot;RPL34-AS1&quot; &quot;ZGRF1&quot;     &quot;ELF2&quot;      &quot;GALNT7&quot;    &quot;LPCAT1&quot;    &quot;NIPBL&quot;    
+ [61] &quot;RICTOR&quot;    &quot;PDE4D&quot;     &quot;PIK3R1&quot;    &quot;FOXD1&quot;     &quot;ARHGEF28&quot;  &quot;CCNH&quot;     
+ [67] &quot;CHD1&quot;      &quot;EFNA5&quot;     &quot;ARHGAP26&quot;  &quot;HMGXB3&quot;    &quot;GALNT10&quot;   &quot;CNOT8&quot;    
+ [73] &quot;SPDL1&quot;     &quot;RNF44&quot;     &quot;HIST1H1D&quot;  &quot;DAAM2&quot;     &quot;ADGRB3&quot;    &quot;FYN&quot;      
+ [79] &quot;FAM184A&quot;   &quot;SERINC1&quot;   &quot;IFNGR1&quot;    &quot;UTRN&quot;      &quot;STXBP5&quot;    &quot;SYNE1&quot;    
+ [85] &quot;SYTL3&quot;     &quot;IGF2R&quot;     &quot;HOXA5&quot;     &quot;AUTS2&quot;     &quot;FZD1&quot;      &quot;AKAP9&quot;    
+ [91] &quot;FAM133B&quot;   &quot;LMTK2&quot;     &quot;KMT2E&quot;     &quot;MKLN1&quot;     &quot;GALNT11&quot;   &quot;VPS37A&quot;   
+ [97] &quot;SLC39A14&quot;  &quot;CCDC25&quot;    &quot;RB1CC1&quot;    &quot;MYBL1&quot;     &quot;WWP1&quot;      &quot;NBN&quot;      
+[103] &quot;GEM&quot;       &quot;RAD54B&quot;    &quot;VPS13B&quot;    &quot;UBR5&quot;      &quot;SAMD12&quot;    &quot;MAFA&quot;     
+[109] &quot;RNF38&quot;     &quot;CBWD6&quot;     &quot;FAM27C&quot;    &quot;AGTPBP1&quot;   &quot;TEX10&quot;     &quot;TMEM245&quot;  
+[115] &quot;NPDC1&quot;     &quot;CELF2&quot;     &quot;ZNF248&quot;    &quot;SLC25A16&quot;  &quot;VPS26A&quot;    &quot;SUPV3L1&quot;  
+[121] &quot;ACTA2&quot;     &quot;TNKS2&quot;     &quot;FGFBP3&quot;    &quot;PI4K2A&quot;    &quot;ITPRIP&quot;    &quot;FAM160B1&quot; 
+[127] &quot;FAM53B&quot;    &quot;NUP98&quot;     &quot;ARNTL&quot;     &quot;FAR1&quot;      &quot;CKAP5&quot;     &quot;MADD&quot;     
+[133] &quot;ATG2A&quot;     &quot;KDM2A&quot;     &quot;GRK2&quot;      &quot;SYTL2&quot;     &quot;ALG9&quot;      &quot;DDX6&quot;     
+[139] &quot;TBCEL&quot;     &quot;KDM5A&quot;     &quot;YAF2&quot;      &quot;SCAF11&quot;    &quot;SENP1&quot;     &quot;LIMA1&quot;    
+[145] &quot;USP15&quot;     &quot;MON2&quot;      &quot;CNOT2&quot;     &quot;NTN4&quot;      &quot;BRAP&quot;      &quot;PTPN11&quot;   
+[151] &quot;VPS37B&quot;    &quot;CDADC1&quot;    &quot;LIG4&quot;      &quot;ARHGEF7&quot;   &quot;RASA3&quot;     &quot;PRKD1&quot;    
+[157] &quot;G2E3&quot;      &quot;HECTD1&quot;    &quot;RALGAPA1&quot;  &quot;SOS2&quot;      &quot;FBXO34&quot;    &quot;ZBTB1&quot;    
+[163] &quot;DCAF5&quot;     &quot;FCF1&quot;      &quot;TDP1&quot;      &quot;DICER1&quot;    &quot;DYNC1H1&quot;   &quot;BUB1B&quot;    
+[169] &quot;TTBK2&quot;     &quot;USP8&quot;      &quot;LEO1&quot;      &quot;FOXB1&quot;     &quot;RORA&quot;      &quot;RAB8B&quot;    
+[175] &quot;HERC1&quot;     &quot;C15orf61&quot;  &quot;SIN3A&quot;     &quot;ABHD17C&quot;   &quot;FANCI&quot;     &quot;CHD2&quot;     
+[181] &quot;SYNM&quot;      &quot;SPSB3&quot;     &quot;SRRM2-AS1&quot; &quot;PDXDC1&quot;    &quot;XPO6&quot;      &quot;FUS&quot;      
+[187] &quot;N4BP1&quot;     &quot;CNEP1R1&quot;   &quot;AP1G1&quot;     &quot;MAF&quot;       &quot;RNF166&quot;    &quot;CPNE7&quot;    
+[193] &quot;ZNF276&quot;    &quot;TUBB3&quot;     &quot;PAFAH1B1&quot;  &quot;TVP23C&quot;    &quot;NATD1&quot;     &quot;NUFIP2&quot;   
+[199] &quot;CASC3&quot;     &quot;PLEKHM1&quot;   &quot;KANSL1&quot;    &quot;KAT7&quot;      &quot;SAMD14&quot;    &quot;HELZ&quot;     
+[205] &quot;BPTF&quot;      &quot;ABCA5&quot;     &quot;SAP30BP&quot;   &quot;MAFG&quot;      &quot;ANKRD12&quot;   &quot;RNMT&quot;     
+[211] &quot;ESCO1&quot;     &quot;SMAD4&quot;     &quot;MBP&quot;       &quot;CAMSAP3&quot;   &quot;MAP2K7&quot;    &quot;KANK2&quot;    
+[217] &quot;GATAD2A&quot;   &quot;LENG8-AS1&quot; &quot;LENG8&quot;     &quot;MZF1-AS1&quot;  &quot;RASSF2&quot;    &quot;RALGAPA2&quot; 
+[223] &quot;GZF1&quot;      &quot;PHF20&quot;     &quot;STX16&quot;     &quot;HLCS&quot;      &quot;DYRK1A&quot;    &quot;DIP2A&quot;    
+[229] &quot;MED15&quot;     &quot;PI4KA&quot;     &quot;GNAZ&quot;      &quot;RNF185&quot;    &quot;CDC42EP1&quot;  &quot;H1F0&quot;     
+[235] &quot;LINC00899&quot; &quot;SCML1&quot;     &quot;DDX3X&quot;     &quot;MAOA&quot;      &quot;NUDT10&quot;    &quot;TCEAL2&quot;   
+[241] &quot;PLXNA3&quot;   </code></pre>
+<pre class="r"><code>regulons_metadata &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/qtl_mapping/Regulon/20251023_regulonActivity_byCellType.txt&quot;)</code></pre>
+<pre><code>Warning in
+fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/qtl_mapping/Regulon/20251023_regulonActivity_byCellType.txt&quot;):
+Detected 7 column names but the data has 8 columns (i.e. invalid file). Added 1
+extra default column name for the first column which is guessed to be row names
+or an index. Use setnames() afterwards if this guess is not correct, or fix the
+file write command that created the file to create a valid file.</code></pre>
+<pre class="r"><code>head(regulons_metadata)</code></pre>
+<pre><code>         V1          B      CD4 T      CD8 T         DC       Mono         NK
+     &lt;char&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;
+1:    AR(+) 0.02508552 0.02866512 0.01475375 0.01766305 0.01334195 0.01387814
+2: ARNTL(+) 0.07096004 0.07566223 0.08684705 0.05151039 0.05227495 0.08881536
+3: ASCL2(+) 0.02781975 0.05043754 0.17032801 0.07397276 0.07440675 0.28069875
+4:  ATF3(+) 0.11796497 0.11417777 0.11745215 0.16779340 0.18146039 0.12050533
+5:  ATF4(+) 0.11811879 0.11872563 0.11852863 0.13499542 0.13541755 0.11527107
+6:  ATF5(+) 0.10847394 0.08671471 0.09522604 0.17482009 0.19705289 0.10700722
+      other T
+        &lt;num&gt;
+1: 0.01527497
+2: 0.10456649
+3: 0.11309073
+4: 0.11597445
+5: 0.11508372
+6: 0.08969387</code></pre>
+<div id="calculate-enrichment-of-our-gene-list-in-regulons"
+class="section level4">
+<h4>Calculate enrichment of our gene list in regulons</h4>
+<ol style="list-style-type: decimal">
+<li>get gene list (nearest genes to the variants with correlation &gt;
+0.2)</li>
+</ol>
+<p>CD8T cells</p>
+<pre class="r"><code># srun --mem-per-cpu=64GB --time=6:00:00 --pty /bin/bash
+# module load R/4.3.3 
+# R 
+# .libPaths(c(.libPaths(), &quot;/dartfs-hpc/admin/opt/el8/Rlibs/4.3/&quot;, &quot;/dartfs/rc/lab/S/Szhao/liyang/R/x86_64-pc-linux-gnu-library/4.3&quot;))
+# library(data.table)
+
+# polyfun_res &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/IBD_finemapped_susie_L1.txt.gz&quot;)
+corr_df &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8.rds&quot;)
+corr_df_polyfun_res &lt;- merge(corr_df, polyfun_res, by=&quot;SNP&quot;)
+# saveRDS(corr_df_polyfun_res,file= &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8_polyfun.rds&quot;)
+
+library(GenomicRanges)
+library(AnnotationDbi)
+library(org.Hs.eg.db)
+
+.libPaths(c(.libPaths(), &quot;/dartfs/rc/lab/S/Szhao/liyang/conda/base_clone/lib/R/library&quot;))
+
+library(TxDb.Hsapiens.UCSC.hg19.knownGene)
+
+# Convert SNPs table to GRanges 
+corr_df_polyfun_res &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8_polyfun.rds&quot;)
+corr_df_polyfun_res &lt;- corr_df_polyfun_res[which(abs(corr_df_polyfun_res$cor)&gt;0.2),]
+gr_snps &lt;- GRanges(
+  seqnames = paste0(&quot;chr&quot;, corr_df_polyfun_res$CHR),
+  ranges = IRanges(start = corr_df_polyfun_res$BP, end = corr_df_polyfun_res$BP),
+  SNP = corr_df_polyfun_res$SNP
+)
+
+# Get hg19 gene coordinates
+genes &lt;- genes(TxDb.Hsapiens.UCSC.hg19.knownGene)
+genes &lt;- keepStandardChromosomes(genes, pruning.mode = &quot;coarse&quot;)
+
+# Get gene symbols
+gene_symbols &lt;- mapIds(org.Hs.eg.db,
+                       keys = genes$gene_id,
+                       column = &quot;SYMBOL&quot;,
+                       keytype = &quot;ENTREZID&quot;,
+                       multiVals = &quot;first&quot;)
+genes$gene_name &lt;- gene_symbols
+
+# Find nearest genes *and compute distances* 
+nearest_hits &lt;- nearest(gr_snps, genes, select = &quot;all&quot;)
+distances &lt;- distance(gr_snps[queryHits(nearest_hits)],
+                      genes[subjectHits(nearest_hits)])
+
+# nearest_tbl &lt;- data.frame(
+#   SNP = gr_snps$SNP[queryHits(nearest_hits)],
+#   CHR = seqnames(gr_snps)[queryHits(nearest_hits)],
+#   BP = start(gr_snps)[queryHits(nearest_hits)],
+#   gene_id = genes$gene_id[subjectHits(nearest_hits)],
+#   gene_name = genes$gene_name[subjectHits(nearest_hits)],
+#   dist = mcols(nearest_hits)$distance
+# )
+nearest_tbl &lt;- data.frame(
+  SNP       = mcols(gr_snps)$SNP[queryHits(nearest_hits)],
+  CHR       = as.character(seqnames(gr_snps))[queryHits(nearest_hits)],
+  BP        = start(gr_snps)[queryHits(nearest_hits)],
+  gene_id   = mcols(genes)$gene_id[subjectHits(nearest_hits)],
+  gene_name = mcols(genes)$gene_name[subjectHits(nearest_hits)],
+  dist      = distance(gr_snps[queryHits(nearest_hits)], genes[subjectHits(nearest_hits)])
+)
+
+# Background gene set for GSEA
+target_genes &lt;- unique(nearest_tbl$gene_name)
+
+# Save or inspect
+write.table(target_genes, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/CD8_target_genes_for_GSEA.txt&quot;,
+            quote = FALSE, row.names = FALSE, col.names = FALSE)
+# head(nearest_tbl)
+# saveRDS(nearest_tbl, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/nearest_tbl.rds&quot;) </code></pre>
+<ol start="2" style="list-style-type: decimal">
+<li>Calculate enrichment</li>
+</ol>
+<pre class="r"><code># Updated ORA 
+
+target_genes &lt;- unlist(c(fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/CD8_target_genes_for_GSEA.txt&quot;, header=F)))
+
+# Background universe = all unique genes in regulons
+all_genes &lt;- unique(unlist(regulons))
+
+# tf &lt;- &quot;TCF7_(+)&quot;
+test_enrichment &lt;- function(tf, target_genes, regulons, all_genes) {
+  tf_targets &lt;- regulons[[tf]]
+  
+  # Get counts for the 2x2 table
+  # a_overlap &lt;- sum(target_genes %in% tf_targets)
+  # b_target_not_regulon &lt;- length(target_genes) - a_overlap
+  # c_regulon_not_target &lt;- length(tf_targets) - a_overlap
+  # d_not_in_either &lt;- length(all_genes) - length(target_genes) - length(tf_targets) + a_overlap
+  a &lt;- sum(target_genes %in% tf_targets)
+  b &lt;- length(target_genes) - a
+  c &lt;- length(tf_targets) 
+  d &lt;- 2e4 - c
+  
+  # Build contingency table
+  mat &lt;- matrix(c(
+    a, c,
+    b, d
+  ), nrow = 2, byrow = TRUE) # Note: byrow = TRUE is safer
+  
+  # Fisher’s test
+  p &lt;- fisher.test(mat, alternative = &quot;greater&quot;)$p.value
+  fold_enrichment &lt;- fisher.test(mat, alternative = &quot;greater&quot;)$estimate
+  
+  data.frame(
+    TF = tf,
+    Overlap = a,
+    Regulon_size = length(tf_targets),
+    P_value = p,
+    Fold_Enrichment = fold_enrichment, # Add this
+    Overlap_genes = paste(intersect(target_genes, tf_targets), collapse = &quot;, &quot;)
+  )
+}
+
+# A one-sided Fisher&#39;s exact test (alternative = &quot;greater&quot;) was then applied to each table to determine whether the observed overlap exceeded what would be expected by chance. The strength of enrichment was quantified using the odds ratio returned by the test
+
+# Run across all regulons
+results &lt;- do.call(rbind, lapply(names(regulons), test_enrichment, target_genes, regulons, all_genes))
+
+# subset regulons to those with &lt; 500 genes
+# results &lt;- results[which(results$Regulon_size &lt; 500), ]
+results$FDR &lt;- p.adjust(results$P_value, method = &quot;fdr&quot;)
+
+# View top hits
+results &lt;- results[order(results$P_value), ]
+# head(results)
+
+# get significantly enriched regulons 
+results_sig &lt;- results[results$FDR&lt;0.2,]</code></pre>
+<p>Output results with cell type level (NK cells) enrichment scores for
+each regulon. Each AUC value is a quantitative measure of how active a
+transcription factor’s regulon (TF + target genes) is in a given cell or
+cell type.The AUC measures the enrichment of the regulon’s target genes
+in the top of the ranked list.</p>
+<pre class="r"><code># get NK cell enrichment score (AUC regulon activity scores)
+regulons_metadata$TF &lt;- gsub(&quot;\\((\\+|-)\\)&quot;, &quot;_(\\1)&quot;, regulons_metadata$V1)
+  # gsub(&quot;\\(\\+&quot;, &quot;_(+)&quot;, regulons_metadata$V1)
+# results_sig_NK &lt;- merge(results_sig, regulons_metadata[, c(&quot;TF&quot;, &quot;NK&quot;)], by=&quot;TF&quot;)
+results_sig_CD8T &lt;- merge(results_sig, regulons_metadata[, c(&quot;TF&quot;, &quot;CD8 T&quot;)], by=&quot;TF&quot;)
+
+# write.csv(results_sig_CD8T, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/regulon_results_sig_CD8T.csv&quot;)
+
+datatable(results_sig_CD8T, extensions = &#39;Buttons&#39;,
+  options = list(
+    dom        = &#39;Bfrtip&#39;,
+    buttons    = c(&#39;copy&#39;, &#39;csv&#39;, &#39;excel&#39;, &#39;pdf&#39;, &#39;print&#39;),
+    pageLength = 10
+  ))</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-cee793c880564f370ead" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-cee793c880564f370ead">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"],["ATF3_(+)","BACH1_(+)","CREM_(+)","DDIT3_(+)","EGR2_(+)","ELF1_(+)","ETS1_(+)","ETS2_(+)","FOS_(+)","FOSB_(+)","FOSL2_(+)","HIF1A_(+)","IRF1_(+)","KLF9_(+)","MAFF_(+)","REL_(+)","RELB_(+)","SP1_(+)","SPIB_(+)","TCF7_(+)"],[7,9,8,4,3,14,19,10,13,8,10,9,13,5,7,9,9,5,10,2],[1350,1815,1087,281,235,3801,6521,1608,2972,1618,2182,1725,3189,599,1240,2099,1604,500,2440,18],[0.009478366681822979,0.004113514547453272,0.0005959309119100206,0.001649996736366495,0.008852573300768982,0.004432522948777607,0.009758083777134779,0.0004142894708786909,0.001377706234600992,0.007168647129871765,0.004217985577166715,0.002924458793093278,0.002642137544893093,0.004260582510930775,0.006043009610549972,0.0105260014695971,0.001777257866835315,0.00197178273334903,0.009255160761920679,0.0005843621247405312],[3.334262606554415,3.339434812111307,4.970710916861218,8.767867593443563,7.644172511139585,2.711954541199678,2.31011382676107,4.398727960949757,3.23813183624207,3.245668301159346,3.140328070956771,3.531028193912107,2.979353193267623,5.223021143537737,3.651409887396469,2.842575381633531,3.822272375318021,6.288829690397548,2.767769890853284,65.12211642366105],["ZFP36L2, TRIB1, PTGER4, ZFP36L1, IRF1, PTPN2, STAT3","PRKCB, TRIB1, ZFP36L1, IRF1, TNFSF8, LPP, TBC1D1, ERRFI1, TPD52L2","ZFP36L2, CIITA, PTGER4, IRF1, TNFSF8, IL23R, PTPN2, ERRFI1","TRIB1, PTGER4, ZFP36L1, ERRFI1","TRIB1, ZFP36L1, IRF1","SMARCE1, ZFP36L2, POM121C, PTGER4, IRF1, ZNF831, TNFSF8, LPP, IL23R, PTPN2, STAT3, IL19, ETS1, IP6K2","SMARCE1, ZFP36L2, PRKCB, UCKL1, POM121C, PTGER4, IRF1, ZNF831, TNFSF8, NELFCD, LPP, CCND3, RMI2, STAT3, ERRFI1, ELP6, RORC, ETS1, IP6K2","ZFP36L2, CIITA, TRIB1, ZFP36L1, IRF1, IL10, TNFSF8, CTIF, PTPN2, TPD52L2","ZFP36L2, CIITA, TRIB1, PTGER4, ZFP36L1, IRF1, ZNF831, IL10, LPP, CCND3, CTIF, PTPN2, STAT3","ZFP36L2, TRIB1, PTGER4, ZFP36L1, IRF1, TNFSF8, LPP, IL23R","ZFP36L2, PRKCB, TRIB1, PTGER4, ZFP36L1, IRF1, IL10, ERRFI1, RORC, TPD52L2","TRIB1, ZFP36L1, IRF1, IL10, CTIF, PTPN2, STAT3, ERRFI1, TPD52L2","ZFP36L2, PRKCB, POM121C, TRIB1, PTGER4, IRF1, IL10, LPP, TBC1D1, STAT3, ERRFI1, RORC, IP6K2","ZFP36L2, IL10, TBC1D1, CTIF, STAT3","ZFP36L2, TRIB1, IRF1, IL10, CTIF, IL19, TPD52L2","ZFP36L2, PRKCB, CIITA, POM121C, PTGER4, ZFP36L1, IRF1, LPP, TBC1D1","SMARCE1, ZFP36L1, IRF1, IL10, TNFSF8, CCND3, PTPN2, STAT3, IP6K2","PRKCB, IRF1, LPP, TBC1D1, ERRFI1","SMARCE1, PRKCB, CIITA, UCKL1, PTGER4, ZFP36L1, IRF1, TBC1D1, CCND3, IP6K2","ZFP36L2, ETS1"],[0.1931073421159304,0.1282022022107985,0.07469000762605592,0.105912901105605,0.1931073421159304,0.1282022022107985,0.1931073421159304,0.07469000762605592,0.105912901105605,0.1796940880554523,0.1282022022107985,0.1221773895781192,0.1221773895781192,0.1282022022107985,0.1622979723976278,0.1978888276284256,0.105912901105605,0.105912901105605,0.1931073421159304,0.07469000762605592],[0.117452154424209,0.0748338695749088,0.105450587575489,0.162056228446047,0.061648783064736,0.0850127979217925,0.07964587290159029,0.0776594716214421,0.102814695172319,0.117098864689819,0.0861703999470308,0.0887939033979018,0.0786676456062631,0.123766660265792,0.09109724855867569,0.0722924750295902,0.0828294811184374,0.06377551507136681,0.100863302690507,0.198559857169389]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>TF<\/th>\n      <th>Overlap<\/th>\n      <th>Regulon_size<\/th>\n      <th>P_value<\/th>\n      <th>Fold_Enrichment<\/th>\n      <th>Overlap_genes<\/th>\n      <th>FDR<\/th>\n      <th>CD8 T<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Bfrtip","buttons":["copy","csv","excel","pdf","print"],"pageLength":10,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,7,8]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+<ol start="3" style="list-style-type: decimal">
+<li>Plotting</li>
+</ol>
+<p>Enrichment Plot</p>
+<pre class="r"><code># 1. Create column for -log10(FDR)
+dot_plot_data &lt;- results_sig
+dot_plot_data$TF &lt;- gsub(&quot;_\\(\\+\\)&quot;, &quot;&quot;, dot_plot_data$TF)
+
+# 2. Create the dot plot
+p &lt;- ggplot(dot_plot_data, aes(x = Fold_Enrichment, y = reorder(TF, Fold_Enrichment))) +
+  geom_point(aes(color = FDR, size = Overlap)) +
+  scale_color_gradient(low = &quot;darkred&quot;, high = &quot;lightblue&quot;, name = &quot;FDR&quot;) +
+  scale_size_continuous(name = &quot;Overlap Genes&quot;) +
+  labs(
+    title = &quot;Regulon Enrichment Dot Plot&quot;,
+    x = &quot;Fold enrichment&quot;,
+    y = &quot;Transcription Factor (Regulon)&quot;
+  ) +
+  theme_bw()
+print(p)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-55-1.png" width="480" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new/HemaNK_regulon_enrichment.pdf&quot;, plot=p, width = 5, height = 5)</code></pre>
+<pre class="r"><code>theme_set(theme_minimal() + theme(text = element_text(family = &quot;sans&quot;))) 
+
+p &lt;- ggplot(dot_plot_data, aes(x = Fold_Enrichment, y = reorder(TF, Fold_Enrichment))) +
+  geom_point(aes(color = FDR, size = Overlap)) +
+  scale_color_gradient(low = &quot;darkred&quot;, high = &quot;lightblue&quot;, name = &quot;FDR&quot;) +
+  scale_size_continuous(name = &quot;Overlap Genes&quot;) +
+  labs(
+    title = &quot;Regulon Enrichment Dot Plot&quot;,
+    x = &quot;Fold enrichment&quot;,
+    y = &quot;TF Regulon&quot;
+  ) +
+  theme_bw(base_size = 14) +   # &lt;-- increases base font size
+  theme(
+    plot.title = element_text(size = 16, face = &quot;bold&quot;),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.title = element_text(size = 16),
+    legend.text  = element_text(size = 16),
+    text = element_text(family = &quot;sans&quot;)
+  )
+
+print(p)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-56-1.png" width="576" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_regulon_enrichment2.pdf&quot;, plot=p, width = 6, height = 6)</code></pre>
+</div>
+</div>
+<div id="additional-analysis" class="section level3">
+<h3>Additional analysis</h3>
+<pre class="r"><code># dim(count_matrix)
+# dim(Hema_subset)
+# count_matrix &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/scATAC_Hema1_33K_counts_matrix.rds&quot;)
+
+Hema_subset_le15.5 &lt;- Hema_subset[Hema_subset$cs&lt;=15.5, ]
+Hema_subset_g15.5 &lt;- Hema_subset[Hema_subset$cs&gt;15.5, ]
+
+count_matrix_cd8t_grp1 &lt;- count_matrix[, colnames(count_matrix) %in% Hema_subset_le15.5$Cell_ID]
+count_matrix_cd8t_grp2 &lt;- count_matrix[, colnames(count_matrix) %in% Hema_subset_g15.5$Cell_ID]</code></pre>
+<pre class="r"><code># ============================================================
+# Pseudobulk Differential Accessibility Analysis (scATAC-seq)
+# Two groups, no biological replicates — fixed dispersion DESeq2
+# grp1 = cells with score &lt;= 15.5 | grp2 = cells with score &gt; 15.5
+# ============================================================
+
+library(DESeq2)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# ── 1. Pseudobulk: sum counts across all cells per group ─────────────────────
+pseudo_grp1 &lt;- Matrix::rowSums(count_matrix_cd8t_grp1)
+pseudo_grp2 &lt;- Matrix::rowSums(count_matrix_cd8t_grp2)
+
+pseudo_counts &lt;- cbind(grp1 = pseudo_grp1,
+                       grp2 = pseudo_grp2)
+pseudo_counts &lt;- as.matrix(pseudo_counts)
+
+cat(&quot;Pseudobulk matrix dimensions:&quot;, dim(pseudo_counts), &quot;\n&quot;)</code></pre>
+<pre><code>Pseudobulk matrix dimensions: 452004 2 </code></pre>
+<pre class="r"><code>cat(&quot;Total counts — grp1:&quot;, sum(pseudo_counts[, &quot;grp1&quot;]),
+    &quot; | grp2:&quot;, sum(pseudo_counts[, &quot;grp2&quot;]), &quot;\n&quot;)</code></pre>
+<pre><code>Total counts — grp1: 10643789  | grp2: 13267829 </code></pre>
+<pre class="r"><code># ── 2. Filter low-accessibility peaks ────────────────────────────────────────
+# Keep peaks with &gt;= 5 total counts AND detected in both groups
+keep &lt;- rowSums(pseudo_counts) &gt;= 5 &amp;
+        pseudo_counts[, &quot;grp1&quot;] &gt; 0 &amp;
+        pseudo_counts[, &quot;grp2&quot;] &gt; 0
+
+pseudo_counts_filt &lt;- pseudo_counts[keep, ]
+cat(&quot;Peaks retained after filtering:&quot;, nrow(pseudo_counts_filt),
+    &quot;of&quot;, nrow(pseudo_counts), &quot;\n&quot;)</code></pre>
+<pre><code>Peaks retained after filtering: 239364 of 452004 </code></pre>
+<pre class="r"><code># ── 3. Build DESeq2 object ────────────────────────────────────────────────────
+col_data &lt;- data.frame(
+  condition = factor(c(&quot;grp1&quot;, &quot;grp2&quot;), levels = c(&quot;grp1&quot;, &quot;grp2&quot;)),
+  row.names = c(&quot;grp1&quot;, &quot;grp2&quot;)
+)
+
+dds &lt;- DESeqDataSetFromMatrix(
+  countData = pseudo_counts_filt,
+  colData   = col_data,
+  design    = ~ condition
+)</code></pre>
+<pre><code>converting counts to integer mode</code></pre>
+<pre class="r"><code># ── 4. Size factor normalisation ─────────────────────────────────────────────
+dds &lt;- estimateSizeFactors(dds)
+cat(&quot;\nSize factors:\n&quot;)</code></pre>
+<pre><code>
+Size factors:</code></pre>
+<pre class="r"><code>print(sizeFactors(dds))</code></pre>
+<pre><code>     grp1      grp2 
+0.8819171 1.1338934 </code></pre>
+<pre class="r"><code># ── 5. Fixed dispersion (required — no replicates) ───────────────────────────
+# Dispersion cannot be estimated from data with n=1 per group.
+# 0.01 is a conservative estimate commonly used for ATAC-seq pseudobulk.
+# Increase to 0.1 for a more stringent (fewer hits) analysis.
+dispersions(dds) &lt;- rep(0.01, nrow(dds))
+
+dds &lt;- nbinomWaldTest(dds)
+
+# ── 6. Extract results ────────────────────────────────────────────────────────
+# Positive log2FoldChange = more open in grp2 (score &gt; 15.5)
+# Negative log2FoldChange = more open in grp1 (score &lt;= 15.5)
+res &lt;- results(dds,
+               contrast = c(&quot;condition&quot;, &quot;grp2&quot;, &quot;grp1&quot;),
+               alpha    = 0.05)</code></pre>
+<pre><code>Warning in qf(0.99, p, m - p): NaNs produced</code></pre>
+<pre class="r"><code>cat(&quot;\nDESeq2 results summary:\n&quot;)</code></pre>
+<pre><code>
+DESeq2 results summary:</code></pre>
+<pre class="r"><code>summary(res)</code></pre>
+<pre><code>
+out of 239364 with nonzero total read count
+adjusted p-value &lt; 0.05
+LFC &gt; 0 (up)       : 582, 0.24%
+LFC &lt; 0 (down)     : 210, 0.088%
+outliers [1]       : 0, 0%
+low counts [2]     : 153080, 64%
+(mean count &lt; 13)
+[1] see &#39;cooksCutoff&#39; argument of ?results
+[2] see &#39;independentFiltering&#39; argument of ?results</code></pre>
+<pre class="r"><code># ── 7. Convert to data frame and parse peak coordinates ──────────────────────
+res_df &lt;- as.data.frame(res) %&gt;%
+  tibble::rownames_to_column(&quot;peak_id&quot;) %&gt;%
+  separate(peak_id,
+           into    = c(&quot;chr&quot;, &quot;start&quot;, &quot;end&quot;),
+           sep     = &quot;_&quot;,
+           remove  = FALSE,
+           extra   = &quot;drop&quot;) %&gt;%
+  mutate(start = as.integer(start),
+         end   = as.integer(end)) %&gt;%
+  arrange(pvalue)
+
+# ── 8. Significant hits ───────────────────────────────────────────────────────
+sig_up   &lt;- res_df %&gt;% dplyr::filter(padj &lt; 0.05, log2FoldChange &gt; 0)
+sig_down &lt;- res_df %&gt;% dplyr::filter(padj &lt; 0.05, log2FoldChange &lt; 0)
+
+cat(&quot;\nSignificant peaks (padj &lt; 0.05):\n&quot;)</code></pre>
+<pre><code>
+Significant peaks (padj &lt; 0.05):</code></pre>
+<pre class="r"><code>cat(&quot;  More open in grp2 (score &gt; 15.5) :&quot;, nrow(sig_up),   &quot;\n&quot;)</code></pre>
+<pre><code>  More open in grp2 (score &gt; 15.5) : 582 </code></pre>
+<pre class="r"><code>cat(&quot;  More open in grp1 (score &lt;= 15.5):&quot;, nrow(sig_down), &quot;\n&quot;)</code></pre>
+<pre><code>  More open in grp1 (score &lt;= 15.5): 210 </code></pre>
+<pre class="r"><code># ── 9. Save results ───────────────────────────────────────────────────────────
+# write.csv(res_df,
+#           file      = &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/DAA_results_all_peaks.csv&quot;,
+#           row.names = FALSE)
+# 
+# write.csv(rbind(sig_up, sig_down),
+#           file      = &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/DAA_results_significant_padj0.05.csv&quot;,
+#           row.names = FALSE)
+
+# ── 10. Volcano plot ──────────────────────────────────────────────────────────
+res_plot &lt;- res_df %&gt;%
+  dplyr::filter(!is.na(padj), !is.na(log2FoldChange)) %&gt;%
+  mutate(
+    label = case_when(
+      padj &lt; 0.05 &amp; log2FoldChange &gt;  1 ~ &quot;More open in grp2&quot;,
+      padj &lt; 0.05 &amp; log2FoldChange &lt; -1 ~ &quot;More open in grp1&quot;,
+      TRUE                               ~ &quot;NS&quot;
+    )
+  )
+
+ggplot(res_plot,
+       aes(x = log2FoldChange, y = -log10(pvalue), color = label)) +
+  geom_point(size = 0.5, alpha = 0.6) +
+  scale_color_manual(
+    values = c(&quot;More open in grp2&quot; = &quot;#E74C3C&quot;,
+               &quot;More open in grp1&quot; = &quot;#2980B9&quot;,
+               &quot;NS&quot;                = &quot;grey70&quot;)
+  ) +
+  geom_vline(xintercept = c(-1, 1),
+             linetype = &quot;dashed&quot;, color = &quot;grey40&quot;, linewidth = 0.4) +
+  geom_hline(yintercept = -log10(0.05),
+             linetype = &quot;dashed&quot;, color = &quot;grey40&quot;, linewidth = 0.4) +
+  labs(
+    title    = &quot;Differential Accessibility: grp2 vs grp1&quot;,
+    subtitle = &quot;Fixed dispersion = 0.01 (no replicates) — exploratory only&quot;,
+    x        = &quot;log2 Fold Change (grp2 / grp1)&quot;,
+    y        = &quot;-log10(p-value)&quot;,
+    color    = NULL
+  ) +
+  theme_bw(base_size = 12) +
+  theme(legend.position = &quot;top&quot;)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-58-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># ggsave(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/DAA_volcano_plot.pdf&quot;, width = 7, height = 5)</code></pre>
+<pre class="r"><code># Create BED for Upregulated peaks
+bed_up &lt;- sig_up[, c(&quot;chr&quot;, &quot;start&quot;, &quot;end&quot;, &quot;peak_id&quot;)]
+write.table(bed_up, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upregulated_peaks.bed&quot;, sep=&quot;\t&quot;, quote=F, row.names=F, col.names=F)
+
+# Create BED for Downregulated peaks
+bed_down &lt;- sig_down[, c(&quot;chr&quot;, &quot;start&quot;, &quot;end&quot;, &quot;peak_id&quot;)]
+write.table(bed_down, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downregulated_peaks.bed&quot;, sep=&quot;\t&quot;, quote=F, row.names=F, col.names=F)
+
+# Create BED for Background (all peaks tested in DESeq2)
+bg_peaks &lt;- res_df[, c(&quot;chr&quot;, &quot;start&quot;, &quot;end&quot;, &quot;peak_id&quot;)]
+write.table(bg_peaks, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/background_testedpeaks.bed&quot;, sep=&quot;\t&quot;, quote=F, row.names=F, col.names=F)</code></pre>
+<p>HOMER enrichment of differential peaks</p>
+<pre class="bash"><code># older run
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upreg0/
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upreg0/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/ upregulated_peaks /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upreg0/ 
+
+# newer run
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upreg/
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upreg/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak2_bg.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/ upregulated_peaks /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/upreg/ background_testedpeaks</code></pre>
+<pre class="bash"><code># older run
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downreg0/
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downreg0/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/ downregulated_peaks /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downreg0/ 
+
+# newer run 
+mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downreg/
+cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downreg/
+
+sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak2_bg.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/ downregulated_peaks /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/downreg/ background_testedpeaks</code></pre>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.3.2 (2023-10-31)
+Platform: x86_64-conda-linux-gnu (64-bit)
+Running under: Ubuntu 22.04.2 LTS
+
+Matrix products: default
+BLAS/LAPACK: /dartfs/rc/lab/S/Szhao/liyang/conda/base_clone/lib/libopenblasp-r0.3.23.so;  LAPACK version 3.11.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] grid      stats4    stats     graphics  grDevices utils     datasets 
+[8] methods   base     
+
+other attached packages:
+ [1] DESeq2_1.40.2               rtracklayer_1.60.0         
+ [3] tibble_3.2.1                dplyr_1.1.4                
+ [5] scads_0.1.0                 EnsDb.Hsapiens.v75_2.99.0  
+ [7] ensembldb_2.24.0            AnnotationFilter_1.24.0    
+ [9] GenomicFeatures_1.52.1      AnnotationDbi_1.62.2       
+[11] locuszoomr_0.3.5            viridis_0.6.4              
+[13] viridisLite_0.4.2           Gviz_1.44.2                
+[15] tidyr_1.3.0                 readxl_1.4.2               
+[17] Signac_1.9.0                SeuratObject_4.1.3         
+[19] Seurat_4.3.0.1              SummarizedExperiment_1.30.2
+[21] Biobase_2.60.0              GenomicRanges_1.52.0       
+[23] GenomeInfoDb_1.36.1         IRanges_2.34.1             
+[25] S4Vectors_0.38.1            BiocGenerics_0.46.0        
+[27] MatrixGenerics_1.14.0       matrixStats_1.0.0          
+[29] BuenColors_0.5.6            MASS_7.3-60                
+[31] patchwork_1.3.2.9000        fastTopics_0.6-163         
+[33] corrplot_0.92               ggplot2_4.0.0              
+[35] data.table_1.15.4           DT_0.28                    
+[37] workflowr_1.7.0            
+
+loaded via a namespace (and not attached):
+  [1] ProtGenerics_1.32.0      fs_1.6.3                 spatstat.sparse_3.0-2   
+  [4] bitops_1.0-7             devtools_2.4.5           httr_1.4.7              
+  [7] RColorBrewer_1.1-3       profvis_0.3.8            backports_1.4.1         
+ [10] tools_4.3.2              sctransform_0.3.5        utf8_1.2.4              
+ [13] R6_2.6.1                 lazyeval_0.2.2           uwot_0.1.16             
+ [16] urlchecker_1.0.1         withr_3.0.2              sp_2.0-0                
+ [19] prettyunits_1.1.1        gridExtra_2.3            progressr_0.14.0        
+ [22] cli_3.6.2                spatstat.explore_3.2-1   labeling_0.4.3          
+ [25] sass_0.4.7               arrow_12.0.0             SQUAREM_2021.1          
+ [28] S7_0.2.0                 spatstat.data_3.0-1      ggridges_0.5.4          
+ [31] pbapply_1.7-2            mixsqp_0.3-48            Rsamtools_2.16.0        
+ [34] foreign_0.8-84           R.utils_2.12.2           dichromat_2.0-0.1       
+ [37] sessioninfo_1.2.2        parallelly_1.36.0        BSgenome_1.68.0         
+ [40] invgamma_1.1             rstudioapi_0.14          RSQLite_2.3.1           
+ [43] generics_0.1.3           BiocIO_1.10.0            vroom_1.6.5             
+ [46] crosstalk_1.2.0          gtools_3.9.4             ica_1.0-3               
+ [49] spatstat.random_3.1-5    interp_1.1-4             Matrix_1.5-4.1          
+ [52] fansi_1.0.6              abind_1.4-5              R.methodsS3_1.8.2       
+ [55] lifecycle_1.0.4          whisker_0.4.1            yaml_2.3.7              
+ [58] SparseArray_1.2.4        BiocFileCache_2.8.0      Rtsne_0.16              
+ [61] blob_1.2.4               promises_1.2.1           crayon_1.5.2            
+ [64] miniUI_0.1.1.1           lattice_0.21-8           cowplot_1.1.1           
+ [67] KEGGREST_1.40.0          pillar_1.9.0             knitr_1.43              
+ [70] rjson_0.2.21             future.apply_1.11.0      codetools_0.2-19        
+ [73] gggrid_0.2-0             fastmatch_1.1-3          leiden_0.4.3            
+ [76] glue_1.7.0               getPass_0.2-2            remotes_2.4.2.1         
+ [79] vctrs_0.6.5              png_0.1-8                locfdr_1.1-8            
+ [82] cellranger_1.1.0         gtable_0.3.6             assertthat_0.2.1        
+ [85] cachem_1.0.8             xfun_0.40                S4Arrays_1.2.1          
+ [88] mime_0.12                survival_3.5-5           RcppRoll_0.3.0          
+ [91] ellipsis_0.3.2           fitdistrplus_1.1-11      ROCR_1.0-11             
+ [94] nlme_3.1-162             usethis_2.2.2            bit64_4.0.5             
+ [97] progress_1.2.3           filelock_1.0.2           RcppAnnoy_0.0.20        
+[100] rprojroot_2.0.3          bslib_0.5.1              irlba_2.3.5.1           
+[103] KernSmooth_2.23-22       rpart_4.1.19             colorspace_2.1-0        
+[106] DBI_1.1.3                Hmisc_5.1-0              nnet_7.3-19             
+[109] tidyselect_1.2.0         processx_3.8.1           bit_4.0.5               
+[112] compiler_4.3.2           curl_5.0.2               git2r_0.32.0            
+[115] htmlTable_2.4.1          xml2_1.3.6               desc_1.4.2              
+[118] DelayedArray_0.28.0      plotly_4.10.2            checkmate_2.2.0         
+[121] scales_1.4.0             lmtest_0.9-40            quadprog_1.5-8          
+[124] callr_3.7.3              rappdirs_0.3.3           stringr_1.5.0           
+[127] digest_0.6.33            goftest_1.2-3            spatstat.utils_3.2-1    
+[130] rmarkdown_2.24           RhpcBLASctl_0.23-42      XVector_0.40.0          
+[133] jpeg_0.1-10              htmltools_0.5.6          pkgconfig_2.0.3         
+[136] base64enc_0.1-3          highr_0.10               dbplyr_2.3.2            
+[139] fastmap_1.1.1            rlang_1.1.3              htmlwidgets_1.6.2       
+[142] shiny_1.7.5              farver_2.1.2             jquerylib_0.1.4         
+[145] zoo_1.8-12               jsonlite_1.8.7           BiocParallel_1.34.2     
+[148] R.oo_1.25.0              VariantAnnotation_1.46.0 RCurl_1.98-1.12         
+[151] magrittr_2.0.3           Formula_1.2-5            GenomeInfoDbData_1.2.10 
+[154] Rcpp_1.0.12              reticulate_1.31          stringi_1.8.3           
+[157] zlibbioc_1.46.0          pkgbuild_1.4.2           plyr_1.8.9              
+[160] parallel_4.3.2           listenv_0.9.0            ggrepel_0.9.3           
+[163] LDlinkR_1.4.0            deldir_1.0-9             Biostrings_2.68.1       
+[166] splines_4.3.2            tensor_1.5               hms_1.1.3               
+[169] locfit_1.5-9.8           ps_1.7.5                 igraph_2.1.4            
+[172] spatstat.geom_3.2-4      pkgload_1.3.2.1          reshape2_1.4.4          
+[175] biomaRt_2.56.1           XML_3.99-0.14            evaluate_0.21           
+[178] latticeExtra_0.6-30      biovizBase_1.48.0        RcppParallel_5.1.7      
+[181] tzdb_0.4.0               httpuv_1.6.11            RANN_2.6.1              
+[184] purrr_1.0.2              polyclip_1.10-4          future_1.33.0           
+[187] scattermore_1.2          ashr_2.2-54              xtable_1.8-4            
+[190] restfulr_0.0.15          later_1.3.1              truncnorm_1.0-9         
+[193] plyranges_1.20.0         memoise_2.0.1            GenomicAlignments_1.36.0
+[196] cluster_2.1.4            globals_0.16.2          </code></pre>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
