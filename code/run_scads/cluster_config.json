@@ -1,0 +1,29 @@
+{
+    "__default__": {
+
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus-per-task": 1,
+        "mem": "16G",
+        "partition": "preemptable",
+        "time": "96:00:00",
+        "output": "log/{rule}_{wildcards}.log",
+        "mail-type": "FAIL",
+        "account": "nccc"
+    },
+    "preprocess_scATAC": {
+        "time": "12:00:00",
+        "mem": "64G",
+        "cpus-per-task": 1
+    },
+    "preprocess_ss": {
+        "time": "12:00:00",
+        "mem": "64G",
+        "cpus-per-task": 1
+    },
+    "run_scads":{
+        "time": "96:00:00",
+        "mem": "240G",
+        "cpus-per-task": 16
+    }
+}
