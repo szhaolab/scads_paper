@@ -14,7 +14,7 @@ Below are analyses associated with SCADS paper for the sake of reproducibility.
 * Figure 3 [result](scads_p2a2_add.html)
 * Figure 4 [result](Hema_traits2.html)
 * Figure 5 [result](abstract_p1_r2b_new6.html)
-* Figure 6 [result](abstract_p3_r2_new4.html)
+* Figure 6 [result](abstract_p3_r2_new4.html) and [CRISPRi results](abstract_p3_r2_new4_cripsri.html)
 
 
 
