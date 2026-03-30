@@ -19,6 +19,7 @@ library(Seurat)
 library(Signac)
 library(readxl)
 library(tidyr)
+library(dplyr)
 library(Gviz)
 library(viridis)
 library(locuszoomr)
@@ -905,12 +906,12 @@ make_pair_plot2 <- function(trait, locus_id, snp_id, start = NULL, stop = NULL, 
       p            = P      # for the first plot
     ) %>%
     # keep the PIP column around
-    mutate(PIP2 = 10^(-PIP))
+    dplyr::mutate(PIP2 = 10^(-PIP))
   
   # d) panel 2: PIP² as y
   ss2 <- ss %>%
     # keep the PIP column around
-    mutate(PIP2 = 10^(-PIP)) %>%
+    dplyr::mutate(PIP2 = 10^(-PIP)) %>%
     dplyr::rename(
       rsid         = SNP,
       chrom        = CHR,
@@ -1176,7 +1177,7 @@ cell_subset$Cell_ID <- gsub("_", "#", Hickey_subset2$Cell_ID)
 # 1) build your GRanges for SNPs & peaks 
 snp_gr <- loci %>%
  dplyr::select(CHR,BP,SNP) %>%
-  mutate(CHR = paste0("chr",CHR)) %>%
+  dplyr::mutate(CHR = paste0("chr",CHR)) %>%
   makeGRangesFromDataFrame(., 
     seqnames.field     = "CHR",
     start.field        = "BP",
@@ -1253,7 +1254,7 @@ bin_lib <- cell_subset %>%
 # 2) join & add CPM
 result_norm <- summary_bins %>%
   left_join(bin_lib, by="cs_bin") %>%
-  mutate(
+  dplyr::mutate(
     cpm = total_reads / bin_lib_size * 1e6
   )
 ```
