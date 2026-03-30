@@ -1,0 +1,206 @@
+############################################################
+# Snakemake pipeline for SCADS simulation
+#
+# Steps:
+#   1. Simulate scATAC-seq data (fastTopics model)
+#   2. Simulate GWAS phenotype
+#   3. Run GWAS with PLINK2 to get summary statistics
+#   4. Postprocess and clean summary statistics
+#
+# Usage:
+#   snakemake --configfile config.yaml -j <num_cores>
+############################################################
+
+import os
+
+configfile: "example_config.yaml"
+
+# --- Configuration ---
+REF_DIR         = config["ref_dir"]
+BULK_DIR        = config["bulk_dir"]
+OUT_DIR         = config["out_dir"]
+R_CODE_DIR      = config.get("R_code", os.path.dirname(workflow.snakefile) + "/")
+GENO_ROOT_DIR   = config["geno_root_dir"]
+GENO_LIST_FILE  = config["geno_list_file"]
+PLINK2_PATH     = config.get("plink2_path", "plink2")
+
+NUM_CELLS       = config["num_cells"]
+NUM_PEAKS       = config["num_peaks"]
+NUM_TOPICS_SIM  = config["num_topics_sim"]
+NUM_THREADS     = config.get("num_threads", 1)
+USE_BULK        = config.get("use_bulk", "FALSE")
+BULK_COL        = config.get("bulk_col_to_use", "")
+ALPHA           = config["alpha"]
+OPEN_THRESHOLD  = config["open_threshold"]
+
+LIFTOVER_19to38 = config["liftover_chain_hg19_to_hg38"]
+LIFTOVER_38to19 = config["liftover_chain_hg38_to_hg19"]
+
+TRAIT           = config.get("trait", "SIM")
+CAUSAL_TOPIC    = config.get("causal_topic", "k1")
+DATA_TAG        = config["data_tag"]
+SIM_TAG         = config["sim_tag"]
+H2              = config["h2"]
+SIG2E           = config["sig2_e"]
+SEED            = config["seed"]
+PIK             = config["pi_k"]
+PIK_NUM         = len(PIK)
+GWAS_N          = config.get("GWAS_n_samp", "45000")
+COLUMNS         = config.get("sumstats_columns", "chrom,pos,b,SE,alt,ref,id,p")
+
+NUM_CELLS_K = int(NUM_CELLS) // 1000
+NUM_PEAKS_K = int(NUM_PEAKS) // 1000
+CHRS = range(1, 23)
+
+
+rule all:
+    input:
+        expand(OUT_DIR + "sim_scATAC_{nc}KCx{np}KP_{nt}T.RData",
+               nc=[NUM_CELLS_K], np=[NUM_PEAKS_K], nt=[NUM_TOPICS_SIM]),
+        f"{OUT_DIR}{CAUSAL_TOPIC}_annotations_use.bed",
+        OUT_DIR + DATA_TAG + SIM_TAG + "phenores.RDS",
+        expand(OUT_DIR + DATA_TAG + SIM_TAG + "gwas_chr{chr}.SIM_PHENOTYPE.glm.linear", chr=CHRS),
+        expand(OUT_DIR + "{trait}_sumstats.txt.gz", trait=TRAIT)
+
+
+rule sim_scATAC:
+    """Step 1: Simulate scATAC-seq count matrix and topic annotations."""
+    input:
+        ref_file  = REF_DIR,
+        bulk_file = BULK_DIR
+    output:
+        expand(OUT_DIR + "sim_scATAC_{nc}KCx{np}KP_{nt}T.RData",
+               nc=[NUM_CELLS_K], np=[NUM_PEAKS_K], nt=[NUM_TOPICS_SIM]),
+        expand(OUT_DIR + "count_matrix_{nc}KCx{np}KP_{nt}T.rds",
+               nc=[NUM_CELLS_K], np=[NUM_PEAKS_K], nt=[NUM_TOPICS_SIM]),
+        expand(OUT_DIR + "SE_{nc}KCx{np}KP_{nt}T.rds",
+               nc=[NUM_CELLS_K], np=[NUM_PEAKS_K], nt=[NUM_TOPICS_SIM]),
+        expand(OUT_DIR + "k{topic}_annotations.bed", topic=range(1, NUM_TOPICS_SIM + 1))
+    shell:
+        """
+        Rscript {R_CODE_DIR}simulate_scATAC.R \
+            {NUM_CELLS} {NUM_PEAKS} {NUM_TOPICS_SIM} \
+            {input.ref_file} {OUT_DIR} \
+            {ALPHA} {OPEN_THRESHOLD} {LIFTOVER_19to38} \
+            {NUM_THREADS} {USE_BULK} {input.bulk_file} "{BULK_COL}"
+        """
+
+
+rule preprocess_annot_liftover:
+    """Liftover causal topic annotation from hg38 to hg19 for GWAS simulation."""
+    input:
+        annot_file = f"{OUT_DIR}{CAUSAL_TOPIC}_annotations.bed"
+    output:
+        use_annot = f"{OUT_DIR}{CAUSAL_TOPIC}_annotations_use.bed"
+    params:
+        chain = LIFTOVER_38to19
+    shell:
+        """
+        liftOver {input.annot_file} {params.chain} {output.use_annot}.lifted {output.use_annot}.unmapped
+
+        awk -v start=1 -v annotation="{CAUSAL_TOPIC}" '
+            BEGIN {{
+                OFS = "\\t";
+                print "V1", "Chr", "Pos_start", "Pos_end", "Annotation"
+            }}
+            {{
+                chr_num = substr($1, 4)
+                v1 = start + NR - 1
+                print v1, chr_num, $2, $3, annotation
+            }}
+        ' {output.use_annot}.lifted > {output.use_annot}
+
+        rm {output.use_annot}.lifted {output.use_annot}.unmapped
+        """
+
+
+rule simulate_phenotype:
+    """Step 2: Simulate GWAS phenotype Y from genotype data."""
+    input:
+        geno_list = GENO_LIST_FILE,
+        annot     = f"{OUT_DIR}{CAUSAL_TOPIC}_annotations_use.bed"
+    output:
+        phenores = OUT_DIR + DATA_TAG + SIM_TAG + "phenores.RDS",
+        pvarfs   = OUT_DIR + DATA_TAG + "ukb-s80.45_pvarfs.txt",
+        pgenfs   = OUT_DIR + DATA_TAG + "ukb-s80.45_pgenfs.txt"
+    resources:
+        cpus = 24,
+        mem  = 64000
+    shell:
+        """
+        Rscript {R_CODE_DIR}simulate_phenotype.R \
+            {SIG2E} {H2} {SEED} {GENO_ROOT_DIR} {input.geno_list} \
+            {input.annot} \
+            {OUT_DIR}{DATA_TAG}{SIM_TAG} {OUT_DIR}{DATA_TAG} \
+            {PIK_NUM} {PIK}
+        """
+
+
+rule prep_plink_inputs:
+    """Prepare PLINK phenotype and sample files."""
+    input:
+        phenores = OUT_DIR + DATA_TAG + SIM_TAG + "phenores.RDS"
+    output:
+        pheno = OUT_DIR + DATA_TAG + SIM_TAG + "phenores_Y.txt",
+        psam  = OUT_DIR + DATA_TAG + "ukb-s80.45_psam.psam"
+    shell:
+        """
+        Rscript {R_CODE_DIR}gen_plink_input_phenotypes.R \
+            {DATA_TAG} {SIM_TAG} {OUT_DIR}
+        """
+
+
+rule plink_gwas:
+    """Step 3: Run GWAS per chromosome with PLINK2."""
+    input:
+        pgen  = GENO_ROOT_DIR + "ukb_pgen_s80.45/ukb_chr{chr}_s80.45.pgen",
+        pvar  = GENO_ROOT_DIR + "ukb_pgen_s80.45/ukb_chr{chr}_s80.45.pvar",
+        psam  = OUT_DIR + DATA_TAG + "ukb-s80.45_psam.psam",
+        pheno = OUT_DIR + DATA_TAG + SIM_TAG + "phenores_Y.txt"
+    output:
+        OUT_DIR + DATA_TAG + SIM_TAG + "gwas_chr{chr}.SIM_PHENOTYPE.glm.linear"
+    params:
+        pfile_prefix = GENO_ROOT_DIR + "ukb_pgen_s80.45/ukb_chr{chr}_s80.45",
+        out_prefix   = OUT_DIR + DATA_TAG + SIM_TAG + "gwas_chr{chr}"
+    resources:
+        cpus = 24,
+        mem  = 64000
+    shell:
+        """
+        {PLINK2_PATH} \
+            --pfile {params.pfile_prefix} \
+            --psam {input.psam} \
+            --pheno {input.pheno} \
+            --pheno-name SIM_PHENOTYPE \
+            --glm allow-no-covars \
+            --threads {resources.cpus} \
+            --out {params.out_prefix}
+        """
+
+
+rule postprocess_gwas:
+    """Step 4a: Merge per-chromosome GWAS results."""
+    input:
+        gwas = expand(OUT_DIR + DATA_TAG + SIM_TAG + "gwas_chr{chr}.SIM_PHENOTYPE.glm.linear", chr=CHRS)
+    output:
+        OUT_DIR + DATA_TAG + SIM_TAG + "z_stat_all.snpgwas.txt"
+    resources:
+        cpus = 24,
+        mem  = 64000
+    shell:
+        """
+        Rscript {R_CODE_DIR}postprocess_gwas.R {DATA_TAG} {SIM_TAG} {OUT_DIR}
+        """
+
+
+rule preprocess_sumstats:
+    """Step 4b: Clean and liftover summary statistics for SCADS input."""
+    input:
+        sumstats = OUT_DIR + DATA_TAG + SIM_TAG + "z_stat_all.snpgwas.txt"
+    output:
+        expand(OUT_DIR + "{trait}_sumstats.txt.gz", trait=TRAIT)
+    shell:
+        """
+        Rscript {R_CODE_DIR}preprocess_sumstats.R \
+            {input.sumstats} '{COLUMNS}' {output} {LIFTOVER_19to38}
+        """

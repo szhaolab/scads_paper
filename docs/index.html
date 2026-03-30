@@ -11,9 +11,9 @@
 
 
 
-<title>Home</title>
+<title>SCADS: Single Cell ATAC-seq Data Analysis</title>
 
-<script src="site_libs/header-attrs-2.24/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
@@ -273,7 +273,8 @@ $(document).ready(function () {
 
 
 
-<h1 class="title toc-ignore">Home</h1>
+<h1 class="title toc-ignore">SCADS: Single Cell ATAC-seq Data
+Analysis</h1>
 
 </div>
 
@@ -281,7 +282,7 @@ $(document).ready(function () {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -292,8 +293,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -306,9 +307,9 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 2
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 1
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>scads_paper/</code> <span
@@ -320,7 +321,7 @@ title="This is the local directory in which the code in this file was executed."
 This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
 analysis was created with <a
   href="https://github.com/workflowr/workflowr">workflowr</a> (version
-1.7.0). The <em>Checks</em> tab describes the reproducibility checks
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
 that were applied when the results were created. The <em>Past
 versions</em> tab lists the development history.
 </p>
@@ -331,33 +332,36 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree090f2b20845d30be98f29b7241eee9c3721c0457targetblank090f2b2a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree4a97dd862a5679816690f657c1a8b02113dc8573targetblank4a97dd8a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/090f2b20845d30be98f29b7241eee9c3721c0457" target="_blank">090f2b2</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/4a97dd862a5679816690f657c1a8b02113dc8573" target="_blank">4a97dd8</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree090f2b20845d30be98f29b7241eee9c3721c0457targetblank090f2b2a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree4a97dd862a5679816690f657c1a8b02113dc8573targetblank4a97dd8a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -367,7 +371,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/090f2b20845d30be98f29b7241eee9c3721c0457" target="_blank">090f2b2</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/4a97dd862a5679816690f657c1a8b02113dc8573" target="_blank">4a97dd8</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -385,6 +389,33 @@ Ignored files:
     Ignored:    .DS_Store
     Ignored:    code/.DS_Store
 
+Untracked files:
+    Untracked:  code/Snakefile
+    Untracked:  code/example_config.yaml
+    Untracked:  code/postprocess_gwas.R
+    Untracked:  code/preprocess_sumstats.R
+    Untracked:  code/simulate_phenotype.R
+    Untracked:  code/simulate_phenotype_helper.R
+    Untracked:  code/simulate_scATAC.R
+
+Unstaged changes:
+    Modified:   analysis/index.Rmd
+    Modified:   code/README.md
+    Deleted:    code/run_scads/cluster_config.json
+    Deleted:    code/run_scads/config0_simu5-3-2-final4.yaml
+    Deleted:    code/run_scads/preprocess_scATAC3_use.R
+    Deleted:    code/run_scads/preprocess_ss_scads2.R
+    Deleted:    code/run_scads/run_scads3.R
+    Deleted:    code/run_scads/snakefile_20250810.smk
+    Deleted:    code/simulation/cluster_config9.json
+    Deleted:    code/simulation/config-simu5-3-2-final4.yaml
+    Deleted:    code/simulation/preprocess_ss_scads.R
+    Deleted:    code/simulation/preprocess_z_snp.R
+    Deleted:    code/simulation/sim_scATAC2_hg38_PNMF2.R
+    Deleted:    code/simulation/simulate_Y.R
+    Deleted:    code/simulation/simulate_Y_helper.R
+    Deleted:    code/simulation/snakefile-simu5_20250328_sim.smk
+
 </code></pre>
 <p>
 Note that any generated files, e.g. HTML, png, CSS, etc., are not
@@ -398,7 +429,6 @@ have uncommitted changes.
 <hr>
 </div>
 <div id="versions" class="tab-pane fade">
-
 <p>
 These are the previous versions of the repository in which changes were
 made to the R Markdown (<code>analysis/index.Rmd</code>) and HTML
@@ -433,16 +463,67 @@ Message
 Rmd
 </td>
 <td>
-<a href="https://github.com/szhaolab/scads_paper/blob/090f2b20845d30be98f29b7241eee9c3721c0457/analysis/index.Rmd" target="_blank">090f2b2</a>
+<a href="https://github.com/szhaolab/scads_paper/blob/4a97dd862a5679816690f657c1a8b02113dc8573/analysis/index.Rmd" target="_blank">4a97dd8</a>
 </td>
 <td>
-ly979
+Siming
 </td>
 <td>
 2026-03-30
 </td>
 <td>
-Add and update
+Update README and index with correct SCADS acronym and package link
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/4a97dd862a5679816690f657c1a8b02113dc8573/docs/index.html" target="_blank">4a97dd8</a>
+</td>
+<td>
+Siming
+</td>
+<td>
+2026-03-30
+</td>
+<td>
+Update README and index with correct SCADS acronym and package link
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/62765b13de6263063b60af673efd7ec305ef5310/analysis/index.Rmd" target="_blank">62765b1</a>
+</td>
+<td>
+Siming
+</td>
+<td>
+2026-03-30
+</td>
+<td>
+Update index page: add related results link for Figure 4
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/62765b13de6263063b60af673efd7ec305ef5310/docs/index.html" target="_blank">62765b1</a>
+</td>
+<td>
+Siming
+</td>
+<td>
+2026-03-30
+</td>
+<td>
+Update index page: add related results link for Figure 4
 </td>
 </tr>
 <tr>
@@ -554,16 +635,62 @@ Initialize workflowr project
 </div>
 </div>
 </div>
-<p>Below are analyses associated with SCADS paper for the sake of
-reproducibility.</p>
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This website accompanies our paper that developed
+<strong>SCADS</strong> (<strong>S</strong>ingle <strong>C</strong>ell
+<strong>A</strong>TAC-seq associated <strong>D</strong>isease
+<strong>S</strong>core), a method for analyzing single-cell ATAC-seq
+data. The analyses presented here are provided for the sake of
+transparency and reproducibility.</p>
+</div>
+<div id="simulation-code" class="section level2">
+<h2>Simulation Code</h2>
+<p>The <code>code/</code> folder contains the pipeline for simulating
+data to test the SCADS method. The simulation is managed by a <a
+href="https://snakemake.readthedocs.io/">Snakemake</a> workflow and
+consists of the following steps:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Simulate scATAC-seq data</strong>
+(<code>simulate_scATAC.R</code>): Generate a synthetic single-cell
+ATAC-seq count matrix using a topic model (fastTopics), with
+configurable number of cells, peaks, and topics.</li>
+<li><strong>Simulate GWAS phenotype</strong>
+(<code>simulate_phenotype.R</code>): Simulate a complex trait with
+specified heritability, causal proportions, and genetic architecture
+using genotype data.</li>
+<li><strong>Run GWAS</strong>: Run genome-wide association analysis with
+PLINK2 to obtain summary statistics.</li>
+<li><strong>Preprocess summary statistics</strong>
+(<code>postprocess_gwas.R</code>, <code>preprocess_sumstats.R</code>):
+Clean and format GWAS results for input to SCADS.</li>
+</ol>
+<p>An example configuration file (<code>example_config.yaml</code>) is
+provided to help users set up their own simulations.</p>
+</div>
+<div id="analysis-results" class="section level2">
+<h2>Analysis Results</h2>
+<p>Below are the individual analyses corresponding to the main figures
+in the paper:</p>
 <ul>
-<li>Figure 2 <a href="scads_p3_setup2_final.html">result</a></li>
-<li>Figure 3 <a href="scads_p2a2_add.html">result</a></li>
-<li>Figure 4 <a href="Hema_traits2.html">result</a></li>
-<li>Figure 5 <a href="abstract_p1_r2b_new6.html">result</a></li>
-<li>Figure 6 <a href="abstract_p3_r2_new4.html">result</a> and <a
-href="abstract_p3_r2_new4_cripsri.html">CRISPRi results</a></li>
+<li>Figure 2: <a href="scads_p3_setup2_final.html">Simulation and method
+setup</a></li>
+<li>Figure 3: <a href="scads_p2a2_add.html">Additional
+benchmarking</a></li>
+<li>Figure 4: <a href="Hema_traits2.html">Hematopoietic traits
+analysis</a>, <a href="abstract_p1_r2b_new6.html">related
+results</a></li>
+<li>Figure 5: <a href="abstract_p1_r2b_new6.html">Application results
+(Part 1)</a></li>
+<li>Figure 6: <a href="abstract_p3_r2_new4.html">Application results
+(Part 2)</a></li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
 <!-- Adjust MathJax settings so that all math formulae are shown using

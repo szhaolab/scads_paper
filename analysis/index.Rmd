@@ -1,5 +1,5 @@
 ---
-title: "Home"
+title: "SCADS: Single Cell ATAC-seq Data Analysis"
 site: workflowr::wflow_site
 output:
   workflowr::wflow_html:
@@ -8,13 +8,28 @@ editor_options:
   chunk_output_type: console
 ---
 
-Below are analyses associated with SCADS paper for the sake of reproducibility.
+## Introduction
 
-* Figure 2 [result](scads_p3_setup2_final.html)
-* Figure 3 [result](scads_p2a2_add.html)
-* Figure 4 [result](Hema_traits2.html)
-* Figure 5 [result](abstract_p1_r2b_new6.html)
-* Figure 6 [result](abstract_p3_r2_new4.html) and [CRISPRi results](abstract_p3_r2_new4_cripsri.html)
+This website accompanies our paper that developed **SCADS** (**S**ingle **C**ell **A**TAC-seq associated **D**isease **S**core), a method for analyzing single-cell ATAC-seq data. The analyses presented here are provided for the sake of transparency and reproducibility.
 
+## Simulation Code
 
+The `code/` folder contains the pipeline for simulating data to test the SCADS method. The simulation is managed by a [Snakemake](https://snakemake.readthedocs.io/) workflow and consists of the following steps:
+
+1. **Simulate scATAC-seq data** (`simulate_scATAC.R`): Generate a synthetic single-cell ATAC-seq count matrix using a topic model (fastTopics), with configurable number of cells, peaks, and topics.
+2. **Simulate GWAS phenotype** (`simulate_phenotype.R`): Simulate a complex trait with specified heritability, causal proportions, and genetic architecture using genotype data.
+3. **Run GWAS**: Run genome-wide association analysis with PLINK2 to obtain summary statistics.
+4. **Preprocess summary statistics** (`postprocess_gwas.R`, `preprocess_sumstats.R`): Clean and format GWAS results for input to SCADS.
+
+An example configuration file (`example_config.yaml`) is provided to help users set up their own simulations.
+
+## Analysis Results
+
+Below are the individual analyses corresponding to the main figures in the paper:
+
+* Figure 2: [Simulation and method setup](scads_p3_setup2_final.html)
+* Figure 3: [Additional benchmarking](scads_p2a2_add.html)
+* Figure 4: [Hematopoietic traits analysis](Hema_traits2.html), [related results](abstract_p1_r2b_new6.html)
+* Figure 5: [Application results (Part 1)](abstract_p1_r2b_new6.html)
+* Figure 6: [Application results (Part 2)](abstract_p3_r2_new4.html)
 

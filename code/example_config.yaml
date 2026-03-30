@@ -1,0 +1,43 @@
+# Example configuration for SCADS simulation pipeline
+#
+# Usage:
+#   snakemake --configfile example_config.yaml -j <num_cores>
+
+# --- Input data ---
+ref_dir: "/path/to/scATAC-Healthy-Hematopoiesis.rds"      # Reference scATAC-seq data (hg19)
+bulk_dir: "/path/to/bulk_ATACseq_counts.rds"               # Bulk ATAC-seq counts matrix
+geno_root_dir: "/path/to/UKBiobank/genotype/"              # Root directory for genotype data
+geno_list_file: "/path/to/ukb-s80.45_pgenfs.txt"           # Text file with one .pgen path per line
+plink2_path: "plink2"                                       # Path to PLINK2 binary
+
+# --- Output ---
+out_dir: "/path/to/output/"
+R_code: "/path/to/scads_paper/code/"                        # Path to this code directory
+
+# --- Liftover chain files ---
+liftover_chain_hg19_to_hg38: "/path/to/hg19ToHg38.over.chain"
+liftover_chain_hg38_to_hg19: "/path/to/hg38ToHg19.over.chain.gz"
+
+# --- scATAC simulation parameters ---
+num_cells: 7500                    # Number of cells to simulate
+num_peaks: 260000                  # Number of peaks to simulate
+num_topics_sim: 5                  # Number of topics in simulation
+num_threads: 6                     # Number of threads for parallel computation
+use_bulk: TRUE                     # Use bulk ATAC-seq data for simulation
+bulk_col_to_use: "10,12,13,14,15"  # Column indices in bulk data to use as topics
+alpha: "0.2"                       # Dirichlet parameter (scalar or comma-separated per topic)
+open_threshold: "2,5,5,5,5"        # Accessibility threshold (scalar or per topic)
+
+# --- GWAS simulation parameters ---
+trait: "SIM"
+causal_topic: "k3"                 # Which topic contains causal variants
+data_tag: "ukb-s80.45/"            # Genotype data identifier
+sim_tag: "1annot/"                 # Simulation scenario identifier
+h2: 0.5                            # Total heritability
+sig2_e: 1                          # Residual variance
+seed: 12                           # Random seed
+pi_k: [0.001, 0.02]               # Causal proportions: [null, annotation]
+GWAS_n_samp: "45000"               # Number of GWAS samples
+
+# --- Summary statistics ---
+sumstats_columns: "chrom,pos,b,SE,alt,ref,id,p"  # Column names in GWAS output
