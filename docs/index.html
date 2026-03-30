@@ -11,9 +11,9 @@
 
 
 
-<title>Home</title>
+<title>SCADS: Single Cell ATAC-seq Data Analysis</title>
 
-<script src="site_libs/header-attrs-2.24/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
@@ -273,7 +273,8 @@ $(document).ready(function () {
 
 
 
-<h1 class="title toc-ignore">Home</h1>
+<h1 class="title toc-ignore">SCADS: Single Cell ATAC-seq Data
+Analysis</h1>
 
 </div>
 
@@ -281,7 +282,7 @@ $(document).ready(function () {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -292,8 +293,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -302,13 +303,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-03-24
+<strong>Last updated:</strong> 2026-03-30
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 2
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 1
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>scads_paper/</code> <span
@@ -320,7 +321,7 @@ title="This is the local directory in which the code in this file was executed."
 This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
 analysis was created with <a
   href="https://github.com/workflowr/workflowr">workflowr</a> (version
-1.7.0). The <em>Checks</em> tab describes the reproducibility checks
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
 that were applied when the results were created. The <em>Past
 versions</em> tab lists the development history.
 </p>
@@ -331,33 +332,36 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree9f1d583da19d20866e130aa224fb40dc2fa6e54btargetblank9f1d583a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreec2a2b29c98ec51fb40ed47570762861c493114ebtargetblankc2a2b29a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/9f1d583da19d20866e130aa224fb40dc2fa6e54b" target="_blank">9f1d583</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/c2a2b29c98ec51fb40ed47570762861c493114eb" target="_blank">c2a2b29</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree9f1d583da19d20866e130aa224fb40dc2fa6e54btargetblank9f1d583a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreec2a2b29c98ec51fb40ed47570762861c493114ebtargetblankc2a2b29a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -367,7 +371,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/9f1d583da19d20866e130aa224fb40dc2fa6e54b" target="_blank">9f1d583</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/c2a2b29c98ec51fb40ed47570762861c493114eb" target="_blank">c2a2b29</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -381,7 +385,16 @@ depends on. Below is the status of the Git repository when the results
 were generated:
 </p>
 <pre><code>
-working directory clean
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    code/.DS_Store
+
+Untracked files:
+    Untracked:  code/simulation/example_config.yaml
+
+Unstaged changes:
+    Modified:   analysis/index.Rmd
+
 </code></pre>
 <p>
 Note that any generated files, e.g. HTML, png, CSS, etc., are not
@@ -395,7 +408,6 @@ have uncommitted changes.
 <hr>
 </div>
 <div id="versions" class="tab-pane fade">
-
 <p>
 These are the previous versions of the repository in which changes were
 made to the R Markdown (<code>analysis/index.Rmd</code>) and HTML
@@ -425,6 +437,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/324fe8e5e92b589b3b16fd43a61e0a7187046cba/analysis/index.Rmd" target="_blank">324fe8e</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-24
+</td>
+<td>
+Add via git
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/ffda413f03088ea76999c1058215fe9b85ac1064/docs/index.html" target="_blank">ffda413</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-24
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -500,15 +546,38 @@ Initialize workflowr project
 </div>
 </div>
 </div>
-<p>Below are analyses associated with SCADS paper for the sake of
-reproducibility.</p>
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This website accompanies our paper that developed
+<strong>SCADS</strong> (<strong>S</strong>ingle <strong>C</strong>ell
+<strong>A</strong>TAC-seq <strong>D</strong>ata
+<strong>S</strong>coring), a method for analyzing single-cell ATAC-seq
+data. The analyses presented here are provided for the sake of
+transparency and reproducibility.</p>
+</div>
+<div id="analysis-results" class="section level2">
+<h2>Analysis Results</h2>
+<p>Below are the individual analyses corresponding to the main figures
+in the paper:</p>
 <ul>
-<li>Figure 2 <a href="scads_p3_setup2_final.html">result</a></li>
-<li>Figure 3 <a href="scads_p2a2_add.html">result</a></li>
-<li>Figure 4 <a href="">result</a></li>
-<li>Figure 5 <a href="abstract_p1_r2b_new6.html">result</a></li>
-<li>Figure 6 <a href="">result</a></li>
+<li>Figure 2: <a href="scads_p3_setup2_final.html">Simulation and method
+setup</a></li>
+<li>Figure 3: <a href="scads_p2a2_add.html">Additional
+benchmarking</a></li>
+<li>Figure 4: <a href="Hema_traits2.html">Hematopoietic traits
+analysis</a>, <a href="abstract_p1_r2b_new6.html">related
+results</a></li>
+<li>Figure 5: <a href="abstract_p1_r2b_new6.html">Application results
+(Part 1)</a></li>
+<li>Figure 6: <a href="abstract_p3_r2_new4.html">Application results
+(Part 2)</a></li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
 <!-- Adjust MathJax settings so that all math formulae are shown using
