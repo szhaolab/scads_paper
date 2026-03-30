@@ -10,7 +10,7 @@ editor_options:
 
 ## Introduction
 
-This website accompanies our paper that developed **SCADS** (**S**ingle **C**ell **A**TAC-seq **D**ata **S**coring), a method for analyzing single-cell ATAC-seq data. The analyses presented here are provided for the sake of transparency and reproducibility.
+This website accompanies our paper that developed **SCADS** (**S**ingle **C**ell **A**TAC-seq associated **D**isease **S**core), a method for analyzing single-cell ATAC-seq data. The analyses presented here are provided for the sake of transparency and reproducibility.
 
 ## Analysis Results
 

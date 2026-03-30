@@ -1,5 +1,7 @@
 # scads_paper
 
-A [workflowr][] project.
+This repository contains the analysis code and results for the SCADS (Single Cell ATAC-seq Associated Disease Score) paper.
 
-[workflowr]: https://github.com/workflowr/workflowr
+Website: https://szhaolab.github.io/scads_paper/
+
+SCADS R package: https://github.com/szhaolab/scads
