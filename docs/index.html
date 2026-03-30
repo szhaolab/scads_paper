@@ -353,15 +353,15 @@ HTML.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree62765b13de6263063b60af673efd7ec305ef5310targetblank62765b1a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree4a97dd862a5679816690f657c1a8b02113dc8573targetblank4a97dd8a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/62765b13de6263063b60af673efd7ec305ef5310" target="_blank">62765b1</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/4a97dd862a5679816690f657c1a8b02113dc8573" target="_blank">4a97dd8</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree62765b13de6263063b60af673efd7ec305ef5310targetblank62765b1a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree4a97dd862a5679816690f657c1a8b02113dc8573targetblank4a97dd8a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -371,7 +371,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/62765b13de6263063b60af673efd7ec305ef5310" target="_blank">62765b1</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/4a97dd862a5679816690f657c1a8b02113dc8573" target="_blank">4a97dd8</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -390,11 +390,31 @@ Ignored files:
     Ignored:    code/.DS_Store
 
 Untracked files:
-    Untracked:  code/simulation/example_config.yaml
+    Untracked:  code/Snakefile
+    Untracked:  code/example_config.yaml
+    Untracked:  code/postprocess_gwas.R
+    Untracked:  code/preprocess_sumstats.R
+    Untracked:  code/simulate_phenotype.R
+    Untracked:  code/simulate_phenotype_helper.R
+    Untracked:  code/simulate_scATAC.R
 
 Unstaged changes:
-    Modified:   README.md
     Modified:   analysis/index.Rmd
+    Modified:   code/README.md
+    Deleted:    code/run_scads/cluster_config.json
+    Deleted:    code/run_scads/config0_simu5-3-2-final4.yaml
+    Deleted:    code/run_scads/preprocess_scATAC3_use.R
+    Deleted:    code/run_scads/preprocess_ss_scads2.R
+    Deleted:    code/run_scads/run_scads3.R
+    Deleted:    code/run_scads/snakefile_20250810.smk
+    Deleted:    code/simulation/cluster_config9.json
+    Deleted:    code/simulation/config-simu5-3-2-final4.yaml
+    Deleted:    code/simulation/preprocess_ss_scads.R
+    Deleted:    code/simulation/preprocess_z_snp.R
+    Deleted:    code/simulation/sim_scATAC2_hg38_PNMF2.R
+    Deleted:    code/simulation/simulate_Y.R
+    Deleted:    code/simulation/simulate_Y_helper.R
+    Deleted:    code/simulation/snakefile-simu5_20250328_sim.smk
 
 </code></pre>
 <p>
@@ -438,6 +458,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/4a97dd862a5679816690f657c1a8b02113dc8573/analysis/index.Rmd" target="_blank">4a97dd8</a>
+</td>
+<td>
+Siming
+</td>
+<td>
+2026-03-30
+</td>
+<td>
+Update README and index with correct SCADS acronym and package link
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/4a97dd862a5679816690f657c1a8b02113dc8573/docs/index.html" target="_blank">4a97dd8</a>
+</td>
+<td>
+Siming
+</td>
+<td>
+2026-03-30
+</td>
+<td>
+Update README and index with correct SCADS acronym and package link
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -589,6 +643,30 @@ Initialize workflowr project
 <strong>S</strong>core), a method for analyzing single-cell ATAC-seq
 data. The analyses presented here are provided for the sake of
 transparency and reproducibility.</p>
+</div>
+<div id="simulation-code" class="section level2">
+<h2>Simulation Code</h2>
+<p>The <code>code/</code> folder contains the pipeline for simulating
+data to test the SCADS method. The simulation is managed by a <a
+href="https://snakemake.readthedocs.io/">Snakemake</a> workflow and
+consists of the following steps:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Simulate scATAC-seq data</strong>
+(<code>simulate_scATAC.R</code>): Generate a synthetic single-cell
+ATAC-seq count matrix using a topic model (fastTopics), with
+configurable number of cells, peaks, and topics.</li>
+<li><strong>Simulate GWAS phenotype</strong>
+(<code>simulate_phenotype.R</code>): Simulate a complex trait with
+specified heritability, causal proportions, and genetic architecture
+using genotype data.</li>
+<li><strong>Run GWAS</strong>: Run genome-wide association analysis with
+PLINK2 to obtain summary statistics.</li>
+<li><strong>Preprocess summary statistics</strong>
+(<code>postprocess_gwas.R</code>, <code>preprocess_sumstats.R</code>):
+Clean and format GWAS results for input to SCADS.</li>
+</ol>
+<p>An example configuration file (<code>example_config.yaml</code>) is
+provided to help users set up their own simulations.</p>
 </div>
 <div id="analysis-results" class="section level2">
 <h2>Analysis Results</h2>
