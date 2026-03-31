@@ -1,5 +1,5 @@
 ---
-title: "scads: Part 2A - p2 (continued)"
+title: "Additional benchmarking - Fig 3"
 author: "LY"
 date: "2025-07-01"
 output: html_document
@@ -7,7 +7,6 @@ output: html_document
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-
 library(SCAVENGE)
 library(chromVAR)
 library(gchromVAR)
@@ -21,209 +20,43 @@ library(BiocParallel)
 library(BSgenome.Hsapiens.UCSC.hg19)
 library(igraph)
 library(ggplot2)
-library(dplyr)
 library(fastTopics)
 library(patchwork)
 library(DT)
+library(ROCR)
+
+base_dir <- "/dartfs/rc/lab/S/Szhao/liyang/"
 ```
 
-## Hematopoesis data and Monocyte count GWAS 
-
-Check if scads can determine monocytes using Hematopoesis data and Monocyte count GWAS
-
-```{bash eval=F}
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250627_K25/
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250627_K25/
-
-cp /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr/scATAC_Hema1_33K_counts_matrix.rds /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr/run_fastTopics_res.rds .
-
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/run_snakefile2.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/snakefile_20250609.smk /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/config0_k25.yaml  /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/cluster_config.json 10 60 /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250627_K25/
-```
-
+## Hematopoesis data and Monocyte count GWAS
 
 ### scads results
 
 ```{r}
 # load results
-res <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250627_K25/scads_25Topics_results.rds")
+res <- readRDS(file.path(base_dir, "SCSviaTM/analysis/part1/scads_20250627_K25/scads_25Topics_results.rds"))
 ```
 
-Check the L after running fastTopics
-
-```{r echo=FALSE,fig.width=16, fig.height=10}
-library(ggplot2)
-Lmat <- res$out1$fastTopics_fit$L
-plots <- lapply(seq_len(ncol(Lmat)), function(i){
-  ggplot(data.frame(x=Lmat[,i]), aes(x)) +
-    geom_histogram(bins=100, fill="grey80", color="black") +
-    labs(title = paste0("Topic ", i)) +
-    theme_minimal()
-})
-
-# this will automatically wrap into rows of 3
-wrap_plots(plots, ncol = 5)
-```
-
-Check the F after running fastTopics
-
-```{r echo=FALSE,fig.width=16, fig.height=10}
-# check the F after running fastTopics
-Fmat <- res$out1$Fmat
-plots <- lapply(seq_len(ncol(Fmat)), function(i){
-  ggplot(data.frame(x=Fmat[,i]), aes(x)) +
-    geom_histogram(bins=100, fill="grey80", color="black") +
-    labs(title = paste0("Topic ", i)) +
-    theme_minimal()
-})
-
-# this will automatically wrap into rows of 3
-wrap_plots(plots, ncol = 5)
-```
-
-#### 1. Check topic cutoffs for binarization of peaks 
-
-Determine per-topic cutoff using baseline
-
-```{r echo=FALSE,fig.width=16, fig.height=10}
-source("/dartfs/rc/lab/S/Szhao/liyang/scads/R/scads_func.R")
-baseline <- res$out1$baseline
-plots <- lapply(seq_len(ncol(Fmat)), function(i) {
-  # 1) compute on the log10 scale
-  x        <- log10(Fmat[,i]/baseline)
-  cutoff   <- baseline
-  cutoff_v <- 10^baseline
-  
-  # 2) build a ggplot density with vertical cutoff line
-  ggplot(data.frame(x = x), aes(x)) +
-    geom_density() +
-    geom_vline(xintercept = cutoff, linetype = "dashed") +
-    labs(
-      title    = paste0("Topic ", i),
-      subtitle = paste0("baseline ", signif(baseline, 3)),
-      x        = "log10(L)",
-      y        = "Density"
-    ) +
-    theme_minimal()
-})
-
-# 3 per row
-wrap_plots(plots, ncol = 5)
-```
-
-
-Heatmap of a sample of 100K peaks
-
-```{r echo=FALSE}
-Pmat_bin <- as.matrix((res$out1$Pmat > 0.5) + 0)
-colnames(Pmat_bin) <- colnames(Fmat)
-
-# Generate a heatmap with the binary matrix
-# heatmap(Pmat_bin, 
-#         Rowv = NA, 
-#         col = colorRampPalette(c("blue", "red"))(2), 
-#         scale = "none")
-# take first 100K peaks only
-mini <- Pmat_bin[1:100000, , drop=FALSE]
-
-heatmap(
-  mini,
-  Rowv  = NA,
-  Colv  = NA,
-  col   = c("blue","red"),
-  scale = "none",
-  margins = c(3,3)
-)
-```
-
-
-#### 2. Visualize topics on structure plot
-
-```{r echo=FALSE}
-library(fastTopics)
-structure_plot(res$out1$fastTopics_fit)
-```
-
-### Checking LDSC 
-
-#### 3. Examine LDSC enrichment results 
-
-Number of open peaks per topic (p_jk > 0.5)
-
-```{r echo=FALSE}
-Pmat_bin <- as.matrix((res$out1$Pmat > 0.5) + 0)
-colnames(Pmat_bin) <- colnames(res$out1$Fmat)
-print(colSums(Pmat_bin))
-```
-
-LDSC enrichment results
-
-```{r echo=FALSE}
-ldsc_res <- res$cs_res$ldsc_res_table
-datatable(ldsc_res, options = list(pageLength = 15)) 
-```
-
-### Examine cell score 
-
-```{r echo=FALSE}
-cs <- res$cs_res$cs
-hist(cs, breaks=100)
-```
+### UMAP
 
 ```{r}
-var_cs <- res$cs_res$var_cs
-summary(var_cs)
-```
+Hema_MPAL_subset <- readRDS(file.path(base_dir, "SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds"))
 
-```{r}
-# z-scores 
-zscore <- (cs - mean(cs))/sqrt(var_cs)
-summary(zscore)
-```
-
-### UMAP 
-
-```{r}
-Hema_MPAL_subset <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds")
-
-umap_df <-as.data.frame( colData(Hema_MPAL_subset) )
+umap_df <- as.data.frame(colData(Hema_MPAL_subset))
 umap_df$cs <- res$cs_res$cs
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
+umap_df$scads_zscore <- res$cs_res$cs/res$cs_res$var_cs
 
+purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
 p1 <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
     geom_point(alpha = 0.7, size = 0.5) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
     scale_color_gradientn(
       colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
+      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1))
     ) +
-    labs(title = "UMAP of scATAC-seq Data (Colored by SCADS cell score)",
-         x = "UMAP1", y = "UMAP2", color = "SCADS cell score") +
+    labs(title = "UMAP of scATAC-seq Data (Colored by SCADS score)",
+         x = "UMAP1", y = "UMAP2", color = "SCADS score") +
     theme_minimal()
-  
-print(p1)
-```
 
-
-```{r}
-# Hema_MPAL_subset <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds")
-
-# library(SummarizedExperiment)
-# umap_df <-as.data.frame( colData(Hema_MPAL_subset) )
-# umap_df$cs <- res$cs_res$cs
-umap_df$scads_zscore <- zscore
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-
-p1 <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = scads_zscore)) +
-    geom_point(alpha = 0.7, size = 0.5) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
-    scale_color_gradientn(
-      colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
-    ) +
-    labs(title = "UMAP of scATAC-seq Data (Colored by SCADS z-score)",
-         x = "UMAP1", y = "UMAP2", color = "SCADS z-score") +
-    theme_minimal()
-  
 print(p1)
 ```
 
@@ -231,19 +64,19 @@ print(p1)
 umap_df$Mono_Cell <- ifelse(umap_df$BioClassification %in% c("11_CD14.Mono.1", "12_CD14.Mono.2"), "Mono", "Non-Mono")
 df <- umap_df
 
-# Order cells by z_score and create a ranking
+# Order cells by cs and create a ranking
 df <- df %>%
-  arrange(desc(scads_zscore)) %>%
-  mutate(Rank = row_number())  # Assign rank for y-axis
+  arrange(desc(cs)) %>%
+  mutate(Rank = row_number())
 
 # Define colors
 cell_colors <- c("Mono" = "#2B7B48", "Non-Mono" = "#D3D3D3")
 
 # Create the plot
 p <- ggplot(df, aes(x = 1, y = Rank, color = Mono_Cell)) +
-  geom_segment(aes(x = 1, xend = 1.02, yend = Rank), size = 0.3) +  # Thin horizontal lines
-  scale_color_manual(values = cell_colors) +  # Custom colors
-  scale_y_reverse(labels = scales::percent_format(scale = 100 / nrow(df))) +  # Rank from 0% to 100%
+  geom_segment(aes(x = 1, xend = 1.02, yend = Rank), size = 0.3) +
+  scale_color_manual(values = cell_colors) +
+  scale_y_reverse(labels = scales::percent_format(scale = 100 / nrow(df))) +
   theme_minimal() +
   theme(
     axis.text.x = element_blank(),
@@ -254,147 +87,32 @@ p <- ggplot(df, aes(x = 1, y = Rank, color = Mono_Cell)) +
   ) +
   labs(y = "Cells ranked by SCADS Z-score", color = "Cell Type")
 
-# Display the plot
 print(p)
 ```
 
+## SCAVENGE results
 
-
-## Run below for SCAVENGE
-
-```{r eval=F}
-set.seed(9527)
-
-
-# Input 1: scATAC-seq data
-# Read in count_matrix data
-count_matrix <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr/scATAC_Hema1_33K_counts_matrix.rds")
-dim(count_matrix)  # 452004  33819
-
-# Extract chromosome, start, and end positions from row names
-peak_info <- do.call(rbind, strsplit(rownames(count_matrix), "[_]"))  # Split "chr:start-end"
-colnames(peak_info) <- c("chr", "start", "end")
-peak_info <- as.data.frame(peak_info, stringsAsFactors = FALSE)
-peak_info$start <- as.integer(peak_info$start)
-peak_info$end <- as.integer(peak_info$end)
-
-# Convert to a GRanges object
-granges_peaks <- GRanges(seqnames = peak_info$chr,
-                         ranges = IRanges(start = peak_info$start, end = peak_info$end),
-                         strand = "*")  # ATAC-seq is usually unstranded
-
-# Create colData (metadata for cells, if available)
-col_data <- DataFrame(cell_id = colnames(count_matrix))
-
-# Construct the RangedSummarizedExperiment
-se <- SummarizedExperiment(assays = list(counts = count_matrix),
-                            rowRanges = granges_peaks,
-                            colData = col_data)
-
-
-# Input 2: finemapped variants
-# trait_import <- example_data(name="mono.PP001.bed")
-# SE_pbmc5k <- example_data(name="pbmc5k_SE.rda")
-trait_file <- "/dartfs/rc/lab/S/Szhao/liyang/exploratory2/SCAVENGE/GWAS/mono.PP001.bed"
-trait_import <- gchromVAR::importBedScore(rowRanges(se), trait_file, colidx=5)
-
-
-# Perform gchromVAR analysis
-se <- addGCBias(object = se, 
-                       genome = BSgenome.Hsapiens.UCSC.hg19::BSgenome.Hsapiens.UCSC.hg19)
-se_bg <- getBackgroundPeaks(object = se, 
-                                   niterations = 200)
-se_DEV <- computeWeightedDeviations(object = se, 
-                                           weights = trait_import, 
-                                           background_peaks = se_bg)
-
-z_score_mat <- data.frame(SummarizedExperiment::colData(se), 
-                          z_score=t(SummarizedExperiment::assays(se_DEV)[["z"]]) |> c())
-head(z_score_mat)
-# saveRDS(z_score_mat, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scATAC_Hema_z_score_mat.RDS")
-
-# Set seed cells 
-seed_idx <- seedindex(z_score = z_score_mat$z_score,
-                      percent_cut = 0.05)
-# Cells with enriched P < 0.05: 117
-# Percent: 11.7%
-# The top 5% of cells (N=50) were selected as seed cells
-scale_factor <- cal_scalefactor(z_score = z_score_mat$z_score, 
-                                percent_cut = 0.01)
-# Scale factor is calculating from most enriched 1% of cells.
-
-# Construct m-knn graph 
-peak_by_cell_mat <- SummarizedExperiment::assay(se)
-tfidf_mat <- tfidf(bmat=peak_by_cell_mat, 
-                   mat_binary=TRUE, 
-                   TF=TRUE, 
-                   log_TF=TRUE)
-lsi_mat <- do_lsi(mat = tfidf_mat, 
-                  dims = 30)
-mutualknn <- getmutualknn(lsimat = lsi_mat, 
-                            num_k = 15)
-
-# this step is skipped in tutorial (but this step ensures that mutualknn is a fully connected kNN graph)
-strong_connect <- function(mknn){
-    mknn_graph <- graph_from_adjacency_matrix(mknn, mode = "undirected", diag = F)
-    clu <- components(mknn_graph)
-    set.seed(9527)
-    if (clu$no!=1){
-        print(clu$no)
-        link_chain <- tapply(1:nrow(mknn), clu[[1]], function(x) {sample(x, 1)})
-        mknn[link_chain[1:(length(link_chain)-1)] %>% c, link_chain[2:length(link_chain)] %>% c]
-        for (i in 1:(length(link_chain)-1)){
-            mknn[(link_chain[1:(length(link_chain)-1)] %>% c)[i], (link_chain[2:length(link_chain)] %>% c)[i]] <- 1
-            mknn[(link_chain[2:length(link_chain)] %>% c)[i], (link_chain[1:(length(link_chain)-1)] %>% c)[i]] <- 1
-        }
-    }
-    return(mknn)
-}
-mutualknn <- strong_connect(mutualknn)
-
-# Network propagation 
-np_score <- randomWalk_sparse(intM = mutualknn, 
-                              queryCells = rownames(mutualknn)[seed_idx], 
-                              gamma = 0.05)
-
-
-# Generate TRS
-omit_idx <- np_score==0
-sum(omit_idx)
-
-mutualknn <- mutualknn[!omit_idx, !omit_idx]
-np_score <- np_score[!omit_idx]
-TRS <- capOutlierQuantile(x = np_score,
-                          q_ceiling = 0.95) |> max_min_scale()
-TRS <- TRS * scale_factor
-mono_mat <- data.frame(z_score_mat[!omit_idx, ],
-                       seed_idx[!omit_idx],
-                       np_score,
-                       TRS)
-head(mono_mat)
-# saveRDS(mono_mat, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scATAC_Hema_mono_mat.RDS")
-```
+### gchromVAR Z-score
 
 ```{r}
-z_score_mat <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scATAC_Hema_z_score_mat.RDS")
+z_score_mat <- readRDS(file.path(base_dir, "SCSviaTM/analysis/part1/scATAC_Hema_z_score_mat.RDS"))
 merged_gz <- merge(
   umap_df, z_score_mat,
-  by        = "row.names",  # merge on row.names of each
-  all.x     = TRUE,         # keep all rows of umap_df
+  by    = "row.names",
+  all.x = TRUE,
 )
 
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
 p1 <- ggplot(merged_gz, aes(x = UMAP1, y = UMAP2, color = z_score)) +
     geom_point(alpha = 0.7, size = 0.5) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
     scale_color_gradientn(
       colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
+      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1))
     ) +
     labs(title = "UMAP of scATAC-seq Data (Colored by gchromVAR Z-score)",
          x = "UMAP1", y = "UMAP2", color = "gchromVAR Z-score") +
     theme_minimal()
-  
+
 print(p1)
 ```
 
@@ -405,16 +123,16 @@ df <- merged_gz
 # Order cells by z_score and create a ranking
 df <- df %>%
   arrange(desc(z_score)) %>%
-  mutate(Rank = row_number())  # Assign rank for y-axis
+  mutate(Rank = row_number())
 
 # Define colors
 cell_colors <- c("Mono" = "#2B7B48", "Non-Mono" = "#D3D3D3")
 
 # Create the plot
 p <- ggplot(df, aes(x = 1, y = Rank, color = Mono_Cell)) +
-  geom_segment(aes(x = 1, xend = 1.02, yend = Rank), size = 0.3) +  # Thin horizontal lines
-  scale_color_manual(values = cell_colors) +  # Custom colors
-  scale_y_reverse(labels = scales::percent_format(scale = 100 / nrow(df))) +  # Rank from 0% to 100%
+  geom_segment(aes(x = 1, xend = 1.02, yend = Rank), size = 0.3) +
+  scale_color_manual(values = cell_colors) +
+  scale_y_reverse(labels = scales::percent_format(scale = 100 / nrow(df))) +
   theme_minimal() +
   theme(
     axis.text.x = element_blank(),
@@ -425,54 +143,50 @@ p <- ggplot(df, aes(x = 1, y = Rank, color = Mono_Cell)) +
   ) +
   labs(y = "Cells ranked by gchromVAR Z-score", color = "Cell Type")
 
-# Display the plot
 print(p)
 ```
 
-
-
+### SCAVENGE TRS
 
 ```{r}
-mono_mat <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scATAC_Hema_mono_mat.RDS")
+mono_mat <- readRDS(file.path(base_dir, "SCSviaTM/analysis/part1/scATAC_Hema_mono_mat.RDS"))
 merged_trs <- merge(
   umap_df, mono_mat,
-  by        = "row.names",  # merge on row.names of each
-  all.x     = TRUE,         # keep all rows of umap_df
+  by    = "row.names",
+  all.x = TRUE,
 )
 
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
 p1 <- ggplot(merged_trs, aes(x = UMAP1, y = UMAP2, color = TRS)) +
     geom_point(alpha = 0.7, size = 0.5) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
     scale_color_gradientn(
       colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
+      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1))
     ) +
     labs(title = "UMAP of scATAC-seq Data (Colored by SCAVENGE TRS)",
          x = "UMAP1", y = "UMAP2", color = "SCAVENGE TRS") +
     theme_minimal()
-  
+
 print(p1)
 ```
-
 
 ```{r}
 merged_trs$Mono_Cell <- ifelse(merged_trs$BioClassification %in% c("11_CD14.Mono.1", "12_CD14.Mono.2"), "Mono", "Non-Mono")
 df <- merged_trs
 
-# Order cells by z_score and create a ranking
+# Order cells by TRS and create a ranking
 df <- df %>%
   arrange(desc(TRS)) %>%
-  mutate(Rank = row_number())  # Assign rank for y-axis
+  mutate(Rank = row_number())
 
 # Define colors
 cell_colors <- c("Mono" = "#2B7B48", "Non-Mono" = "#D3D3D3")
 
 # Create the plot
 p <- ggplot(df, aes(x = 1, y = Rank, color = Mono_Cell)) +
-  geom_segment(aes(x = 1, xend = 1.02, yend = Rank), size = 0.3) +  # Thin horizontal lines
-  scale_color_manual(values = cell_colors) +  # Custom colors
-  scale_y_reverse(labels = scales::percent_format(scale = 100 / nrow(df))) +  # Rank from 0% to 100%
+  geom_segment(aes(x = 1, xend = 1.02, yend = Rank), size = 0.3) +
+  scale_color_manual(values = cell_colors) +
+  scale_y_reverse(labels = scales::percent_format(scale = 100 / nrow(df))) +
   theme_minimal() +
   theme(
     axis.text.x = element_blank(),
@@ -483,50 +197,14 @@ p <- ggplot(df, aes(x = 1, y = Rank, color = Mono_Cell)) +
   ) +
   labs(y = "Cells ranked by SCAVENGE TRS", color = "Cell Type")
 
-# Display the plot
 print(p)
 ```
 
-Plotting the UMAPs on the same scale?
+## ROC curve comparison
 
 ```{r}
-# merged_trs$z_score[is.na(merged_trs$z_score)] <- 0 
-# merged_trs$TRS[is.na(merged_trs$TRS)] <- 0 
-# saveRDS(merged_trs, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250627_K25/merged_trs.rds")
-
-merged_trs <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250627_K25/merged_trs.rds")
-
-# pick global limits by inspecting your data
-lims <- c(0, 4)    # e.g. “anything ≤0 is white, ≥8 is darkest purple”
-
-purple_ramp <- c("lightgray", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-
-common_scale <- scale_color_gradientn(
-  colours = purple_ramp,
-  values  = scales::rescale(c(0, 1, 2, 3, 4)),
-  limits  = lims,
-  oob     = scales::squish
-)
-
-p1 <- ggplot(merged_trs, aes(UMAP1, UMAP2, color = z_score)) +
-  geom_point(alpha = 0.7, size = 0.5) + common_scale + labs(color="gchromVAR") + theme_minimal()
-p1
-
-p2 <- ggplot(merged_trs, aes(UMAP1, UMAP2, color = TRS)) +
-  geom_point(alpha = 0.7, size = 0.5) + common_scale + labs(color="SCAVENGE") + theme_minimal()
-p2
-
-p3 <- ggplot(merged_trs, aes(UMAP1, UMAP2, color = scads_zscore)) +
-  geom_point(alpha = 0.7, size = 0.5) + common_scale + labs(color="SCADS") + theme_minimal()
-p3
-
-```
-
-
-
-```{r}
-library(dplyr)
-library(ROCR)
+merged_trs$z_score[is.na(merged_trs$z_score)] <- 0 
+merged_trs$TRS[is.na(merged_trs$TRS)] <- 0 
 
 merged2 <- merged_trs %>%
   # flag Monocytes as 1, others 0
@@ -600,8 +278,4 @@ legend("bottomright",
        lty    = ltys,
        bty    = "n",
        cex    = 0.8)
-
 ```
-
-
-
