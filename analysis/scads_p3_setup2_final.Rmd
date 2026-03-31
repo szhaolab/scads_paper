@@ -1,5 +1,5 @@
 ---
-title: "SCADS fig 2A (polygenic 1 causal)"
+title: "Simulation and method setup - Fig 2A"
 author: "LY"
 date: "2026-01-13"
 output: html_document
@@ -22,10 +22,13 @@ library(BiocParallel)
 library(BSgenome.Hsapiens.UCSC.hg19)
 library(BSgenome.Hsapiens.UCSC.hg38)
 library(igraph)
+library(cocor)
+
+base_dir <- "/dartfs/rc/lab/S/Szhao/liyang/"
 ```
 
 
-# Test polygenic setting (2/6/2026)
+# Test dense setting
 
 * Simulation: 7.5K cells, 260K peaks, 5 topics, 1x total reads per cell (mean reads per cell = 20K), ratio = 7.25, CV = 0.2, variation in 's' 
   
@@ -36,278 +39,33 @@ library(igraph)
   * set simulated "k3" as causal topic
   * ns= 1K, seed = 12
 
-```{bash eval=F}
-# RE-RUN using sim_scATAC2_hg38_PNMF2.R
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/
-
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/run_snakefile.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/snakefile-simu5_20250328_sim.smk /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/config-simu5-3-2-final4.yaml /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/cluster_config9.json 10 60 /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/
-```
-
-* Running scads: 5 topics
-
-```{r eval=F}
-cm <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/count_matrix_7KCx260KP_5T.rds")
-cm_t <- Matrix::t(cm)
-# mv count_matrix_7KCx260KP_5T.rds count_matrix_7KCx260KP_5T_orig.rds
-saveRDS(cm_t, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/count_matrix_7KCx260KP_5T.rds")
-```
-
-  * baseline: gc
-
-```{bash eval=F}
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/run_snakefile2.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/snakefile_20250810.smk /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/config0_simu5-3-2-final4.yaml /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/cluster_config.json 10 60 /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/
-```
-
-### scads results
+## scads results
 
 ```{r}
 # load results
-res <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/scads_5Topics_results.rds")
-# load simulated data (from previous first run)
-load("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/sim_scATAC_7KCx260KP_5T.RData")
-# saveRDS(L, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/sim_scATAC_7KCx260KP_5T_L.RDS")
-```
-
-### 1. Quick checks
-
-1. Compare accessibility_probs with Fmat from fastTopics (check correlation)
-
-accessibility_probs is the Fmat used to simulate the scATAC data based on the fastTopics model, so it should match the Fmat from running fastTopics (in `scads`) on the scATAC data 
-
-```{r echo=FALSE}
-# provide peak names for accessibility_probs
-# accessibility_probs0 <- accessibility_probs
-rownames(accessibility_probs) <- colnames(count_matrix)
-
-# 2) parse your hg38 peak rownames into a GRanges
-#    assuming rownames(accessibility_probs) look like "chr1:12345-12445"
-peak_strings <- rownames(accessibility_probs)
-peak_df <- do.call(rbind, strsplit(peak_strings, "[:-]"))
-colnames(peak_df) <- c("chr","start","end")
-peak_gr_hg38 <- GRanges(
-  seqnames = peak_df[,"chr"],
-  ranges   = IRanges(
-    start = as.integer(peak_df[,"start"]),
-    end   = as.integer(peak_df[,"end"])
-  )
-)
-
-# 3) import the hg38tohg19 chain 
-chain_path <- "/dartfs/rc/lab/S/Szhao/liyang/liftover/hg38ToHg19.over.chain"
-chain      <- import.chain(chain_path)
-
-# 4) lift over
-lifted_list <- liftOver(peak_gr_hg38, chain)
-
-# 5) keep only those that mapped 1→1
-one2one     <- lengths(lifted_list) == 1
-peak_gr_hg19 <- unlist(lifted_list[one2one])
-
-# 6) build new rownames in hg19
-new_names <- paste0(
-  seqnames(peak_gr_hg19), ":",
-  start(peak_gr_hg19), "-", 
-  end(peak_gr_hg19)
-)
-
-# 7) subset your matrix & assign the new names
-accessibility_probs_hg19 <- accessibility_probs[one2one, , drop=FALSE]
-rownames(accessibility_probs_hg19) <- new_names
-
-accessibility_probs <- accessibility_probs_hg19 
-rm(accessibility_probs_hg19)
-# pull out the rownames that are present in both matrices
-common_peaks <- intersect(
-  rownames(accessibility_probs),
-  rownames(res$out1$fastTopics_fit$F)
-)
-# now subset accessibility_probs to only those
-accessibility_probs_sub <- accessibility_probs[common_peaks, , drop = FALSE]
-accessibility_probs <- accessibility_probs_sub
-rm(accessibility_probs_sub)
-
-# order Fmat from fastTopics_fit
-Fmat <- res$out1$fastTopics_fit$F
-Fmat_ordered <- Fmat[rownames(accessibility_probs), , drop = FALSE]
-
-# Compute cosine similarity
-norm_acc <- sqrt(colSums(accessibility_probs^2))
-norm_F <- sqrt(colSums(Fmat_ordered^2))
-dot_product <- t(accessibility_probs) %*% Fmat_ordered
-cosine_similarity <- dot_product / (norm_acc %*% t(norm_F))
-
-# Handle potential NaN values
-cosine_similarity[is.nan(cosine_similarity)] <- 0
-
-# View results
-library(corrplot)
-# Create a full correlation plot
-corrplot(cosine_similarity, method = "color", 
-         col = colorRampPalette(c("blue", "white", "red"))(200), 
-         addCoef.col = "black",  # Add correlation coefficients
-         tl.col = "black",       # Customize text labels
-         type = "full",          # Show full matrix (not triangular)
-         tl.srt = 45)            # Rotate text labels for readability
-```
-
-Check annotations to see how well they match between simulated and generated 
-
-```{r}
-source("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/R/analysis_func.R")
-# --- USER INPUTS ---
-sim_dir    <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/"
-gen_dir    <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/" 
-chain_file <- "/dartfs/rc/lab/S/Szhao/liyang/liftover/hg38ToHg19.over.chain"
-
-# match simulated to generated
-my_gen_order <- c(5, 2, 4, 3, 1) 
-
-# --- EXECUTE ---
-final_stats <- compare_topics_batch(
-  sim_dir = sim_dir,
-  gen_dir = gen_dir,
-  chain_file = chain_file,
-  n_topics = 5,
-  gen_order = my_gen_order
-)
-
-# View detailed results
-print(final_stats)
-```
-
-Check the L after running fastTopics
-
-```{r eval=F}
-library(ggplot2)
-Lmat <- res$out1$fastTopics_fit$L
-plots <- lapply(seq_len(ncol(Lmat)), function(i){
-  ggplot(data.frame(x=Lmat[,i]), aes(x)) +
-    geom_histogram(bins=100, fill="grey80", color="black") +
-    labs(title = paste0("Topic ", i)) +
-    theme_minimal()
-})
-
-# this will automatically wrap into rows of 3
-wrap_plots(plots, ncol = 3)
-```
-
-Check the F after running fastTopics
-
-```{r echo=FALSE}
-# check the F after running fastTopics
-Fmat <- res$out1$Fmat
-plots <- lapply(seq_len(ncol(Fmat)), function(i){
-  ggplot(data.frame(x=Fmat[,i]), aes(x)) +
-    geom_histogram(bins=100, fill="grey80", color="black") +
-    labs(title = paste0("Topic ", i)) +
-    theme_minimal()
-})
-
-# this will automatically wrap into rows of 3
-wrap_plots(plots, ncol = 3)
-```
-
-Heatmap of a sample of 100K peaks
-
-```{r echo=FALSE}
-Pmat_bin <- as.matrix((res$out1$Pmat > 0.5) + 0)
-colnames(Pmat_bin) <- colnames(Fmat)
-
-# Generate a heatmap with the binary matrix
-# heatmap(Pmat_bin, 
-#         Rowv = NA, 
-#         col = colorRampPalette(c("blue", "red"))(2), 
-#         scale = "none")
-# take first 100K peaks only
-mini <- Pmat_bin[1:100000, , drop=FALSE]
-
-heatmap(
-  mini,
-  Rowv  = NA,
-  Colv  = NA,
-  col   = c("blue","red"),
-  scale = "none",
-  margins = c(3,3)
-)
-```
-
-### 2. Visualize topics on structure plot
-
-```{r echo=FALSE}
-library(fastTopics)
-structure_plot(res$out1$fastTopics_fit)
-```
-
-### 3. Examine LDSC enrichment results 
-
-Number of open peaks per topic (p_jk > 0.5)
-
-```{r echo=FALSE}
-Pmat_bin <- as.matrix((res$out1$Pmat > 0.5) + 0)
-colnames(Pmat_bin) <- colnames(res$out1$Fmat)
-print(colSums(Pmat_bin))
-```
-
-LDSC enrichment results
-
-```{r echo=FALSE}
-ldsc_res <- res$cs_res$ldsc_res_table
-datatable(ldsc_res, options = list(pageLength = 15)) 
-```
-
-
-### Examine cell score 
-
-```{r echo=FALSE}
-cs <- res$cs_res$cs
-hist(cs, breaks=100)
+res <- readRDS(file.path(base_dir, "SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/scads_5Topics_results.rds"))
 ```
 
 ### UMAP plots
 
-#### Plotting scads cell scores 
-
-```{r echo=FALSE, eval=F}
-library(Signac)
-library(Seurat)
-library(Matrix)
-library(ggplot2)
-source("/dartfs/rc/lab/S/Szhao/liyang/scads/R/scads_func.R")
-
-count_matrix <- as.matrix(readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/count_matrix_7KCx260KP_5T.rds"))
-# res <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/scads_5Topics_results.rds")
-cs <- res$cs_res$cs
-
-colnames(count_matrix) <- paste0("cell_", seq_len(ncol(count_matrix)))
-L_k <- res$out1$fastTopics_fit$L[,4]
-umap_df <- get_signac_umap(count_matrix, L_k, cs, top_peaks = 13000)
-
-# saveRDS(umap_df, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/umap_df.rds")
-
-```
-
-#### Plotting scads scores
+Plotting SCADS cell scores 
 
 ```{r}
-umap_df <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/umap_df.rds")
+umap_df <- readRDS(file.path(base_dir, "SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/umap_df.rds"))
 
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
   cat("Plotting UMAP...\n")
   p1 <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = Cell_Score)) +
     geom_point(alpha = 0.7, size = 1) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
     scale_color_gradientn(
       colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
+      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) 
     ) +
     labs(title = "UMAP of scATAC-seq Data (Colored by SCADS score)",
          x = "UMAP1", y = "UMAP2", color = "SCADS score") +
     theme_minimal()
   
 print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SCADS_score_purple_umap.pdf", plot=p1, width = 6, height = 4)
 ```
 
 ```{r}
@@ -333,176 +91,20 @@ p1 <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = sig_cs)) +
       values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
     ) +
   
-  # # --- KEY CHANGE: Use na.value to map all NA points to grey ---
-  # scale_color_gradientn(
-  #   colours = purple_ramp,
-  #   limits  = c(0, max(umap_df$Cell_Score)), # Ensure the gradient starts at 0
-  #   na.value = GREY_COLOR,           # Maps all NA values to grey
-  #   name = "SCADS cell score"
-  # ) +
-  
   labs(title = "UMAP of scATAC-seq Data (Significance Filtered)",
        x = "UMAP1", y = "UMAP2") +
   theme_minimal()
   
 print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SCADS_score_umap_purple_fdr.pdf", plot=p1, width = 6, height = 4)
-
-# saveRDS(umap_df, "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SCADS_score_umap_df.rds") 
 ```
-
-```{r}
-cat("Plotting UMAP...\n")
-  p1 <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = enrich_topic_prop)) +
-    geom_point(alpha = 0.7, size = 0.5) +
-    # scale_color_gradient(low = "blue", high = "red") +  
-    scale_color_gradientn(
-      colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
-    ) + 
-    labs(title = "UMAP of scATAC-seq Data (Colored by prop of enriched topic)",
-         x = "UMAP1", y = "UMAP2", color = "proportion of enriched topic in cell") +
-    theme_minimal()
-p1
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_rerun/Enrich_topic_k_purple_umap.pdf", plot=p1, width = 6, height = 4)
-```
-
-
 
 ## SCAVENGE results
 
-Perform fine-mapping on GWAS sumstats 
-
-1) assign snps to locus (UKB hg38 chunks) and get significant loci
-
-```{bash eval=F}
-srun --mem-per-cpu=64GB --cpus-per-task=2 --partition="preemptable" --time=12:00:00 --account=zhao --pty /bin/bash
-conda activate /dartfs/rc/lab/S/Szhao/liyang/conda/base_clone
-
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/
-
-Rscript /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/R/assign_locus_snps_hg38.R /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SIM_sumstats.txt.gz /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/SCAVENGE/ukb_chunks_hg38.bed /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SIM
-```
+Plotting SCAVENGE cell scores (TRS)
 
 ```{r}
-tmp <- fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SIM_signif_loci.txt")
-cat("\nNumber of signficant loci: ", nrow(tmp))
-datatable(tmp)
-```
-
-2) Perform SuSiE for each loci with L = 1 
-
-```{bash eval=F}
-# re-run to keep all var in sumstats
-for chr in {1..22}; do
-Rscript /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/R/run_susie_hg38_keep.R /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SIM_chunk_sumstats.txt.gz /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/SCAVENGE/ukb_chunks_hg38_full.bed /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SIM_signif_loci.txt /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SIM_susie $chr 1
-done
-```
-
-3) Reformat for SCAVENGE 
-
-```{bash eval=F}
-Rscript /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/R/get_fmsnps_from_susie.R /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/ SIM 1 /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/ 
-```
-
-```{r}
-tmp <- fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SCAVENGE_finemapped_input_ge0.001.txt")
-cat("\nNumber of finemapped snps (PIP>0.001): ", nrow(tmp)) # 9884
-```
-
-
-```{r}
-# # Check number of true causal variants in fine-mapped variants
-# source("/dartfs/rc/lab/S/Szhao/liyang/scads/R/scads_func.R")
-# phenores_file <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250420_k3_t1/ukb-s80.45/1annot_qx/phenores.RDS"
-# sim1_phenores <- get_phenores_outputs(phenores_file)
-# csnps <- c(sim1_phenores$csnps_null, sim1_phenores$csnps_annot)
-# 
-# sum(tmp$V4 %in% csnps) # 134
-# sum(tmp$V4 %in% sim1_phenores$csnps_null) # 117
-# 
-# # fm_csnps2 <- tmp[which(tmp$V4 %in% csnps), ]
-# # 
-# # output_file <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330/finemapping/SIM2/SCAVENGE_finemapped_input_ge0.001_truecsnps.txt"
-# # vroom_write(fm_csnps2, output_file, delim = "\t", col_names = FALSE)
-```
-
-4) Run SCAVENGE 
-
-```{r eval=F}
-
-set.seed(9527)
-
-sim_pbmc1K <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SE_7KCx260KP_5T.rds")
-trait_file <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SCAVENGE_finemapped_input_ge0.001.txt"
-trait_import <- importBedScore(rowRanges(sim_pbmc1K), trait_file, colidx=5)
-
-sim_pbmc1K_filtered <- sim_pbmc1K[rowSums(assays(sim_pbmc1K)$counts) > 0, ]
-sim_pbmc1K<- addGCBias(object = sim_pbmc1K_filtered, 
-                       genome = BSgenome.Hsapiens.UCSC.hg38::BSgenome.Hsapiens.UCSC.hg38)
-sim_pbmc1K_bg <- getBackgroundPeaks(object = sim_pbmc1K, 
-                                   niterations = 200)
-
-filtered_peak_ids <- rownames(sim_pbmc1K_filtered)
-peaks_in_weights <- rownames(trait_import)
-aligned_weights <- trait_import[filtered_peak_ids, , drop = FALSE]
-sim_pbmc1K_DEV <- computeWeightedDeviations(object = sim_pbmc1K, 
-                                           weights = aligned_weights, 
-                                           background_peaks = sim_pbmc1K_bg)
-
-z_score_mat <- data.frame(SummarizedExperiment::colData(sim_pbmc1K), z_score=t(SummarizedExperiment::assays(sim_pbmc1K_DEV)[["z"]]) |> c())
-head(z_score_mat)
-
-seed_idx <- seedindex(z_score = z_score_mat$z_score,
-                      percent_cut = 0.05)
-scale_factor <- cal_scalefactor(z_score = z_score_mat$z_score, 
-                                percent_cut = 0.01)
-
-
-library(Matrix)
-peak_by_cell_mat <- SummarizedExperiment::assay(sim_pbmc1K)
-sparse_peak_by_cell_mat <- as(peak_by_cell_mat, "dgCMatrix")
-tfidf_mat <- tfidf(bmat = sparse_peak_by_cell_mat, 
-                   mat_binary = TRUE, 
-                   TF = TRUE, 
-                   log_TF = TRUE)
-
-lsi_mat <- do_lsi(mat = tfidf_mat, 
-                  dims = 30)
-
-mutualknn30 <- getmutualknn(lsimat = lsi_mat, 
-                            num_k = 30)
-
-rownames(mutualknn30) <- as.character(seq_len(nrow(mutualknn30)))
-np_score <- randomWalk_sparse(intM = mutualknn30, 
-                              queryCells = rownames(mutualknn30)[seed_idx], 
-                              gamma = 0.05)
-
-# omit_idx <- np_score==0
-omit_idx <- np_score<0 # keep all cells for now
-# sum(omit_idx)
-
-mutualknn30 <- mutualknn30[!omit_idx, !omit_idx]
-np_score <- np_score[!omit_idx]
-TRS <- capOutlierQuantile(x = np_score, 
-                          q_ceiling = 0.95) |> max_min_scale()
-TRS <- TRS * scale_factor
-scavenge_mat <- data.frame(z_score_mat[!omit_idx, ], 
-                       seed_idx[!omit_idx], 
-                       np_score, 
-                       TRS)
-head(scavenge_mat)
-write.table(scavenge_mat, "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SCAVENGE_trs.txt", sep = "\t", quote = FALSE, row.names = FALSE, col.names = TRUE)
-
-```
-
-#### Plotting
-
-```{r}
-
-umap_df <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/umap_df.rds")
-scavenge_mat <- fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SCAVENGE_trs.txt")
+umap_df <- readRDS(file.path(base_dir, "SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/umap_df.rds"))
+scavenge_mat <- fread(file.path(base_dir, "SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/finemapping/SCAVENGE_trs.txt"))
 umap_df$z_scores <- scavenge_mat$z_score
 # seed_idx <- ifelse(scavenge_mat$seed_idx..omit_idx.==TRUE, 1, 0)
 umap_df$trs <- scavenge_mat$TRS
@@ -520,37 +122,22 @@ cat("Plotting UMAP...\n")
          x = "UMAP1", y = "UMAP2", color = "TRS") +
     theme_minimal()
 p1
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SCAVENGE_TRS_purple_umap.pdf", plot=p1, width = 6, height = 4)
 ```
-
 
 
 ## True enrichment 
-Get true simulated enrichment 
-
-```{bash eval=F}
-srun --mem-per-cpu=64GB --cpus-per-task=2 --partition="preemptable" --time=12:00:00 --account=zhao --pty /bin/bash
-conda activate /dartfs/rc/lab/S/Szhao/liyang/conda/base_clone
-
-#calc ground truth enrichment for simulated topics
-Rscript /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow3/R/calc_sim_true_enrichment.R /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/ukb-s80.45/1annot_qx/phenores.RDS /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu3_20250211/ukb-s80.45/snps.RDS /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/ 5 /dartfs/rc/lab/S/Szhao/liyang/liftover/hg38ToHg19.over.chain
-```
 
 ```{r}
 # Calc real cell score 
-true_sim_enrich <- data.frame(fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/sim_enrichment_results.txt"))
+true_sim_enrich <- data.frame(fread(file.path(base_dir, "SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/sim_enrichment_results.txt")))
 print(true_sim_enrich) # k3 was simulated as true causal
-L <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/sim_scATAC_7KCx260KP_5T_L.RDS")
+L <- readRDS(file.path(base_dir, "SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/sim_scATAC_7KCx260KP_5T_L.RDS"))
 true_cs <- L %*% as.matrix(true_sim_enrich$x)
 ```
 
-
-#### Plotting true cell score (CS)
+Plotting true cell scores
 
 ```{r}
-# umap_df <- get_signac_umap(count_matrix, L_k, cs, top_peaks = 2000)
-# saveRDS(umap_df, "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250420_k3_r2/umap_df.rds") # default setting of n.neighbors=30,  min.dist = 0.3
-# umap_df <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250420_k3_r2/umap_df.rds")
 umap_df$true_cs <- true_cs
 
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
@@ -567,56 +154,11 @@ purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
     theme_minimal()
   
 print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/Truth_cs_purple_umap.pdf", plot=p1, width = 6, height = 4)
 ```
 
-```{r}
-plot_cell_ranking <- function(score, true_cs, title = "Ranked plot") {
-  stopifnot(length(score) == length(true_cs))
-  
-  df <- data.frame(score = score, true_cs = true_cs) %>%
-    arrange(desc(score)) %>% 
-    mutate(rank = row_number(), rank_percent = rank / n() * 100)
-  
-  ggplot(df, aes(x = 0, xend = 1, y = rank_percent, yend = rank_percent, color = true_cs)) +
-    geom_segment(linewidth = 0.3) +
-    scale_y_reverse(breaks = c(0, 25, 50, 75, 100), labels = c("0%", "25%", "50%", "75%", "100%")) +
-    scale_color_gradientn(
-      colors = c("white", "#D7C6F4", "#5A189A"),
-      name = "True CS"
-    ) +
-    theme_minimal(base_size = 14) +
-    theme(
-      axis.text.x = element_blank(),
-      axis.ticks.x = element_blank(),
-      panel.grid = element_blank(),
-      legend.position = "right"
-    ) +
-    labs(
-      title = title,
-      x = NULL,
-      y = "Cells ranked by score (high to low)"
-    )
-}
-```
+## Test for difference in rank 
 
-
-```{r}
-p_cs <- plot_cell_ranking(score = umap_df$Cell_Score, true_cs = umap_df$true_cs, title = "Ranked by SCADS score")
-p_cs
-# For TRS
-p_trs <- plot_cell_ranking(score = umap_df$trs, true_cs = umap_df$true_cs, title = "Ranked by TRS")
-p_trs
-
-# Display side by side
-# library(patchwork)
-# p_cs + p_trs
-```
-
-Test for difference in rank 
-
-1) Use Spearman rank-correlations and test correlations 
+Use Spearman rank-correlations and test correlations 
 
 ```{r}
 df2 <- data.frame(
@@ -631,9 +173,6 @@ rs <- df2 %>%
   )
 print(rs)
 
-# install.packages("cocor")
-# cocor test
-library(cocor)
 coco <- cocor::cocor.dep.groups.overlap(
   r.jk = rs$rho_scads,      r.jh = rs$rho_scavenge,
   r.kh = cor(df2$SCADS, df2$SCAVENGE, method="spearman"),
@@ -641,26 +180,21 @@ coco <- cocor::cocor.dep.groups.overlap(
   alternative = "greater"   # test ρ_scads > ρ_scavenge
 )
 print(coco)
-# print(coco@test)
 ```
 
 ```{r}
-library(ggplot2)
-
 df <- umap_df
 df$cs <- df$Cell_Score
 
 # assume df has cs, trs, true_cs
-# 1) compute r (correlation) for each
+# compute r (correlation) for each
 r2_cs  <- cor(df$cs,  df$true_cs, method="spearman")
 r2_trs <- cor(df$trs, df$true_cs, method="spearman")
 
-# 2) helper to make one scatter + fit + R²
 make_scatter2 <- function(x, y, xlab, ylab, r2, col) {
   ggplot(df, aes_string(x=x, y=y)) +
     geom_point(alpha=0.6, size=1.5, color=col) +
     geom_smooth(method="lm", se=FALSE, color=col) +
-    # annotate R² in top‐left corner
     annotate("text",
              x     = Inf, 
              y     = Inf,
@@ -687,7 +221,6 @@ p1 <- make_scatter2(
   col   = "#2B7B48"
 ) + ggtitle("SCADS vs Truth")
 
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/SCADS_vs_true_score_green_scatter.pdf", plot=p1, width = 3, height = 4)
 
 p2 <- make_scatter2(
   x     = "trs", 
@@ -697,8 +230,6 @@ p2 <- make_scatter2(
   r2    = r2_trs, 
   col   = "#2B7B48"
 ) + ggtitle("SCAVENGE vs Truth")
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/Y_sim2/simu5_20250330_k3_final4/TRS_vs_true_score_green_scatter.pdf", plot=p2, width = 3, height = 4)
 
 # combine side‐by‐side
 library(patchwork)
