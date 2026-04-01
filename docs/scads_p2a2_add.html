@@ -513,15 +513,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree9f55dd7e52cce9253cb160f600ddf3099ae39b3ctargetblank9f55dd7a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreeec88c1ab2eaef6d5f4edde5f824030084d1c5ab5targetblankec88c1aa">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/9f55dd7e52cce9253cb160f600ddf3099ae39b3c" target="_blank">9f55dd7</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/ec88c1ab2eaef6d5f4edde5f824030084d1c5ab5" target="_blank">ec88c1a</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree9f55dd7e52cce9253cb160f600ddf3099ae39b3ctargetblank9f55dd7a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreeec88c1ab2eaef6d5f4edde5f824030084d1c5ab5targetblankec88c1aa"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -531,7 +531,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/9f55dd7e52cce9253cb160f600ddf3099ae39b3c" target="_blank">9f55dd7</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/ec88c1ab2eaef6d5f4edde5f824030084d1c5ab5" target="_blank">ec88c1a</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -593,6 +593,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/ec88c1ab2eaef6d5f4edde5f824030084d1c5ab5/analysis/scads_p2a2_add.Rmd" target="_blank">ec88c1a</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-04-01
+</td>
+<td>
+Update
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/325f8095429e2abceb8f293c9e940a49c84822e3/docs/scads_p2a2_add.html" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -665,7 +699,6 @@ res &lt;- readRDS(file.path(base_dir, &quot;SCSviaTM/analysis/part1/scads_202506
 
 umap_df &lt;- as.data.frame(colData(Hema_MPAL_subset))
 umap_df$cs &lt;- res$cs_res$cs
-umap_df$scads_zscore &lt;- res$cs_res$cs/res$cs_res$var_cs
 
 purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
 p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
@@ -680,6 +713,43 @@ p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
 
 print(p1)</code></pre>
 <p><img src="figure/scads_p2a2_add.Rmd/unnamed-chunk-2-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-1">
+Past versions of unnamed-chunk-2-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-2-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-2-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>umap_df$Mono_Cell &lt;- ifelse(umap_df$BioClassification %in% c(&quot;11_CD14.Mono.1&quot;, &quot;12_CD14.Mono.2&quot;), &quot;Mono&quot;, &quot;Non-Mono&quot;)
 df &lt;- umap_df
 
@@ -734,6 +804,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-3-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-3-1.png" target="_blank">ffda413</a>
@@ -797,6 +878,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-4-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-4-1.png" target="_blank">ffda413</a>
@@ -864,6 +956,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-5-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-5-1.png" target="_blank">ffda413</a>
 </td>
 <td>
@@ -922,6 +1025,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-6-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-6-1.png" target="_blank">ffda413</a>
@@ -989,6 +1103,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-7-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-7-1.png" target="_blank">ffda413</a>
 </td>
 <td>
@@ -1006,8 +1131,7 @@ ly979
 </div>
 <div id="roc-curve-comparison" class="section level2">
 <h2>ROC curve comparison</h2>
-<pre class="r"><code>merged_trs$z_score[is.na(merged_trs$z_score)] &lt;- 0 
-merged_trs$TRS[is.na(merged_trs$TRS)] &lt;- 0 
+<pre class="r"><code>merged_trs &lt;- readRDS(file.path(base_dir, &quot;SCSviaTM/analysis/part1/scads_20250627_K25/merged_trs.rds&quot;))
 
 merged2 &lt;- merged_trs %&gt;%
   # flag Monocytes as 1, others 0
@@ -1040,7 +1164,7 @@ merged2 &lt;- merged2 %&gt;%
 preds &lt;- list(
   gChromVar     = prediction(merged2$score_gchromvar, merged2$Mono_flag),
   SCAVENGE_TRS  = prediction(merged2$score_scavenge,  merged2$Mono_flag),
-  SCADS_Zscore  = prediction(merged2$score_scads,     merged2$Mono_flag)
+  SCADS_score  = prediction(merged2$score_scads,     merged2$Mono_flag)
 )
 
 # 4) Turn each into an ROC performance (TPR vs FPR)
@@ -1082,6 +1206,43 @@ legend(&quot;bottomright&quot;,
        bty    = &quot;n&quot;,
        cex    = 0.8)</code></pre>
 <p><img src="figure/scads_p2a2_add.Rmd/unnamed-chunk-8-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-8-1">
+Past versions of unnamed-chunk-8-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-8-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/325f8095429e2abceb8f293c9e940a49c84822e3/docs/figure/scads_p2a2_add.Rmd/unnamed-chunk-8-1.png" target="_blank">325f809</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
