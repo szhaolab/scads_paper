@@ -44,7 +44,6 @@ Hema_MPAL_subset <- readRDS(file.path(base_dir, "SCSviaTM/data/Hema/scATAC-Healt
 
 umap_df <- as.data.frame(colData(Hema_MPAL_subset))
 umap_df$cs <- res$cs_res$cs
-umap_df$scads_zscore <- res$cs_res$cs/res$cs_res$var_cs
 
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
 p1 <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
@@ -203,8 +202,7 @@ print(p)
 ## ROC curve comparison
 
 ```{r}
-merged_trs$z_score[is.na(merged_trs$z_score)] <- 0 
-merged_trs$TRS[is.na(merged_trs$TRS)] <- 0 
+merged_trs <- readRDS(file.path(base_dir, "SCSviaTM/analysis/part1/scads_20250627_K25/merged_trs.rds"))
 
 merged2 <- merged_trs %>%
   # flag Monocytes as 1, others 0
@@ -237,7 +235,7 @@ merged2 <- merged2 %>%
 preds <- list(
   gChromVar     = prediction(merged2$score_gchromvar, merged2$Mono_flag),
   SCAVENGE_TRS  = prediction(merged2$score_scavenge,  merged2$Mono_flag),
-  SCADS_Zscore  = prediction(merged2$score_scads,     merged2$Mono_flag)
+  SCADS_score  = prediction(merged2$score_scads,     merged2$Mono_flag)
 )
 
 # 4) Turn each into an ROC performance (TPR vs FPR)
