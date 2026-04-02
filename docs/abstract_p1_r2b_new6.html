@@ -399,7 +399,7 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-03-31
+<strong>Last updated:</strong> 2026-04-02
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -530,15 +530,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreede4dadf73cf827d83e0195519d281f704705f80atargetblankde4dadfa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree06d873333d8ad75ea7316d4060e098f04594ae44targetblank06d8733a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/de4dadf73cf827d83e0195519d281f704705f80a" target="_blank">de4dadf</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/06d873333d8ad75ea7316d4060e098f04594ae44" target="_blank">06d8733</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreede4dadf73cf827d83e0195519d281f704705f80atargetblankde4dadfa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree06d873333d8ad75ea7316d4060e098f04594ae44targetblank06d8733a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -548,7 +548,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/de4dadf73cf827d83e0195519d281f704705f80a" target="_blank">de4dadf</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/06d873333d8ad75ea7316d4060e098f04594ae44" target="_blank">06d8733</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -565,6 +565,9 @@ were generated:
 Ignored files:
     Ignored:    .DS_Store
     Ignored:    code/.DS_Store
+
+Unstaged changes:
+    Modified:   analysis/abstract_p3_r2_new4.Rmd
 
 </code></pre>
 <p>
@@ -610,6 +613,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/06d873333d8ad75ea7316d4060e098f04594ae44/analysis/abstract_p1_r2b_new6.Rmd" target="_blank">06d8733</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-04-02
+</td>
+<td>
+Update
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/fed786619411f3c5b22e9af28ba078b8c14a7521/docs/abstract_p1_r2b_new6.html" target="_blank">fed7866</a>
+</td>
+<td>
+ly979
+</td>
+<td>
+2026-03-31
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -669,209 +706,99 @@ Update
 </div>
 </div>
 <div id="scads-results" class="section level2">
-<h2>scads results</h2>
-<pre class="r"><code># load results
-res &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/scads_25Topics_results.rds&quot;)
-cs_res &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cs_res.rds&quot;)</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-2-1.png" width="672" style="display: block; margin: auto;" /></p>
+<h2>SCADS results</h2>
+<pre class="r"><code>res    &lt;- readRDS(paste0(scads_dir, &quot;scads_25Topics_results.rds&quot;))
+cs_res &lt;- readRDS(paste0(scads_dir, &quot;updated/cs_res.rds&quot;))</code></pre>
 <div id="umap-plots" class="section level3">
 <h3>UMAP plots</h3>
-<p>Original plot</p>
-<pre class="r"><code>Hema_MPAL_subset &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;)
+<div id="cell-type" class="section level4">
+<h4>Cell type</h4>
+<pre class="r"><code>Hema_MPAL_subset &lt;- readRDS(paste0(hema_dir, &quot;scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;))
+umap_df &lt;- as.data.frame(colData(Hema_MPAL_subset))
 
-# library(SummarizedExperiment)
-# umap_df &lt;-as.data.frame( colData(Hema_MPAL_subset) )
-
-umap_df &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/IBD_umap_df.rds&quot;)
-
-  cat(&quot;Plotting UMAP...\n&quot;)</code></pre>
-<pre><code>Plotting UMAP...</code></pre>
-<pre class="r"><code>  p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = BioClassification)) +
-    geom_point(alpha = 1, size = 0.1) +
-    # scale_color_gradient(low = &quot;blue&quot;, high = &quot;red&quot;) +  # Customize color gradient
-    # scale_color_gradientn(
-    #   colours = purple_ramp,
-    #   values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
-    # ) +
-    labs(title = &quot;UMAP of scATAC-seq Data (Colored by cell type)&quot;,
-         x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;, color = &quot;Cell type&quot;) +
-    theme_minimal() +
+p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = BioClassification)) +
+  geom_point(alpha = 1, size = 0.1) +
+  labs(
+    title = &quot;UMAP of scATAC-seq Data (Colored by cell type)&quot;,
+    x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;, color = &quot;Cell type&quot;
+  ) +
+  theme_minimal() +
   theme(
-    legend.text = element_text(size = 8),
-    legend.title = element_text(size = 9),
+    legend.text     = element_text(size = 8),
+    legend.title    = element_text(size = 9),
     legend.key.size = unit(0.4, &quot;cm&quot;)
   ) +
   guides(color = guide_legend(override.aes = list(size = 4)))
-  
+
 print(p1)</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-3-1.png" width="672" style="display: block; margin: auto;" /></p>
-<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/Hema_all_umap.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
-<div id="plotting-cell-scores" class="section level4">
-<h4>Plotting cell scores</h4>
-<pre class="r"><code># Hema_MPAL_subset &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;)
-
-# library(SummarizedExperiment)
-umap_df &lt;-as.data.frame( colData(Hema_MPAL_subset) )
-umap_df$cs &lt;- cs_res$cs
-purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
-  
-  cat(&quot;Plotting UMAP...\n&quot;)</code></pre>
-<pre><code>Plotting UMAP...</code></pre>
-<pre class="r"><code>  p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
-    geom_point(alpha = 0.7, size = 0.5) +
-    # scale_color_gradient(low = &quot;blue&quot;, high = &quot;red&quot;) +  # Customize color gradient
-    scale_color_gradientn(
-      colours = purple_ramp,
-      values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
-    ) +
-    labs(title = &quot;UMAP of scATAC-seq Data (Colored by cell score)&quot;,
-         x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;, color = &quot;scads cell score&quot;) +
-    theme_minimal()
-  
-print(p1)</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-4-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-1">
-Past versions of unnamed-chunk-4-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-4-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-4-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/umap-celltype-1.png" width="672" style="display: block; margin: auto;" /></p>
 </div>
-</div>
-<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/Hema_all_IBD_umap_purple.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
-<pre class="r"><code>res$cs_res$fdr_cell &lt;- p.adjust(res$cs_res$p_cell, method = &quot;BH&quot;)
-umap_df$fdr_cell &lt;- res$cs_res$fdr_cell
-umap_df$z_cell &lt;- res$cs_res$z_cell</code></pre>
-<pre class="r"><code># Hema_MPAL_subset &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hema/scATAC-Healthy-Hematopoiesis-191120-data1.rds&quot;)
-
-# Create a new column that is NA for insignificant cells
-umap_df$sig_cs &lt;- ifelse(umap_df$fdr_cell &lt; 0.05, umap_df$cs, NA)
-
+<div id="cell-scores-all-cells" class="section level4">
+<h4>Cell scores (all cells)</h4>
+<pre class="r"><code>umap_df$cs  &lt;- cs_res$cs
 purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
-GREY_COLOR &lt;- &quot;darkgray&quot;
 
-cat(&quot;Plotting UMAP...\n&quot;)</code></pre>
-<pre><code>Plotting UMAP...</code></pre>
-<pre class="r"><code>p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = sig_cs)) +
-  geom_point(alpha = 1, size = 0.2) +
-  
-  # # --- KEY CHANGE: Use na.value to map all NA points to grey ---
-  # scale_color_gradientn(
-  #   colours = purple_ramp,
-  #   limits  = c(3, max(umap_df$sig_cs)), # Ensure the gradient starts at 0
-  #   na.value = GREY_COLOR,           # Maps all NA values to grey
-  #   name = &quot;SCADS cell score&quot;
-  # ) +
-  
+p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = cs)) +
+  geom_point(alpha = 0.7, size = 0.5) +
   scale_color_gradientn(
     colours = purple_ramp,
-    limits  = c(3, max(umap_df$sig_cs, na.rm = TRUE)), 
-    na.value = GREY_COLOR, 
-    # --- KEY CHANGE: Keep low values purple instead of grey ---
-    oob = scales::squish, 
-    name = &quot;SCADS cell score&quot;
+    values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1))
   ) +
-  
-  labs(title = &quot;UMAP of scATAC-seq Data (Significance Filtered)&quot;,
-       x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;) +
+  labs(
+    title = &quot;UMAP of scATAC-seq Data (Colored by cell score)&quot;,
+    x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;, color = &quot;SCADS cell score&quot;
+  ) +
   theme_minimal()
-  
+
 print(p1)</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-6-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-6-1">
-Past versions of unnamed-chunk-6-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-6-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-6-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/umap-cellscore-1.png" width="672" style="display: block; margin: auto;" /></p>
 </div>
-</div>
-<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/Hema_all_IBD_umap_purple_fdr.pdf&quot;, plot=p1, width = 6, height = 4)
+<div id="cell-scores-fdr-0.05" class="section level4">
+<h4>Cell scores (FDR &lt; 0.05)</h4>
+<pre class="r"><code>res$cs_res$fdr_cell &lt;- p.adjust(res$cs_res$p_cell, method = &quot;BH&quot;)
+umap_df$fdr_cell    &lt;- res$cs_res$fdr_cell
+umap_df$z_cell      &lt;- res$cs_res$z_cell
+umap_df$sig_cs      &lt;- ifelse(umap_df$fdr_cell &lt; 0.05, umap_df$cs, NA)
 
-# ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/Hema_all_IBD_umap_purple_fdr.pdf&quot;, plot=p1, width = 6, height = 4)
+purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+GREY_COLOR  &lt;- &quot;darkgray&quot;
 
-# saveRDS(umap_df, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/IBD_umap_df.rds&quot;) </code></pre>
+p1 &lt;- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = sig_cs)) +
+  geom_point(alpha = 1, size = 0.2) +
+  scale_color_gradientn(
+    colours  = purple_ramp,
+    limits   = c(3, max(umap_df$sig_cs, na.rm = TRUE)),
+    na.value = GREY_COLOR,
+    oob      = scales::squish,
+    name     = &quot;SCADS cell score&quot;
+  ) +
+  labs(
+    title = &quot;UMAP of scATAC-seq Data (Significance Filtered)&quot;,
+    x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;
+  ) +
+  theme_minimal()
+
+print(p1)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/umap-cellscore-fdr-1.png" width="672" style="display: block; margin: auto;" /></p>
 </div>
 </div>
-<div id="finemapping" class="section level3">
-<h3>Finemapping</h3>
-<p>L = 5</p>
-<pre class="r"><code>polyfun_res &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/IBD_finemapped_susie_L1.txt.gz&quot;)
-
-loci &lt;- polyfun_res[which(polyfun_res$PIP&gt;0.3),]
+<div id="finemapping-l-5" class="section level3">
+<h3>Finemapping (L = 5)</h3>
+<pre class="r"><code>polyfun_res &lt;- fread(paste0(finemap_dir, &quot;processed/IBD_finemapped_susie_L1.txt.gz&quot;))
+loci        &lt;- polyfun_res[which(polyfun_res$PIP &gt; 0.3), ]
 datatable(loci)</code></pre>
 <div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-a0e9c653cc3192bbc986" style="width:100%;height:auto;"></div>
 <script type="application/json" data-for="htmlwidget-a0e9c653cc3192bbc986">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159","160","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177"],[9,9,9,1,1,1,10,10,10,10,10,10,10,10,1,1,11,11,11,12,12,13,13,13,13,13,14,14,1,1,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,2,2,2,2,17,17,17,17,2,18,18,18,19,19,19,1,19,19,2,2,2,19,20,20,20,20,20,20,20,20,20,21,21,21,22,22,22,2,1,2,2,1,2,2,2,2,2,3,1,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,1,1,6,6,6,6,1,7,1,1,7,7,7,7,7,7,1,7,8,8,1,8,8,8,8,8,8,9,9,9,9,9],["rs11145770","rs17567909","rs10781507","rs2816972","rs12132349","rs12132298","rs10761659","rs2244860","rs1992625","rs1870148","rs1250569","rs11187157","rs116821238","rs10884966","rs3024505","rs75944240","rs11236797","rs7933433","rs7117768","rs184710645","rs11066188","rs73432869","rs140933577","rs9315757","rs9594415","rs9603754","rs194746","rs194747","rs1317209","rs7553638","rs116986130","rs17293632","rs140334412","rs3743427","rs191241541","rs71381201","rs6498114","rs62028152","rs12922863","rs11645239","rs146528649","rs78534766","rs72790317","rs8056255","rs1143687","rs11548656","rs7191245","rs16940202","rs16940186","rs78519238","rs143730975","rs75060829","rs7578575","rs159282","rs11870407","rs112401631","rs744166","rs11677002","rs72870519","rs11663253","rs7240004","rs4807569","rs12720356","rs75407602","rs34963268","rs34635674","rs62126608","rs7605725","rs149290349","rs112694524","rs180865472","rs4256018","rs6017342","rs2143607","rs4811031","rs3746703","rs259958","rs6062496","rs138504748","rs8122494","rs2284553","rs4817987","rs116829833","rs9611131","rs5757584","rs137965","rs2110563","rs2748384","rs72850698","rs6740847","rs112936798","rs3792111","rs4260233","rs4676408","rs4676410","rs2055567","rs77272631","rs12097268","rs74597888","rs112741837","rs77980086","rs150252215","rs73082331","rs9834996","rs111875034","rs11130213","rs2593853","rs56116661","rs4303859","rs6677188","rs11581607","rs11209026","rs7527919","rs633059","rs337633","rs73243351","rs79408363","rs1020360","rs72748445","rs348621","rs1239346","rs72748447","rs1697890","rs395157","rs185034120","rs6873866","rs148102932","rs139188347","rs341295","rs2057657","rs12517950","rs35260072","rs153146","rs2961704","rs10051379","rs17056705","rs10045431","rs10046001","rs62377655","rs755374","rs56235845","rs10051765","rs17119","rs67289879","rs13206037","rs116043817","rs7524424","rs11152949","rs76257900","rs6927172","rs212399","rs1336900","rs76380568","rs4845604","rs78703675","rs1456896","rs140020875","rs801011","rs62482552","rs221791","rs10953551","rs10800314","rs243519","rs78771661","rs73549523","rs12136659","rs2445610","rs1551398","rs28510097","rs13255292","rs13254990","rs77239361","rs1887428","rs79355698","rs11142085","rs6478109","rs3181374"],[139427066,139369212,139272058,200085004,200875242,200875095,64445564,63521087,63520698,82271341,81045207,94502244,101283250,112185596,206939904,206990419,76299649,128194450,128383924,41357148,112610714,28196321,40836270,40699795,41012665,41012575,69282887,69281878,20140036,20198937,67320321,67442596,80197133,80189894,2167122,11357860,10964118,11082347,10965126,23847062,50660964,50335074,50507986,50885211,81922813,81916912,86052420,86014241,86009740,26576087,25523096,25013941,25488819,32694042,32592905,38764524,40514201,28614401,12776139,12789556,46395022,1123378,10469975,10397230,22710877,33741951,33743897,43641627,43451957,43453721,52033967,6093889,43065028,42838712,48956954,57556488,57828583,62329099,62586968,62496511,34776695,40465901,44814095,39662480,39662550,40306193,102628433,1225641,145417530,182308352,39802381,234179690,233946936,241574401,241563739,242480111,17184935,2477358,47305025,47506411,47563770,49296234,48994943,48754877,50239080,49712297,71175357,188401160,188040834,67740403,67707690,67705958,67709155,38132999,38602202,38335067,39456134,40258578,40245696,40286967,38861514,40245698,38864663,38867732,40378816,96247810,110998611,111090173,111848890,131809316,131731326,131630852,141394714,141596520,141501662,158769253,158814533,158814577,158871681,158829294,176798040,176799992,14719496,42007403,42008203,9155538,8173369,106449085,111858489,138002175,159473761,150679033,20581696,151801680,151788495,50304461,75115713,74236723,100522355,100278554,107480901,161472789,148423624,21986850,21984765,172844250,128197088,126540051,126541090,129076573,129076451,129569372,4984530,90689022,90696337,117568766,117665187],["T","A","G","G","A","C","G","C","C","A","C","C","C","A","A","C","A","T","G","G","A","G","C","C","C","G","T","C","A","G","A","T","A","G","T","G","T","A","A","G","T","A","G","A","T","G","A","C","C","A","G","C","A","A","A","A","G","C","C","G","G","C","C","T","C","G","C","G","A","A","T","G","C","G","G","T","A","A","T","A","G","T","C","C","T","T","G","A","C","G","C","T","A","A","A","A","C","A","T","C","A","A","A","T","T","T","T","T","A","A","A","A","C","G","G","A","A","T","A","C","G","C","C","T","A","C","A","A","T","G","G","C","A","T","G","A","C","G","A","T","G","C","A","T","G","C","T","G","A","G","A","A","C","A","A","T","C","T","A","G","G","A","A","T","T","C","G","A","G","T","T","A","C","C","A","G","G"],["C","G","A","A","T","T","A","T","T","G","T","T","T","G","G","T","C","G","C","T","G","A","T","T","G","C","C","T","G","A","T","C","C","A","C","T","G","G","G","C","G","C","A","T","C","A","C","T","T","T","T","A","T","G","C","T","A","T","T","A","A","A","A","C","G","A","A","A","G","G","G","T","A","C","A","C","C","G","C","C","A","C","T","T","C","C","T","C","G","A","A","C","T","G","G","G","G","T","C","T","G","T","G","G","G","C","C","C","G","T","G","G","T","A","C","G","G","C","C","T","A","T","T","C","G","T","T","G","C","A","A","A","G","C","T","G","A","T","T","C","T","T","G","C","C","T","C","A","G","C","G","G","T","G","G","C","G","C","G","A","A","C","G","C","C","T","A","G","C","C","C","C","G","T","G","A","A"],[1.8001e-07,1.8372e-07,6.2034e-07,3.7629e-07,7.4267e-07,7.4264e-07,2.1838e-08,2.5303e-07,2.5305e-07,3.7671e-07,1.0808e-06,8.3173e-07,8.422900000000001e-08,6.3896e-07,3.4749e-07,2.9905e-07,5.8116e-07,5.3837e-07,5.6756e-07,1.351e-08,3.6294e-08,4.2304e-07,1.351e-08,2.6201e-07,3.5536e-07,3.6818e-07,7.8529e-07,9.7375e-07,1.351e-08,1.057e-07,3.6835e-07,8.034e-07,1.351e-08,5.1928e-07,1.351e-08,7.0868e-07,8.2842e-07,6.0241e-07,1.1209e-06,6.6456e-07,5.339600000000001e-07,1.351e-08,1.351e-08,1.351e-08,1.351e-08,1.351e-08,6.6532e-07,1.4645e-08,1.351e-08,4.8782e-07,1.351e-08,3.0128e-07,2.477e-07,5.6495e-07,3.0086e-07,8.1746e-07,7.6154e-07,6.7504e-07,3.3776e-07,5.4007e-07,5.357e-07,2.9486e-07,1.351e-08,1.5939e-07,9.8042e-08,2.7108e-07,4.2998e-07,2.649e-08,3.8895e-07,5.9591e-07,1.351e-08,1.4488e-08,1.7795e-08,4.9138e-07,4.7699e-07,5.3324e-07,6.616500000000001e-07,1.351e-08,7.2857e-07,6.3693e-07,7.298600000000001e-07,2.5867e-07,1.4856e-07,7.9109e-07,7.952e-07,3.7045e-07,3.5343e-07,3.0769e-07,7.6728e-07,2.3051e-08,1.351e-08,3.0623e-07,3.4222e-07,1.9255e-07,7.7375e-08,3.8034e-07,1.351e-08,6.5654e-07,2.0349e-08,5.3104e-07,4.2432e-07,1.6151e-08,2.816e-08,6.0525e-07,1.351e-08,2.7732e-07,2.5642e-07,5.7061e-08,7.1825e-07,3.7969e-07,1.351e-08,1.351e-08,3.5981e-08,3.8612e-07,6.4904e-07,2.8724e-07,1.8029e-07,4.9169e-07,6.5785e-08,1.351e-08,1.351e-08,6.5785e-08,1.351e-08,1.351e-08,5.6192e-07,1.7079e-08,1.351e-08,1.351e-08,1.351e-08,7.4913e-07,3.6235e-07,2.3691e-07,4.3457e-07,1.351e-08,1.7625e-07,5.9286e-07,3.2441e-08,3.2404e-08,2.3242e-08,1.7564e-08,3.9458e-07,4.9519e-07,3.745e-07,5.2746e-07,4.5711e-07,1.351e-08,5.9633e-07,2.723e-08,6.7642e-07,3.8099e-07,8.4043e-07,2.6151e-08,4.19e-07,3.1259e-07,5.6845e-07,5.8906e-07,2.9471e-07,2.7737e-08,2.4018e-08,2.7451e-07,1.351e-08,3.2135e-07,2.0502e-07,1.484e-07,1.351e-08,2.9457e-07,3.9753e-07,9.5292e-07,8.0551e-07,6.0052e-07,6.0047e-07,7.4542e-07,2.2518e-08,1.351e-08,1.351e-08,8.7135e-07,7.6976e-07],[2.8889,-7.402,12.528,5.4802,-9.5786,-9.550000000000001,12.579,4.974,4.9675,6.5633,-6.6614,4.993,1.7017,5.9248,11.598,-3.6384,11.904,4.1163,5.5676,-4.1548,6.7231,4.3628,-6.0885,4.5,-4.9315,-4.9178,6.7177,6.6613,7.275,-9.122,3.9984,9.4621,5.8261,1.2748,7.8736,-5.0952,-5.4161,-3.1893,5.3087,-5.6154,11.542,7.1377,11.875,8.4557,-5.506,-6.558,4.0711,6.6864,6.5444,-3.7159,4.4396,3.6748,6.3824,5.4108,-7.2143,3.8915,-8.801600000000001,-7.3889,-1.0198,7.9512,-5.4737,8.4276,7.4065,-6.6997,-7.9217,-7.9858,8.305899999999999,-6.1894,6.5536,6.3596,-5.4551,5.6957,8.563000000000001,-4.5859,-5.4627,3.9438,-6.04,10.62,3.6682,5.1151,5.7969,-11.212,3.9631,-10.094,8.7683,-3.3468,-5.935,5.4493,-5.3061,-7.392,-5.5542,11.218,2.8222,7.7769,7.6562,-5.471,5.4988,-5.4016,-5.6013,4.0031,-4.8519,4.0897,5.4249,7.7935,-5.3797,12.466,-5.791,-6.135,-4.8162,-7.5278,-22.374,-22.374,3.0552,5.1145,-4.4923,4.8967,2.1833,6.6914,-7.8014,7.1458,6.2109,-7.7286,5.968,6.2581,1.9815,-7.1797,5.6098,-0.28817,5.6613,-8.1645,10.88,10.824,-5.0263,-6.4273,-3.9489,-3.3607,11.784,11.777,-8.983499999999999,13.187,6.3551,6.2963,6.4906,5.5432,5.5062,4.7359,7.8476,7.6617,6.3388,5.6757,-5.5692,-6.625,-5.4895,-7.5027,5.7647,6.609,-4.661,4.5163,-5.626,-4.3705,-8.133900000000001,-9.0526,-6.2598,-5.7519,1.8618,6.1268,-4.1615,7,6.9844,-4.4403,-4.4963,-5.1854,-12.542,-0.048662,5.8822,10.709,1.0565],[80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000],[0.00386592,1.34149e-13,5.24692e-36,4.24845e-08,9.83693e-22,1.29696e-21,2.75495e-36,6.55853e-07,6.78216e-07,5.26298e-11,2.71231e-11,5.94486e-07,0.0888116,3.12678e-09,4.21821e-31,0.000274337,1.12807e-32,3.85003e-05,2.58272e-08,3.25572e-05,1.77898e-11,1.28408e-05,1.13973e-09,6.79535e-06,8.16006e-07,8.75223e-07,1.84615e-11,2.71416e-11,3.4642e-13,7.37505e-20,6.377210000000001e-05,3.0182e-21,5.67376e-09,0.20238,3.44579e-15,3.48373e-07,6.0913e-08,0.00142618,1.1041e-07,1.96108e-08,8.10192e-31,9.490549999999999e-13,1.59634e-32,2.77418e-17,3.67079e-08,5.45342e-11,4.67917e-05,2.28727e-11,5.97347e-11,0.000202482,9.01262e-06,0.000238036,1.74334e-10,6.27438e-08,5.42121e-13,9.96264e-05,1.34879e-18,1.48048e-13,0.307823,1.84713e-15,4.40735e-08,3.52827e-17,1.29676e-13,2.08848e-11,2.34285e-15,1.39614e-15,9.90656e-17,6.03937e-10,5.61663e-11,2.0228e-10,4.89453e-08,1.22867e-08,1.09968e-17,4.52035e-06,4.68947e-08,8.02006e-05,1.54114e-09,2.40561e-26,0.000244264,3.13575e-07,6.75519e-09,3.56056e-29,7.39828e-05,5.87266e-24,1.81384e-18,0.000817502,2.93845e-09,5.05685e-08,1.11996e-07,1.44637e-13,2.78886e-08,3.3271e-29,0.00476954,7.43233e-15,1.91515e-14,4.47503e-08,3.82385e-08,6.60491e-08,2.1275e-08,6.251790000000001e-05,1.22284e-06,4.31931e-05,5.7987e-08,6.51781e-15,7.46101e-08,1.14427e-35,6.99686e-09,8.51592e-10,1.46318e-06,5.16023e-14,7.05212e-111,7.05212e-111,0.0022491,3.14573e-07,7.04581e-06,9.74595e-07,0.0290137,2.21046e-11,6.12241e-15,8.94733e-13,5.2682e-10,1.08736e-14,2.40179e-09,3.89696e-10,0.0475352,6.98646e-13,2.02561e-08,0.773217,1.50231e-08,3.22769e-16,1.43563e-27,2.64956e-27,5.00033e-07,1.2989e-10,7.85111e-05,0.000777452,4.71989e-32,5.12861e-32,2.62287e-19,1.04252e-39,2.08291e-10,3.04834e-10,8.54952e-11,2.96993e-08,3.66662e-08,2.18085e-06,4.24074e-15,1.83488e-14,2.31562e-10,1.38123e-08,2.55912e-08,3.47248e-11,4.03073e-08,6.251649999999999e-14,8.180320000000001e-09,3.86925e-11,3.14677e-06,6.29295e-06,1.84436e-08,1.23962e-05,4.15695e-16,1.39604e-19,3.85472e-10,8.824599999999999e-09,0.0626313,8.96641e-10,3.16164e-05,2.55963e-12,2.86076e-12,8.98336e-06,6.91462e-06,2.15552e-07,4.39755e-36,0.961189,4.04849e-09,9.2354e-27,0.29074],[0.738389,0.7196129999999999,0.452123,0.746221,0.5012259999999999,0.38222,0.999999,0.312415,0.304273,0.439121,0.390661,0.810495,0.85273,0.9286799999999999,0.894193,0.444417,0.93896,0.395322,0.331329,0.9795199999999999,0.539104,0.516779,0.6027940000000001,0.504296,0.402916,0.391467,0.469927,0.396453,0.995828,0.71397,0.951729,0.870233,1,1,1,0.741972,0.364103,0.331535,0.313291,0.424116,0.999996,0.931689,0.729334,0.510395,0.81418,0.5130130000000001,0.853262,0.651826,0.339828,0.991981,0.8231810000000001,0.779826,0.6482250000000001,0.560998,0.362676,0.838051,0.808469,0.832388,0.895293,0.415997,0.936734,0.916594,0.8676199999999999,0.660681,0.465433,0.9259540000000001,0.691028,0.589569,0.421807,0.300712,0.990992,0.373391,1,0.9091050000000001,0.808902,0.7393729999999999,0.539957,0.998946,0.820811,0.468276,0.949503,0.624435,0.913874,0.980818,0.543443,0.303293,0.388929,0.586831,0.533449,0.326719,0.991916,0.363702,0.333317,0.991196,0.864336,0.555945,0.988631,0.347352,0.589243,0.336914,0.321437,0.774567,0.640354,0.319416,0.530541,0.315192,0.48974,0.8700290000000001,0.517377,0.815839,0.419509,0.419509,0.326735,0.796451,0.381693,0.371415,0.809164,0.50104,0.49934,0.424364,0.367878,0.344719,0.321497,0.307104,0.677044,0.468683,1,0.999728,0.647414,0.462586,0.428954,0.312824,0.8043630000000001,0.613677,0.474301,0.718768,0.446838,0.40746,0.975645,0.954502,0.511432,0.440996,0.367294,0.507366,0.361831,0.801283,0.435527,0.338188,0.354673,0.581464,0.835276,0.900958,0.882746,0.997221,0.989584,0.48654,0.687377,0.369171,0.8562959999999999,0.529806,0.40436,0.686433,0.306052,1,0.852843,0.43219,0.7548820000000001,0.517954,0.391989,0.608366,0.329776,0.321302,1,1,1,0.6423140000000001,0.466435],[0.0124679,-0.012467,0.0195793,0.0139622,-0.0168946,-0.0128184,0.0425651,0.00450201,0.00437787,0.0106462,-0.009758569999999999,0.0110143,0.013926,0.0194786,0.0367445,-0.00602336,0.0396978,0.00520291,0.00623265,-0.0179882,0.0128137,0.00778532,-0.0119479,0.008384809999999999,-0.00662973,-0.00642163,0.011014,0.00919071,0.0226428,-0.022744,0.0161683,0.0304577,2.97306,-2.95244,0.0277796,-0.0107926,-0.00660153,-0.00394633,0.00556921,-0.008148799999999999,0.035826,0.0244965,0.0252469,0.0156162,-0.017364,-0.0127321,0.0125548,0.014913,0.00766992,-0.0170244,0.0144437,0.0139911,0.012699,0.008410259999999999,-0.008254610000000001,0.0127629,-0.0229469,-0.0212594,-0.0217493,0.0166359,-0.0180327,0.0274779,0.0240742,-0.0162255,-0.0131543,-0.0205996,0.015337,-0.010553,0.00793341,0.00546289,-0.0190939,0.00730706,0.0316336,-0.0152863,-0.0154736,0.010339,-0.0114393,0.0303418,0.0113441,0.00614195,0.018596,-0.0251768,0.0161359,-0.0293299,0.012515,-0.00379436,-0.00777705,0.00977722,-0.009595869999999999,-0.008407990000000001,-0.0188507,0.0145315,0.00430142,0.0195394,0.0165969,-0.0105759,0.0190127,-0.00628954,-0.0112226,0.00358898,-0.00531065,0.0154302,0.0162588,0.0105905,-0.008629690000000001,0.0138268,-0.0096764,-0.0182081,-0.00782091,-0.0226064,-0.0326182,-0.0326182,0.0103625,0.0139896,-0.0062883,0.00487104,0.0132662,0.0111307,-0.0133802,0.0101954,0.009263459999999999,-0.009178250000000001,0.00807444,0.00770612,0.009305829999999999,-0.0120611,0.0595662,-0.0493746,0.0124272,-0.00860402,0.0132734,0.0096924,-0.0128742,-0.0157948,-0.008276550000000001,-0.0137436,0.0205758,0.0187521,-0.0227544,0.0404869,0.0115868,0.009875119999999999,0.0082565,0.00956635,0.00675926,0.0139892,0.0119568,0.008816279999999999,0.00774935,0.0117281,-0.0164461,-0.0212167,-0.0178858,-0.0240468,0.019161,0.0110664,-0.0112906,0.00569821,-0.0158151,-0.00728866,-0.0112105,-0.0223992,-0.00658765,-0.0310674,0.0190935,0.00920617,-0.0121429,0.0131684,0.00992489,-0.0102464,-0.0053843,-0.00582572,-0.043749,-4.09265,4.11344,0.0269313,-0.00970827],[0.00799804,0.008322670000000001,0.0217621,0.00867776,0.0170914,0.0165114,0.00351958,0.00695324,0.00688971,0.0122903,0.0125096,0.00616774,0.0066061,0.00637266,0.0130804,0.00713811,0.0107059,0.00680922,0.009117429999999999,0.00430975,0.0121259,0.00795065,0.010068,0.00867804,0.00838,0.00831081,0.0119771,0.0116039,0.00377876,0.0146987,0.00496872,0.0122305,0.00475833,0.00767744,0.00350635,0.00702553,0.00899925,0.00596782,0.00851145,0.00984173,0.00350875,0.00744107,0.015669,0.0154981,0.00887192,0.0126565,0.00610912,0.0112588,0.0108836,0.00377319,0.00739318,0.008039930000000001,0.009765070000000001,0.00787379,0.0111432,0.00643641,0.0116377,0.0101448,0.00814398,0.0198696,0.00578342,0.008946239999999999,0.00995441,0.0119745,0.0143127,0.00672773,0.0106703,0.00919932,0.00959632,0.008615589999999999,0.00391192,0.00970298,0.00351105,0.00585139,0.00815427,0.00682747,0.0109275,0.00364285,0.00614433,0.00695457,0.00549949,0.0197389,0.00596016,0.005388,0.0118176,0.00607129,0.0101068,0.008643629999999999,0.00947981,0.0122436,0.00385838,0.0193422,0.00638466,0.00392883,0.00733283,0.009839880000000001,0.00401451,0.008959399999999999,0.009742020000000001,0.00540945,0.0079828,0.00886983,0.0125034,0.0156518,0.008494140000000001,0.0205428,0.0101975,0.00775305,0.007966839999999999,0.0111933,0.038437,0.038437,0.0150086,0.00772468,0.008309189999999999,0.00669854,0.00715055,0.0113804,0.0136246,0.0120903,0.0123269,0.0128205,0.0118966,0.0117364,0.00701173,0.0130669,0.00352668,0.00361623,0.009588009999999999,0.00958501,0.0155008,0.014511,0.00706665,0.0128287,0.009037069999999999,0.00909682,0.0230162,0.0227274,0.00498218,0.00948507,0.0116417,0.0114217,0.0110806,0.009786700000000001,0.00926388,0.00762266,0.0138468,0.0125042,0.0106577,0.0103255,0.007978910000000001,0.00777748,0.00730408,0.00371922,0.00398609,0.0116672,0.008145940000000001,0.00773942,0.00723209,0.00732762,0.0137886,0.0154185,0.0101404,0.00351303,0.008561940000000001,0.0108311,0.00755021,0.0130135,0.0126213,0.00867281,0.007963029999999999,0.008741799999999999,0.00352076,0.00455456,0.00557124,0.0203648,0.0106947],[203124,145270,48116,396099,11948,11801,122340,1046817,1047206,625459,600675,135810,525417,745884,507150,456635,694608,1070767,881293,119763,810596,74660,862557,726082,1038952,1038862,279185,280194,573861,632762,736062,613787,508866,501627,180725,384965,8777,109452,7769,502550,138926,186964,14052,363173,337319,343220,400088,361909,357408,785074,267917,777072,302194,468431,367294,921150,322479,293908,396586,383169,439985,231230,208687,135942,299109,237832,239778,170069,359739,357975,225643,187124,694473,920789,737030,129223,401318,244273,13596,76861,24537,869816,528012,264264,264194,379449,372835,51832,65055,1004736,336531,170876,403630,280840,291502,136696,98194,260595,113031,314417,371776,775065,473774,233708,334871,861654,313880,527944,167618,32104,609,2341,856,51883,521086,253951,89142,713302,700420,741691,683762,700422,680613,677544,709403,391941,402800,311238,447479,979980,901990,801516,418654,216848,311706,1041833,1087113,1087157,528414,570801,450161,452113,713459,815485,816285,849324,132845,305149,533997,216248,74154,384621,734257,557864,571049,139295,219090,659900,175928,419729,749112,342962,404062,292831,294916,1016492,662125,994912,993873,443684,443806,49115,736805,643450,636135,97930,194351],[2,0,1,1,1,1,1,0,0,1,2,0,0,1,1,0,1,0,1,1,1,0,2,0,1,1,1,1,1,2,1,2,2,1,1,0,1,0,1,1,1,4,3,2,2,1,0,1,1,1,0,0,3,2,1,0,1,1,2,1,1,1,1,2,1,1,2,0,1,1,1,0,1,2,1,0,1,1,0,0,1,1,2,1,2,0,1,0,1,1,1,1,0,1,2,1,1,1,0,0,0,3,2,1,0,1,1,1,0,3,1,1,2,1,0,0,0,1,2,1,3,2,3,3,0,1,1,2,3,2,1,1,0,1,0,1,2,2,2,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,2,1,1,0,0,0,1,1,1,1,2,1,2,1,1,2,2,1,1,2,1,3,1],[1009,1009,1009,102,103,103,1052,1052,1052,1061,1061,1069,1074,1079,107,107,1137,1175,1175,1205,1246,1268,1276,1276,1276,1276,1355,1355,13,13,1410,1410,1416,1416,1431,1440,1440,1440,1440,1449,1456,1456,1456,1456,1475,1475,1479,1479,1479,148,148,148,148,1503,1503,1506,1508,150,1539,1539,1557,1580,1587,1587,15,1601,1601,160,160,160,1613,1622,1645,1645,1647,1651,1651,1655,1655,1655,1669,1673,1677,1695,1695,1695,192,1,219,243,24,270,270,276,276,277,289,2,310,310,310,311,311,311,312,312,325,392,392,42,42,42,42,430,430,430,547,547,547,547,547,547,547,547,548,578,587,587,587,600,600,600,605,605,605,614,614,614,615,615,627,627,643,663,663,6,6,702,705,722,734,75,762,76,76,779,791,791,805,805,809,81,835,865,865,86,925,925,925,926,926,926,942,981,981,995,995]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>CHR<\/th>\n      <th>SNP<\/th>\n      <th>BP<\/th>\n      <th>A1<\/th>\n      <th>A2<\/th>\n      <th>SNPVAR<\/th>\n      <th>Z<\/th>\n      <th>N<\/th>\n      <th>P<\/th>\n      <th>PIP<\/th>\n      <th>BETA_MEAN<\/th>\n      <th>BETA_SD<\/th>\n      <th>DISTANCE_FROM_CENTER<\/th>\n      <th>CREDIBLE_SET<\/th>\n      <th>LOCUS<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[1,3,6,7,8,9,10,11,12,13,14,15]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
-<pre class="r"><code>count_matrix &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/scATAC_Hema1_33K_counts_matrix.rds&quot;)
-dim(count_matrix) </code></pre>
+<pre class="r"><code>count_matrix &lt;- readRDS(paste0(scads_dir, &quot;scATAC_Hema1_33K_counts_matrix.rds&quot;))
+dim(count_matrix)</code></pre>
 <pre><code>[1] 452004  33819</code></pre>
-<pre class="r"><code># rownames(count_matrix) &lt;- gsub(&quot;[:\\-]&quot;, &quot;_&quot;, rownames(count_matrix))</code></pre>
 </div>
 </div>
 <div id="cd8-cm-t-cells-and-ibd" class="section level2">
 <h2>CD8 CM T cells and IBD</h2>
-<ol style="list-style-type: decimal">
-<li>Examine CD8T cells</li>
-</ol>
-<pre class="r"><code>source(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/R/analysis_func.R&quot;)</code></pre>
+<div id="subset-and-bin-cd8t-cells" class="section level3">
+<h3>1) Subset and bin CD8T cells</h3>
+<pre class="r"><code>source(paste0(code_dir, &quot;analysis_func.R&quot;))</code></pre>
 <pre><code>
 Attaching package: &#39;dplyr&#39;</code></pre>
 <pre><code>The following objects are masked from &#39;package:ensembldb&#39;:
@@ -913,87 +840,47 @@ Attaching package: &#39;dplyr&#39;</code></pre>
 <pre><code>The following objects are masked from &#39;package:base&#39;:
 
     intersect, setdiff, setequal, union</code></pre>
-<pre class="r"><code>umap_df$UMAP_1 &lt;- umap_df$UMAP1
-umap_df$UMAP_2 &lt;- umap_df$UMAP2
+<pre class="r"><code>umap_df$UMAP_1     &lt;- umap_df$UMAP1
+umap_df$UMAP_2     &lt;- umap_df$UMAP2
 umap_df$Cell_Score &lt;- umap_df$cs
-umap_df$CellType &lt;- umap_df$BioClassification
-Hema_subset &lt;- subset_and_bin(umap_df,
-                       cell_types = c(&quot;24_CD8.CM&quot;),
-                       umap_xlim  = c(7,15),
-                       umap_ylim  = c(-2,4),
-                       n_bins     = 5)</code></pre>
-<pre class="r"><code>purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
-p1 &lt;- Hema_subset %&gt;% ggplot(aes(x = UMAP1, y = UMAP2, color = Cell_Score)) +
-      geom_point(alpha = 1, size = 1.5, pch = 19) +
-       scale_color_gradientn(
-          colours = purple_ramp,
-          limits  = c(10, max(Hema_subset$Cell_Score)),
-          na.value = &quot;white&quot;,           # Maps all NA values to grey
-          name = &quot;SCADS cell score&quot;
-        ) + 
-      labs(
-        title = paste0(&quot;UMAP: &quot;, &quot;CD8T cells &quot;),
-        x     = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;
-      ) +
-      theme_minimal(base_size = 14) +
-      theme(
-        plot.title      = element_text(hjust = 0.5),
-        axis.title      = element_text(size = 12),
-        axis.text       = element_text(color = &quot;black&quot;),  # ← show numbers
-        axis.ticks       = element_line(color = &quot;black&quot;)  # ← show tick‐marks
-      )
-p1</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-10-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-10-1">
-Past versions of unnamed-chunk-10-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-10-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-10-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_IBD_umap_purple.pdf&quot;, plot=p1, width = 6, height = 4)</code></pre>
-<pre class="r"><code>bin_summary &lt;- Hema_subset %&gt;%
-  # 1. Group the data by the bin category
-  group_by(cs_bin) %&gt;%
-  
-  # 2. Calculate the min and max for the Cell_Score column in each group
-  summarise(
-    Min_CS = min(Cell_Score, na.rm = TRUE),
-    Max_CS = max(Cell_Score, na.rm = TRUE),
-    Mean_CS = mean(Cell_Score, na.rm = TRUE),
-    .groups = &#39;drop&#39; # Recommended for clean output
-  )
+umap_df$CellType   &lt;- umap_df$BioClassification
 
+Hema_subset &lt;- subset_and_bin(
+  umap_df,
+  cell_types = c(&quot;24_CD8.CM&quot;),
+  umap_xlim  = c(7, 15),
+  umap_ylim  = c(-2, 4),
+  n_bins     = 5
+)</code></pre>
+<pre class="r"><code>purple_ramp &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+
+p1 &lt;- Hema_subset %&gt;%
+  ggplot(aes(x = UMAP1, y = UMAP2, color = Cell_Score)) +
+  geom_point(alpha = 1, size = 1.5, pch = 19) +
+  scale_color_gradientn(
+    colours  = purple_ramp,
+    limits   = c(10, max(Hema_subset$Cell_Score)),
+    na.value = &quot;white&quot;,
+    name     = &quot;SCADS cell score&quot;
+  ) +
+  labs(title = &quot;UMAP: CD8T cells&quot;, x = &quot;UMAP1&quot;, y = &quot;UMAP2&quot;) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    axis.title = element_text(size = 12),
+    axis.text  = element_text(color = &quot;black&quot;),
+    axis.ticks = element_line(color = &quot;black&quot;)
+  )
+p1</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/cd8t-umap-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>bin_summary &lt;- Hema_subset %&gt;%
+  group_by(cs_bin) %&gt;%
+  summarise(
+    Min_CS  = min(Cell_Score, na.rm = TRUE),
+    Max_CS  = max(Cell_Score, na.rm = TRUE),
+    Mean_CS = mean(Cell_Score, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  )
 print(bin_summary)</code></pre>
 <pre><code># A tibble: 5 × 4
   cs_bin Min_CS Max_CS Mean_CS
@@ -1003,100 +890,60 @@ print(bin_summary)</code></pre>
 3      3  15.4    15.8    15.6
 4      4  15.8    16.3    16.1
 5      5  16.3    17.7    16.7</code></pre>
-<div id="analysis-of-topics-in-cd8t-cells" class="section level3">
-<h3>Analysis of topics in CD8T cells</h3>
-<pre class="r"><code>Lmat &lt;- data.frame(res$out1$Lmat)
+</div>
+<div id="topic-analysis-in-cd8t-cells" class="section level3">
+<h3>2) Topic analysis in CD8T cells</h3>
+<pre class="r"><code>Lmat         &lt;- data.frame(res$out1$Lmat)
 Lmat$Cell_ID &lt;- rownames(Lmat)
 umap_df$Cell_ID &lt;- rownames(umap_df)
-merged_df_L &lt;- merge(umap_df, Lmat, by=c(&quot;Cell_ID&quot;))
 
-merged_df_L_CD8 &lt;- merged_df_L[which(merged_df_L$BioClassification==&quot;24_CD8.CM&quot;),]</code></pre>
-<pre class="r"><code># Fast correlation analysis instead of full visualization
-analyze_topic_disease_correlation &lt;- function(cell_data,
-                                            disease_score_col = &quot;Cell_Score&quot;,
-                                            topic_cols = NULL) {
-  
+merged_df_L     &lt;- merge(umap_df, Lmat, by = &quot;Cell_ID&quot;)
+merged_df_L_CD8 &lt;- merged_df_L[which(merged_df_L$BioClassification == &quot;24_CD8.CM&quot;), ]</code></pre>
+<pre class="r"><code>analyze_topic_disease_correlation &lt;- function(cell_data,
+                                              disease_score_col = &quot;Cell_Score&quot;,
+                                              topic_cols = NULL) {
   if (is.null(topic_cols)) {
     topic_cols &lt;- grep(&quot;^k[0-9]+$&quot;, colnames(cell_data), value = TRUE)
   }
-  
+
   cat(&quot;Computing topic-disease correlations...\n&quot;)
-  
+
   correlations &lt;- sapply(topic_cols, function(topic) {
     cor(cell_data[[disease_score_col]], cell_data[[topic]], use = &quot;complete.obs&quot;)
   })
-  
-  # Create results dataframe
+
   cor_results &lt;- data.frame(
-    Topic = gsub(&quot;^k&quot;, &quot;Topic &quot;, names(correlations)),
-    Correlation = as.numeric(correlations),
-    AbsCorrelation = abs(as.numeric(correlations)),
+    Topic           = gsub(&quot;^k&quot;, &quot;Topic &quot;, names(correlations)),
+    Correlation     = as.numeric(correlations),
+    AbsCorrelation  = abs(as.numeric(correlations)),
     stringsAsFactors = FALSE
-  ) %&gt;%
-    dplyr::arrange(desc(AbsCorrelation))
-  
-  # Plot correlation results
+  ) %&gt;% dplyr::arrange(desc(AbsCorrelation))
+
   p &lt;- ggplot(cor_results, aes(x = reorder(Topic, Correlation), y = Correlation)) +
     geom_col(aes(fill = Correlation &gt; 0), alpha = 0.8) +
     coord_flip() +
-    scale_fill_manual(values = c(&quot;TRUE&quot; = &quot;red&quot;, &quot;FALSE&quot; = &quot;blue&quot;),
-                     name = &quot;Correlation&quot;, labels = c(&quot;Negative&quot;, &quot;Positive&quot;)) +
+    scale_fill_manual(
+      values = c(&quot;TRUE&quot; = &quot;red&quot;, &quot;FALSE&quot; = &quot;blue&quot;),
+      name   = &quot;Correlation&quot;, labels = c(&quot;Negative&quot;, &quot;Positive&quot;)
+    ) +
+    geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) +
     theme_minimal() +
     labs(
-      title = &quot;Topic Correlation with Disease Score&quot;,
-      x = &quot;Topic&quot;,
-      y = &quot;Correlation Coefficient&quot;,
-      subtitle = paste(&quot;Based on&quot;, nrow(cell_data), &quot;cells&quot;)
-    ) +
-    geom_hline(yintercept = 0, linetype = &quot;dashed&quot;)
-  
+      title    = &quot;Topic Correlation with Disease Score&quot;,
+      subtitle = paste(&quot;Based on&quot;, nrow(cell_data), &quot;cells&quot;),
+      x = &quot;Topic&quot;, y = &quot;Correlation Coefficient&quot;
+    )
+
   return(list(correlations = cor_results, plot = p))
 }
 
 cor_results &lt;- analyze_topic_disease_correlation(
-  cell_data = merged_df_L_CD8,
+  cell_data         = merged_df_L_CD8,
   disease_score_col = &quot;Cell_Score&quot;
 )</code></pre>
 <pre><code>Computing topic-disease correlations...</code></pre>
-<pre class="r"><code>print(cor_results$plot)  # Shows which topics correlate with disease</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-13-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-13-1">
-Past versions of unnamed-chunk-13-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-13-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-13-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<pre class="r"><code>print(cor_results$plot)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/cd8t-topic-correlation-1.png" width="672" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>head(cor_results$correlations, 10)</code></pre>
 <pre><code>      Topic Correlation AbsCorrelation
 1  Topic 12  -0.7719295      0.7719295
@@ -1109,95 +956,42 @@ ly979
 8   Topic 9  -0.1837813      0.1837813
 9   Topic 2  -0.1765740      0.1765740
 10 Topic 21  -0.1513359      0.1513359</code></pre>
-<pre class="r"><code>plot_topics &lt;- cor_results$correlations[which(cor_results$correlations$AbsCorrelation &gt;= 0.22),]
-plot_k &lt;- c(as.numeric(gsub(&quot;Topic &quot;, &quot;&quot;, plot_topics$Topic)))
-
+<pre class="r"><code>plot_topics &lt;- cor_results$correlations[which(cor_results$correlations$AbsCorrelation &gt;= 0.22), ]
+plot_k      &lt;- as.numeric(gsub(&quot;Topic &quot;, &quot;&quot;, plot_topics$Topic))
 
 stacked_plot &lt;- plot_stacked_cell_metrics(
-  cell_data = merged_df_L_CD8,
+  cell_data         = merged_df_L_CD8,
   disease_score_col = &quot;Cell_Score&quot;,
-  topic_cols = paste0(&quot;k&quot;, plot_k),  # Use your plot_k list
-  sort_by = &quot;Cell_Score&quot;,
-  color_scheme = &quot;viridis&quot;
+  topic_cols        = paste0(&quot;k&quot;, plot_k),
+  sort_by           = &quot;Cell_Score&quot;,
+  color_scheme      = &quot;viridis&quot;
 )</code></pre>
 <pre><code>Using 4 topic columns: k12, k8, k5, k24</code></pre>
 <pre class="r"><code>print(stacked_plot)</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-14-1.png" width="576" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-14-1">
-Past versions of unnamed-chunk-14-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-14-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-14-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/cd8t-topic-stacked-1.png" width="576" style="display: block; margin: auto;" /></p>
+<p>Topic 8 peaks may be useful for inferring pathways important for
+disease in CD8T cells.</p>
 </div>
-</div>
-<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_cs_topic_corr.pdf&quot;, plot=stacked_plot, width = 6, height = 10)</code></pre>
-<p>Topic 8 peaks may be useful for inferring what pathways are important
-for disease in CD8T cells.</p>
-<p>HOMER enrichment of selected topic(s)</p>
-<pre class="bash"><code>cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/
-
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/homer_annotpeak.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output k8_annotations /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output</code></pre>
-<p>Check results in
-<code>/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/motifs/knownResults.html</code></p>
-<pre class="r"><code>knownResults &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/k8_output/motifs/knownResults.txt&quot;)
-knownResults_q_le_0.5 &lt;- knownResults[which(knownResults$`q-value (Benjamini)`&lt;0.05),]
+<div id="homer-enrichment-of-topic-8" class="section level3">
+<h3>3) HOMER enrichment of Topic 8</h3>
+<p>Check results in <code>k8_output/motifs/knownResults.html</code></p>
+<pre class="r"><code>knownResults       &lt;- fread(paste0(scads_dir, &quot;k8_output/motifs/knownResults.txt&quot;))
+knownResults_q_sig &lt;- knownResults[which(knownResults$`q-value (Benjamini)` &lt; 0.05), ]
 datatable(knownResults)</code></pre>
 <div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-66d51918b70c588be24f" style="width:100%;height:auto;"></div>
 <script type="application/json" data-for="htmlwidget-66d51918b70c588be24f">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159","160","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177","178","179","180","181","182","183","184","185","186","187","188","189","190","191","192","193","194","195","196","197","198","199","200","201","202","203","204","205","206","207","208","209","210","211","212","213","214","215","216","217","218","219","220","221","222","223","224","225","226","227","228","229","230","231","232","233","234","235","236","237","238","239","240","241","242","243","244","245","246","247","248","249","250","251","252","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","269","270","271","272","273","274","275","276","277","278","279","280","281","282","283","284","285","286","287","288","289","290","291","292","293","294","295","296","297","298","299","300","301","302","303","304","305","306","307","308","309","310","311","312","313","314","315","316","317","318","319","320","321","322","323","324","325","326","327","328","329","330","331","332","333","334","335","336","337","338","339","340","341","342","343","344","345","346","347","348","349","350","351","352","353","354","355","356","357","358","359","360","361","362","363","364","365","366","367","368","369","370","371","372","373","374","375","376","377","378","379","380","381","382","383","384","385","386","387","388","389","390","391","392","393","394","395","396","397","398","399","400","401","402","403","404","405","406","407","408","409","410","411","412","413","414","415","416","417","418","419","420","421","422","423","424","425","426","427","428","429","430","431","432","433","434","435","436","437","438","439","440"],["CTCF(Zf)/CD4+-CTCF-ChIP-Seq(Barski_et_al.)/Homer","BORIS(Zf)/K562-CTCFL-ChIP-Seq(GSE32465)/Homer","ETS1(ETS)/Jurkat-ETS1-ChIP-Seq(GSE17954)/Homer","Fli1(ETS)/CD8-FLI-ChIP-Seq(GSE20898)/Homer","Etv2(ETS)/ES-ER71-ChIP-Seq(GSE59402)/Homer","ETV1(ETS)/GIST48-ETV1-ChIP-Seq(GSE22441)/Homer","ETV4(ETS)/HepG2-ETV4-ChIP-Seq(ENCODE)/Homer","ERG(ETS)/VCaP-ERG-ChIP-Seq(GSE14097)/Homer","GABPA(ETS)/Jurkat-GABPa-ChIP-Seq(GSE17954)/Homer","Ets1-distal(ETS)/CD4+-PolII-ChIP-Seq(Barski_et_al.)/Homer","Elf4(ETS)/BMDM-Elf4-ChIP-Seq(GSE88699)/Homer","EWS:ERG-fusion(ETS)/CADO_ES1-EWS:ERG-ChIP-Seq(SRA014231)/Homer","EWS:FLI1-fusion(ETS)/SK_N_MC-EWS:FLI1-ChIP-Seq(SRA014231)/Homer","Elk1(ETS)/Hela-Elk1-ChIP-Seq(GSE31477)/Homer","Elk4(ETS)/Hela-Elk4-ChIP-Seq(GSE31477)/Homer","RUNX1(Runt)/Jurkat-RUNX1-ChIP-Seq(GSE29180)/Homer","EHF(ETS)/LoVo-EHF-ChIP-Seq(GSE49402)/Homer","IRF2(IRF)/Erythroblas-IRF2-ChIP-Seq(GSE36985)/Homer","PU.1(ETS)/ThioMac-PU.1-ChIP-Seq(GSE21512)/Homer","RUNX(Runt)/HPC7-Runx1-ChIP-Seq(GSE22178)/Homer","IRF1(IRF)/PBMC-IRF1-ChIP-Seq(GSE43036)/Homer","ELF1(ETS)/Jurkat-ELF1-ChIP-Seq(SRA014231)/Homer","ELF3(ETS)/PDAC-ELF3-ChIP-Seq(GSE64557)/Homer","ETS(ETS)/Promoter/Homer","RUNX2(Runt)/PCa-RUNX2-ChIP-Seq(GSE33889)/Homer","ISRE(IRF)/ThioMac-LPS-Expression(GSE23622)/Homer","ETS:RUNX(ETS,Runt)/Jurkat-RUNX1-ChIP-Seq(GSE17954)/Homer","IRF8(IRF)/BMDM-IRF8-ChIP-Seq(GSE77884)/Homer","RUNX-AML(Runt)/CD4+-PolII-ChIP-Seq(Barski_et_al.)/Homer","ELF5(ETS)/T47D-ELF5-ChIP-Seq(GSE30407)/Homer","SPDEF(ETS)/VCaP-SPDEF-ChIP-Seq(SRA014231)/Homer","IRF3(IRF)/BMDM-Irf3-ChIP-Seq(GSE67343)/Homer","Fosl2(bZIP)/3T3L1-Fosl2-ChIP-Seq(GSE56872)/Homer","Fra2(bZIP)/Striatum-Fra2-ChIP-Seq(GSE43429)/Homer","Fra1(bZIP)/BT549-Fra1-ChIP-Seq(GSE46166)/Homer","Fos(bZIP)/TSC-Fos-ChIP-Seq(GSE110950)/Homer","JunB(bZIP)/DendriticCells-Junb-ChIP-Seq(GSE36099)/Homer","Jun-AP1(bZIP)/K562-cJun-ChIP-Seq(GSE31477)/Homer","Atf3(bZIP)/GBM-ATF3-ChIP-Seq(GSE33912)/Homer","AP-1(bZIP)/ThioMac-PU.1-ChIP-Seq(GSE21512)/Homer","BATF(bZIP)/Th17-BATF-ChIP-Seq(GSE39756)/Homer","PU.1:IRF8(ETS:IRF)/pDC-Irf8-ChIP-Seq(GSE66899)/Homer","PU.1-IRF(ETS:IRF)/Bcell-PU.1-ChIP-Seq(GSE21512)/Homer","SpiB(ETS)/OCILY3-SPIB-ChIP-Seq(GSE56857)/Homer","Bach2(bZIP)/OCILy7-Bach2-ChIP-Seq(GSE44420)/Homer","IRF4(IRF)/GM12878-IRF4-ChIP-Seq(GSE32465)/Homer","MYB(HTH)/ERMYB-Myb-ChIPSeq(GSE22095)/Homer","BMYB(HTH)/Hela-BMYB-ChIP-Seq(GSE27030)/Homer","SCL(bHLH)/HPC7-Scl-ChIP-Seq(GSE13511)/Homer","PRDM1(Zf)/Hela-PRDM1-ChIP-Seq(GSE31477)/Homer","Maz(Zf)/HepG2-Maz-ChIP-Seq(GSE31477)/Homer","AMYB(HTH)/Testes-AMYB-ChIP-Seq(GSE44588)/Homer","bZIP:IRF(bZIP,IRF)/Th17-BatF-ChIP-Seq(GSE39756)/Homer","Tbr1(T-box)/Cortex-Tbr1-ChIP-Seq(GSE71384)/Homer","Sp2(Zf)/HEK293-Sp2.eGFP-ChIP-Seq(Encode)/Homer","Tgif2(Homeobox)/mES-Tgif2-ChIP-Seq(GSE55404)/Homer","NF-E2(bZIP)/K562-NFE2-ChIP-Seq(GSE31477)/Homer","Bach1(bZIP)/K562-Bach1-ChIP-Seq(GSE31477)/Homer","Sp5(Zf)/mES-Sp5.Flag-ChIP-Seq(GSE72989)/Homer","Nrf2(bZIP)/Lymphoblast-Nrf2-ChIP-Seq(GSE37589)/Homer","Stat3+il21(Stat)/CD4-Stat3-ChIP-Seq(GSE19198)/Homer","Tcf12(bHLH)/GM12878-Tcf12-ChIP-Seq(GSE32465)/Homer","IRF:BATF(IRF:bZIP)/pDC-Irf8-ChIP-Seq(GSE66899)/Homer","NFE2L2(bZIP)/HepG2-NFE2L2-ChIP-Seq(Encode)/Homer","NF1-halfsite(CTF)/LNCaP-NF1-ChIP-Seq(Unpublished)/Homer","MafA(bZIP)/Islet-MafA-ChIP-Seq(GSE30298)/Homer","Eomes(T-box)/H9-Eomes-ChIP-Seq(GSE26097)/Homer","KLF6(Zf)/PDAC-KLF6-ChIP-Seq(GSE64557)/Homer","Stat3(Stat)/mES-Stat3-ChIP-Seq(GSE11431)/Homer","Tbet(T-box)/CD8-Tbet-ChIP-Seq(GSE33802)/Homer","Gata1(Zf)/K562-GATA1-ChIP-Seq(GSE18829)/Homer","CTCF-SatelliteElement(Zf?)/CD4+-CTCF-ChIP-Seq(Barski_et_al.)/Homer","RORgt(NR)/EL4-RORgt.Flag-ChIP-Seq(GSE56019)/Homer","RORgt(NR)/EL4-RORgt.Flag-ChIP-Seq(GSE56019)/Homer","Tgif1(Homeobox)/mES-Tgif1-ChIP-Seq(GSE55404)/Homer","Ronin(THAP)/ES-Thap11-ChIP-Seq(GSE51522)/Homer","Klf9(Zf)/GBM-Klf9-ChIP-Seq(GSE62211)/Homer","Rfx6(HTH)/Min6b1-Rfx6.HA-ChIP-Seq(GSE62844)/Homer","Gata2(Zf)/K562-GATA2-ChIP-Seq(GSE18829)/Homer","Sp1(Zf)/Promoter/Homer","Gata6(Zf)/HUG1N-GATA6-ChIP-Seq(GSE51936)/Homer","Meis1(Homeobox)/MastCells-Meis1-ChIP-Seq(GSE48085)/Homer","Gata4(Zf)/Heart-Gata4-ChIP-Seq(GSE35151)/Homer","RORg(NR)/Liver-Rorc-ChIP-Seq(GSE101115)/Homer","KLF10(Zf)/HEK293-KLF10.GFP-ChIP-Seq(GSE58341)/Homer","Egr1(Zf)/K562-Egr1-ChIP-Seq(GSE32465)/Homer","STAT4(Stat)/CD4-Stat4-ChIP-Seq(GSE22104)/Homer","Foxo1(Forkhead)/RAW-Foxo1-ChIP-Seq(Fan_et_al.)/Homer","Ap4(bHLH)/AML-Tfap4-ChIP-Seq(GSE45738)/Homer","Unknown-ESC-element(?)/mES-Nanog-ChIP-Seq(GSE11724)/Homer","E2F4(E2F)/K562-E2F4-ChIP-Seq(GSE31477)/Homer","NeuroD1(bHLH)/Islet-NeuroD1-ChIP-Seq(GSE30298)/Homer","NFkB-p65-Rel(RHD)/ThioMac-LPS-Expression(GSE23622)/Homer","ZNF467(Zf)/HEK293-ZNF467.GFP-ChIP-Seq(GSE58341)/Homer","KLF14(Zf)/HEK293-KLF14.GFP-ChIP-Seq(GSE58341)/Homer","NFIL3(bZIP)/HepG2-NFIL3-ChIP-Seq(Encode)/Homer","CEBP:AP1(bZIP)/ThioMac-CEBPb-ChIP-Seq(GSE21512)/Homer","Rfx5(HTH)/GM12878-Rfx5-ChIP-Seq(GSE31477)/Homer","KLF1(Zf)/HUDEP2-KLF1-CutnRun(GSE136251)/Homer","MyoD(bHLH)/Myotube-MyoD-ChIP-Seq(GSE21614)/Homer","Atoh1(bHLH)/Cerebellum-Atoh1-ChIP-Seq(GSE22111)/Homer","NFkB-p65(RHD)/GM12787-p65-ChIP-Seq(GSE19485)/Homer","T1ISRE(IRF)/ThioMac-Ifnb-Expression/Homer","TATA-Box(TBP)/Promoter/Homer","GFY(?)/Promoter/Homer","RORa(NR)/Liver-Rora-ChIP-Seq(GSE101115)/Homer","Tbx6(T-box)/ESC-Tbx6-ChIP-Seq(GSE93524)/Homer","NeuroG2(bHLH)/Fibroblast-NeuroG2-ChIP-Seq(GSE75910)/Homer","Tcf21(bHLH)/ArterySmoothMuscle-Tcf21-ChIP-Seq(GSE61369)/Homer","MyoG(bHLH)/C2C12-MyoG-ChIP-Seq(GSE36024)/Homer","CRE(bZIP)/Promoter/Homer","TRPS1(Zf)/MCF7-TRPS1-ChIP-Seq(GSE107013)/Homer","GFY-Staf(?,Zf)/Promoter/Homer","WT1(Zf)/Kidney-WT1-ChIP-Seq(GSE90016)/Homer","RFX(HTH)/K562-RFX3-ChIP-Seq(SRA012198)/Homer","GATA3(Zf)/iTreg-Gata3-ChIP-Seq(GSE20898)/Homer","Rfx2(HTH)/LoVo-RFX2-ChIP-Seq(GSE49402)/Homer","STAT5(Stat)/mCD4+-Stat5-ChIP-Seq(GSE12346)/Homer","Tbx21(T-box)/GM12878-TBX21-ChIP-Seq(Encode)/Homer","STAT1(Stat)/HelaS3-STAT1-ChIP-Seq(GSE12782)/Homer","KLF3(Zf)/MEF-Klf3-ChIP-Seq(GSE44748)/Homer","Myf5(bHLH)/GM-Myf5-ChIP-Seq(GSE24852)/Homer","Isl1(Homeobox)/Neuron-Isl1-ChIP-Seq(GSE31456)/Homer","Zic3(Zf)/mES-Zic3-ChIP-Seq(GSE37889)/Homer","EBF1(EBF)/Near-E2A-ChIP-Seq(GSE21512)/Homer","HLF(bZIP)/HSC-HLF.Flag-ChIP-Seq(GSE69817)/Homer","Twist2(bHLH)/Myoblast-Twist2.Ty1-ChIP-Seq(GSE127998)/Homer","Ascl1(bHLH)/NeuralTubes-Ascl1-ChIP-Seq(GSE55840)/Homer","MafK(bZIP)/C2C12-MafK-ChIP-Seq(GSE36030)/Homer","KLF5(Zf)/LoVo-KLF5-ChIP-Seq(GSE49402)/Homer","Zfp281(Zf)/ES-Zfp281-ChIP-Seq(GSE81042)/Homer","Fox:Ebox(Forkhead,bHLH)/Panc1-Foxa2-ChIP-Seq(GSE47459)/Homer","USF1(bHLH)/GM12878-Usf1-ChIP-Seq(GSE32465)/Homer","PRDM9(Zf)/Testis-DMC1-ChIP-Seq(GSE35498)/Homer","CHR(?)/Hela-CellCycle-Expression/Homer","GATA:SCL(Zf,bHLH)/Ter119-SCL-ChIP-Seq(GSE18720)/Homer","Tcf3(HMG)/mES-Tcf3-ChIP-Seq(GSE11724)/Homer","BHLHA15(bHLH)/NIH3T3-BHLHB8.HA-ChIP-Seq(GSE119782)/Homer","Zic2(Zf)/ESC-Zic2-ChIP-Seq(SRP197560)/Homer","Olig2(bHLH)/Neuron-Olig2-ChIP-Seq(GSE30882)/Homer","TCF4(bHLH)/SHSY5Y-TCF4-ChIP-Seq(GSE96915)/Homer","JunD(bZIP)/K562-JunD-ChIP-Seq/Homer","Tbx20(T-box)/Heart-Tbx20-ChIP-Seq(GSE29636)/Homer","NFkB-p50,p52(RHD)/Monocyte-p50-ChIP-Chip(Schreiber_et_al.)/Homer","MITF(bHLH)/MastCells-MITF-ChIP-Seq(GSE48085)/Homer","FOXK2(Forkhead)/U2OS-FOXK2-ChIP-Seq(E-MTAB-2204)/Homer","Smad3(MAD)/NPC-Smad3-ChIP-Seq(GSE36673)/Homer","En1(Homeobox)/SUM149-EN1-ChIP-Seq(GSE120957)/Homer","ETS:E-box(ETS,bHLH)/HPC7-Scl-ChIP-Seq(GSE22178)/Homer","AR-halfsite(NR)/LNCaP-AR-ChIP-Seq(GSE27824)/Homer","Foxa2(Forkhead)/Liver-Foxa2-ChIP-Seq(GSE25694)/Homer","Rfx1(HTH)/NPC-H3K4me1-ChIP-Seq(GSE16256)/Homer","STAT6(Stat)/Macrophage-Stat6-ChIP-Seq(GSE38377)/Homer","Tcf7(HMG)/GM12878-TCF7-ChIP-Seq(Encode)/Homer","LEF1(HMG)/H1-LEF1-ChIP-Seq(GSE64758)/Homer","Hoxa10(Homeobox)/ChickenMSG-Hoxa10.Flag-ChIP-Seq(GSE86088)/Homer","Nanog(Homeobox)/mES-Nanog-ChIP-Seq(GSE11724)/Homer","ZFX(Zf)/mES-Zfx-ChIP-Seq(GSE11431)/Homer","NFY(CCAAT)/Promoter/Homer","NFAT:AP1(RHD,bZIP)/Jurkat-NFATC1-ChIP-Seq(Jolma_et_al.)/Homer","X-box(HTH)/NPC-H3K4me1-ChIP-Seq(GSE16256)/Homer","Smad2(MAD)/ES-SMAD2-ChIP-Seq(GSE29422)/Homer","HIC1(Zf)/Treg-ZBTB29-ChIP-Seq(GSE99889)/Homer","GATA(Zf),IR4/iTreg-Gata3-ChIP-Seq(GSE20898)/Homer","FOXP1(Forkhead)/H9-FOXP1-ChIP-Seq(GSE31006)/Homer","PR(NR)/T47D-PR-ChIP-Seq(GSE31130)/Homer","Nkx6.1(Homeobox)/Islet-Nkx6.1-ChIP-Seq(GSE40975)/Homer","TFE3(bHLH)/MEF-TFE3-ChIP-Seq(GSE75757)/Homer","Hoxd11(Homeobox)/ChickenMSG-Hoxd11.Flag-ChIP-Seq(GSE86088)/Homer","CLOCK(bHLH)/Liver-Clock-ChIP-Seq(GSE39860)/Homer","Smad4(MAD)/ESC-SMAD4-ChIP-Seq(GSE29422)/Homer","Atf4(bZIP)/MEF-Atf4-ChIP-Seq(GSE35681)/Homer","Bcl6(Zf)/Liver-Bcl6-ChIP-Seq(GSE31578)/Homer","Egr2(Zf)/Thymocytes-Egr2-ChIP-Seq(GSE34254)/Homer","c-Myc(bHLH)/LNCAP-cMyc-ChIP-Seq(Unpublished)/Homer","NRF1(NRF)/MCF7-NRF1-ChIP-Seq(Unpublished)/Homer","AP-2gamma(AP2)/MCF7-TFAP2C-ChIP-Seq(GSE21234)/Homer","ZNF264(Zf)/HEK293-ZNF264.GFP-ChIP-Seq(GSE58341)/Homer","PGR(NR)/EndoStromal-PGR-ChIP-Seq(GSE69539)/Homer","NFAT(RHD)/Jurkat-NFATC1-ChIP-Seq(Jolma_et_al.)/Homer","ZNF341(Zf)/EBV-ZNF341-ChIP-Seq(GSE113194)/Homer","ZNF7(Zf)/HepG2-ZNF7.Flag-ChIP-Seq(Encode)/Homer","Six1(Homeobox)/Myoblast-Six1-ChIP-Chip(GSE20150)/Homer","Foxo3(Forkhead)/U2OS-Foxo3-ChIP-Seq(E-MTAB-2701)/Homer","STAT6(Stat)/CD4-Stat6-ChIP-Seq(GSE22104)/Homer","Hoxa11(Homeobox)/ChickenMSG-Hoxa11.Flag-ChIP-Seq(GSE86088)/Homer","Oct11(POU,Homeobox)/NCIH1048-POU2F3-ChIP-seq(GSE115123)/Homer","Hoxa9(Homeobox)/ChickenMSG-Hoxa9.Flag-ChIP-Seq(GSE86088)/Homer","E2F3(E2F)/MEF-E2F3-ChIP-Seq(GSE71376)/Homer","Max(bHLH)/K562-Max-ChIP-Seq(GSE31477)/Homer","MafB(bZIP)/BMM-Mafb-ChIP-Seq(GSE75722)/Homer","Hoxd10(Homeobox)/ChickenMSG-Hoxd10.Flag-ChIP-Seq(GSE86088)/Homer","Six2(Homeobox)/NephronProgenitor-Six2-ChIP-Seq(GSE39837)/Homer","n-Myc(bHLH)/mES-nMyc-ChIP-Seq(GSE11431)/Homer","E2F6(E2F)/Hela-E2F6-ChIP-Seq(GSE31477)/Homer","Znf263(Zf)/K562-Znf263-ChIP-Seq(GSE31477)/Homer","TCFL2(HMG)/K562-TCF7L2-ChIP-Seq(GSE29196)/Homer","Hoxa13(Homeobox)/ChickenMSG-Hoxa13.Flag-ChIP-Seq(GSE86088)/Homer","LHX9(Homeobox)/Hct116-LHX9.V5-ChIP-Seq(GSE116822)/Homer","Sox9(HMG)/Limb-SOX9-ChIP-Seq(GSE73225)/Homer","Pbx3(Homeobox)/GM12878-PBX3-ChIP-Seq(GSE32465)/Homer","Tbx5(T-box)/HL1-Tbx5.biotin-ChIP-Seq(GSE21529)/Homer","E-box(bHLH)/Promoter/Homer","NRF(NRF)/Promoter/Homer","Brachyury(T-box)/Mesoendoderm-Brachyury-ChIP-exo(GSE54963)/Homer","Zac1(Zf)/Neuro2A-Plagl1-ChIP-Seq(GSE75942)/Homer","Chop(bZIP)/MEF-Chop-ChIP-Seq(GSE35681)/Homer","Lhx3(Homeobox)/Neuron-Lhx3-ChIP-Seq(GSE31456)/Homer","Pknox1(Homeobox)/ES-Prep1-ChIP-Seq(GSE63282)/Homer","EBF2(EBF)/BrownAdipose-EBF2-ChIP-Seq(GSE97114)/Homer","Zfp57(Zf)/H1-ZFP57.HA-ChIP-Seq(GSE115387)/Homer","CArG(MADS)/PUER-Srf-ChIP-Seq(Sullivan_et_al.)/Homer","GATA3(Zf),DR8/iTreg-Gata3-ChIP-Seq(GSE20898)/Homer","Arnt:Ahr(bHLH)/MCF7-Arnt-ChIP-Seq(Lo_et_al.)/Homer","FOXK1(Forkhead)/HEK293-FOXK1-ChIP-Seq(GSE51673)/Homer","Pitx1:Ebox(Homeobox,bHLH)/Hindlimb-Pitx1-ChIP-Seq(GSE41591)/Homer","AP-2alpha(AP2)/Hela-AP2alpha-ChIP-Seq(GSE31477)/Homer","HIF-1b(HLH)/T47D-HIF1b-ChIP-Seq(GSE59937)/Homer","Hand2(bHLH)/Mesoderm-Hand2-ChIP-Seq(GSE61475)/Homer","E2F(E2F)/Hela-CellCycle-Expression/Homer","Foxa3(Forkhead)/Liver-Foxa3-ChIP-Seq(GSE77670)/Homer","Brn1(POU,Homeobox)/NPC-Brn1-ChIP-Seq(GSE35496)/Homer","Klf4(Zf)/mES-Klf4-ChIP-Seq(GSE11431)/Homer","ZBTB18(Zf)/HEK293-ZBTB18.GFP-ChIP-Seq(GSE58341)/Homer","NPAS(bHLH)/Liver-NPAS-ChIP-Seq(GSE39860)/Homer","HIF2a(bHLH)/785_O-HIF2a-ChIP-Seq(GSE34871)/Homer","RXR(NR),DR1/3T3L1-RXR-ChIP-Seq(GSE13511)/Homer","BMAL1(bHLH)/Liver-Bmal1-ChIP-Seq(GSE39860)/Homer","DLX2(Homeobox)/BasalGanglia-Dlx2-ChIP-seq(GSE124936)/Homer","EBF(EBF)/proBcell-EBF-ChIP-Seq(GSE21978)/Homer","MYNN(Zf)/HEK293-MYNN.eGFP-ChIP-Seq(Encode)/Homer","Zic(Zf)/Cerebellum-ZIC1.2-ChIP-Seq(GSE60731)/Homer","Rbpj1(?)/Panc1-Rbpj1-ChIP-Seq(GSE47459)/Homer","Nur77(NR)/K562-NR4A1-ChIP-Seq(GSE31363)/Homer","PRDM15(Zf)/ESC-Prdm15-ChIP-Seq(GSE73694)/Homer","Tbox:Smad(T-box,MAD)/ESCd5-Smad2_3-ChIP-Seq(GSE29422)/Homer","MNT(bHLH)/HepG2-MNT-ChIP-Seq(Encode)/Homer","DLX5(Homeobox)/BasalGanglia-Dlx5-ChIP-seq(GSE124936)/Homer","HOXB13(Homeobox)/ProstateTumor-HOXB13-ChIP-Seq(GSE56288)/Homer","CREB5(bZIP)/LNCaP-CREB5.V5-ChIP-Seq(GSE137775)/Homer","Oct4(POU,Homeobox)/mES-Oct4-ChIP-Seq(GSE11431)/Homer","EKLF(Zf)/Erythrocyte-Klf1-ChIP-Seq(GSE20478)/Homer","Tcfcp2l1(CP2)/mES-Tcfcp2l1-ChIP-Seq(GSE11431)/Homer","PRDM14(Zf)/H1-PRDM14-ChIP-Seq(GSE22767)/Homer","Lhx2(Homeobox)/HFSC-Lhx2-ChIP-Seq(GSE48068)/Homer","OCT:OCT-short(POU,Homeobox)/NPC-OCT6-ChIP-Seq(GSE43916)/Homer","ZKSCAN1(Zf)/HepG2-ZKSCAN1-ChIP-Seq(Encode)/Homer","GRE(NR),IR3/A549-GR-ChIP-Seq(GSE32465)/Homer","PBX1(Homeobox)/MCF7-PBX1-ChIP-Seq(GSE28007)/Homer","E2F7(E2F)/Hela-E2F7-ChIP-Seq(GSE32673)/Homer","DLX1(Homeobox)/BasalGanglia-Dlx1-ChIP-seq(GSE124936)/Homer","Tlx?(NR)/NPC-H3K4me1-ChIP-Seq(GSE16256)/Homer","YY1(Zf)/Promoter/Homer","ZNF652/HepG2-ZNF652.Flag-ChIP-Seq(Encode)/Homer","Hoxd13(Homeobox)/ChickenMSG-Hoxd13.Flag-ChIP-Seq(GSE86088)/Homer","Oct6(POU,Homeobox)/NPC-Pou3f1-ChIP-Seq(GSE35496)/Homer","NF1(CTF)/LNCAP-NF1-ChIP-Seq(Unpublished)/Homer","ZBTB12(Zf)/HEK293-ZBTB12.GFP-ChIP-Seq(GSE58341)/Homer","Hoxb4(Homeobox)/ES-Hoxb4-ChIP-Seq(GSE34014)/Homer","c-Myc(bHLH)/mES-cMyc-ChIP-Seq(GSE11431)/Homer","ZNF675(Zf)/HEK293-ZNF675.GFP-ChIP-Seq(GSE58341)/Homer","Pdx1(Homeobox)/Islet-Pdx1-ChIP-Seq(SRA008281)/Homer","Oct2(POU,Homeobox)/Bcell-Oct2-ChIP-Seq(GSE21512)/Homer","HRE(HSF)/HepG2-HSF1-ChIP-Seq(GSE31477)/Homer","PSE(SNAPc)/K562-mStart-Seq/Homer","HRE(HSF)/Striatum-HSF1-ChIP-Seq(GSE38000)/Homer","EBNA1(EBV-virus)/Raji-EBNA1-ChIP-Seq(GSE30709)/Homer","E2F1(E2F)/Hela-E2F1-ChIP-Seq(GSE22478)/Homer","GRE(NR),IR3/RAW264.7-GRE-ChIP-Seq(Unpublished)/Homer","Sox10(HMG)/SciaticNerve-Sox3-ChIP-Seq(GSE35132)/Homer","ZNF692(Zf)/HEK293-ZNF692.GFP-ChIP-Seq(GSE58341)/Homer","Sox21(HMG)/ESC-SOX21-ChIP-Seq(GSE110505)/Homer","HINFP(Zf)/K562-HINFP.eGFP-ChIP-Seq(Encode)/Homer","PAX5(Paired,Homeobox),condensed/GM12878-PAX5-ChIP-Seq(GSE32465)/Homer","Atf2(bZIP)/3T3L1-Atf2-ChIP-Seq(GSE56872)/Homer","Zfp809(Zf)/ES-Zfp809-ChIP-Seq(GSE70799)/Homer","ZNF768(Zf)/Rajj-ZNF768-ChIP-Seq(GSE111879)/Homer","Twist(bHLH)/HMLE-TWIST1-ChIP-Seq(Chang_et_al)/Homer","GATA(Zf),IR3/iTreg-Gata3-ChIP-Seq(GSE20898)/Homer","PAX6(Paired,Homeobox)/Forebrain-Pax6-ChIP-Seq(GSE66961)/Homer","Lhx1(Homeobox)/EmbryoCarcinoma-Lhx1-ChIP-Seq(GSE70957)/Homer","Oct4:Sox17(POU,Homeobox,HMG)/F9-Sox17-ChIP-Seq(GSE44553)/Homer","bHLHE40(bHLH)/HepG2-BHLHE40-ChIP-Seq(GSE31477)/Homer","Nr5a2(NR)/mES-Nr5a2-ChIP-Seq(GSE19019)/Homer","ZNF382(Zf)/HEK293-ZNF382.GFP-ChIP-Seq(GSE58341)/Homer","Brn2(POU,Homeobox)/NPC-Brn2-ChIP-Seq(GSE35496)/Homer","RAR:RXR(NR),DR5/ES-RAR-ChIP-Seq(GSE56893)/Homer","PPARa(NR),DR1/Liver-Ppara-ChIP-Seq(GSE47954)/Homer","RBPJ:Ebox(?,bHLH)/Panc1-Rbpj1-ChIP-Seq(GSE47459)/Homer","Dlx3(Homeobox)/Kerainocytes-Dlx3-ChIP-Seq(GSE89884)/Homer","bHLHE41(bHLH)/proB-Bhlhe41-ChIP-Seq(GSE93764)/Homer","HIF-1a(bHLH)/MCF7-HIF1a-ChIP-Seq(GSE28352)/Homer","Unknown(Homeobox)/Limb-p300-ChIP-Seq/Homer","FoxD3(forkhead)/ZebrafishEmbryo-Foxd3.biotin-ChIP-seq(GSE106676)/Homer","GATA3(Zf),DR4/iTreg-Gata3-ChIP-Seq(GSE20898)/Homer","ZNF317(Zf)/HEK293-ZNF317.GFP-ChIP-Seq(GSE58341)/Homer","REST-NRSF(Zf)/Jurkat-NRSF-ChIP-Seq/Homer","ZBTB33(Zf)/GM12878-ZBTB33-ChIP-Seq(GSE32465)/Homer","Sox3(HMG)/NPC-Sox3-ChIP-Seq(GSE33059)/Homer","HOXA2(Homeobox)/mES-Hoxa2-ChIP-Seq(Donaldson_et_al.)/Homer","PBX2(Homeobox)/K562-PBX2-ChIP-Seq(Encode)/Homer","GFX(?)/Promoter/Homer","Foxh1(Forkhead)/hESC-FOXH1-ChIP-Seq(GSE29422)/Homer","ZNF16(Zf)/HEK293-ZNF16.GFP-ChIP-Seq(GSE58341)/Homer","OCT:OCT(POU,Homeobox,IR1)/NPC-Brn2-ChIP-Seq(GSE35496)/Homer","ARE(NR)/LNCAP-AR-ChIP-Seq(GSE27824)/Homer","Sox6(HMG)/Myotubes-Sox6-ChIP-Seq(GSE32627)/Homer","Gli2(Zf)/GM2-Gli2-ChIP-Chip(GSE112702)/Homer","CEBP(bZIP)/ThioMac-CEBPb-ChIP-Seq(GSE21512)/Homer","PPARE(NR),DR1/3T3L1-Pparg-ChIP-Seq(GSE13511)/Homer","ERE(NR),IR3/MCF7-ERa-ChIP-Seq(Unpublished)/Homer","DUX4(Homeobox)/Myoblasts-DUX4.V5-ChIP-Seq(GSE75791)/Homer","ZNF669(Zf)/HEK293-ZNF669.GFP-ChIP-Seq(GSE58341)/Homer","CEBP:CEBP(bZIP)/MEF-Chop-ChIP-Seq(GSE35681)/Homer","Pit1(Homeobox)/GCrat-Pit1-ChIP-Seq(GSE58009)/Homer","ZNF165(Zf)/WHIM12-ZNF165-ChIP-Seq(GSE65937)/Homer","FoxL2(Forkhead)/Ovary-FoxL2-ChIP-Seq(GSE60858)/Homer","DMRT6(DM)/Testis-DMRT6-ChIP-Seq(GSE60440)/Homer","Pit1+1bp(Homeobox)/GCrat-Pit1-ChIP-Seq(GSE58009)/Homer","Foxf1(Forkhead)/Lung-Foxf1-ChIP-Seq(GSE77951)/Homer","GRHL2(CP2)/HBE-GRHL2-ChIP-Seq(GSE46194)/Homer","FOXA1(Forkhead)/LNCAP-FOXA1-ChIP-Seq(GSE27824)/Homer","LRF(Zf)/Erythroblasts-ZBTB7A-ChIP-Seq(GSE74977)/Homer","TR4(NR),DR1/Hela-TR4-ChIP-Seq(GSE24685)/Homer","OCT4-SOX2-TCF-NANOG(POU,Homeobox,HMG)/mES-Oct4-ChIP-Seq(GSE11431)/Homer","ZNF189(Zf)/HEK293-ZNF189.GFP-ChIP-Seq(GSE58341)/Homer","Sox7(HMG)/ESC-Sox7-ChIP-Seq(GSE133899)/Homer","ZFP3(Zf)/HEK293-ZFP3.GFP-ChIP-Seq(GSE58341)/Homer","FXR(NR),IR1/Liver-FXR-ChIP-Seq(Chong_et_al.)/Homer","GLI3(Zf)/Limb-GLI3-ChIP-Chip(GSE11077)/Homer","OCT:OCT(POU,Homeobox)/NPC-Brn1-ChIP-Seq(GSE35496)/Homer","HNF4a(NR),DR1/HepG2-HNF4a-ChIP-Seq(GSE25021)/Homer","DMRT1(DM)/Testis-DMRT1-ChIP-Seq(GSE64892)/Homer","Barx1(Homeobox)/Stomach-Barx1.3xFlag-ChIP-Seq(GSE69483)/Homer","FOXM1(Forkhead)/MCF7-FOXM1-ChIP-Seq(GSE72977)/Homer","VDR(NR),DR3/GM10855-VDR+vitD-ChIP-Seq(GSE22484)/Homer","CDX4(Homeobox)/ZebrafishEmbryos-Cdx4.Myc-ChIP-Seq(GSE48254)/Homer","PAX3:FKHR-fusion(Paired,Homeobox)/Rh4-PAX3:FKHR-ChIP-Seq(GSE19063)/Homer","DUX(Homeobox)/C2C12-Dux-ChIP-Seq(GSE87279)/Homer","ZNF415(Zf)/HEK293-ZNF415.GFP-ChIP-Seq(GSE58341)/Homer","c-Jun-CRE(bZIP)/K562-cJun-ChIP-Seq(GSE31477)/Homer","FOXA1(Forkhead)/MCF7-FOXA1-ChIP-Seq(GSE26831)/Homer","MafF(bZIP)/HepG2-MafF-ChIP-Seq(GSE31477)/Homer","Mouse_Recombination_Hotspot(Zf)/Testis-DMC1-ChIP-Seq(GSE24438)/Homer","NF1:FOXA1(CTF,Forkhead)/LNCAP-FOXA1-ChIP-Seq(GSE27824)/Homer","Six4(Homeobox)/MCF7-SIX4-ChIP-Seq(Encode)/Homer","Sox17(HMG)/Endoderm-Sox17-ChIP-Seq(GSE61475)/Homer","ZSCAN22(Zf)/HEK293-ZSCAN22.GFP-ChIP-Seq(GSE58341)/Homer","ZNF528(Zf)/HEK293-ZNF528.GFP-ChIP-Seq(GSE58341)/Homer","Mef2d(MADS)/Retina-Mef2d-ChIP-Seq(GSE61391)/Homer","ERRg(NR)/Kidney-ESRRG-ChIP-Seq(GSE104905)/Homer","ZNF711(Zf)/SHSY5Y-ZNF711-ChIP-Seq(GSE20673)/Homer","ZNF143|STAF(Zf)/CUTLL-ZNF143-ChIP-Seq(GSE29600)/Homer","HNF1b(Homeobox)/PDAC-HNF1B-ChIP-Seq(GSE64557)/Homer","HOXA1(Homeobox)/mES-Hoxa1-ChIP-Seq(SRP084292)/Homer","Ptf1a(bHLH)/Panc1-Ptf1a-ChIP-Seq(GSE47459)/Homer","Pax7(Paired,Homeobox),long/Myoblast-Pax7-ChIP-Seq(GSE25064)/Homer","p73(p53)/Trachea-p73-ChIP-Seq(PRJNA310161)/Homer","Sox2(HMG)/mES-Sox2-ChIP-Seq(GSE11431)/Homer","ZNF322(Zf)/HEK293-ZNF322.GFP-ChIP-Seq(GSE58341)/Homer","Hoxc9(Homeobox)/Ainv15-Hoxc9-ChIP-Seq(GSE21812)/Homer","Hnf1(Homeobox)/Liver-Foxa2-Chip-Seq(GSE25694)/Homer","p53(p53)/Saos-p53-ChIP-Seq(GSE15780)/Homer","p53(p53)/Saos-p53-ChIP-Seq/Homer","Pax7(Paired,Homeobox),longest/Myoblast-Pax7-ChIP-Seq(GSE25064)/Homer","Sox4(HMG)/proB-Sox4-ChIP-Seq(GSE50066)/Homer","Nr5a2(NR)/Pancreas-LRH1-ChIP-Seq(GSE34295)/Homer","p53(p53)/mES-cMyc-ChIP-Seq(GSE11431)/Homer","Cdx2(Homeobox)/mES-Cdx2-ChIP-Seq(GSE14586)/Homer","p63(p53)/Keratinocyte-p63-ChIP-Seq(GSE17611)/Homer","Esrrb(NR)/mES-Esrrb-ChIP-Seq(GSE11431)/Homer","ZNF41(Zf)/HEK293-ZNF41.GFP-ChIP-Seq(GSE58341)/Homer","Duxbl(Homeobox)/NIH3T3-Duxbl.HA-ChIP-Seq(GSE119782)/Homer","ZNF519(Zf)/HEK293-ZNF519.GFP-ChIP-Seq(GSE58341)/Homer","PAX5(Paired,Homeobox)/GM12878-PAX5-ChIP-Seq(GSE32465)/Homer","Bcl11a(Zf)/HSPC-BCL11A-ChIP-Seq(GSE104676)/Homer","Usf2(bHLH)/C2C12-Usf2-ChIP-Seq(GSE36030)/Homer","RARg(NR)/ES-RARg-ChIP-Seq(GSE30538)/Homer","Pitx1(Homeobox)/Chicken-Pitx1-ChIP-Seq(GSE38910)/Homer","Pax7(Paired,Homeobox)/Myoblast-Pax7-ChIP-Seq(GSE25064)/Homer","Pax8(Paired,Homeobox)/Thyroid-Pax8-ChIP-Seq(GSE26938)/Homer","Phox2a(Homeobox)/Neuron-Phox2a-ChIP-Seq(GSE31456)/Homer","FOXA1:AR(Forkhead,NR)/LNCAP-AR-ChIP-Seq(GSE27824)/Homer","Prop1(Homeobox)/GHFT1-PROP1.biotin-ChIP-Seq(GSE77302)/Homer","Hnf6b(Homeobox)/LNCaP-Hnf6b-ChIP-Seq(GSE106305)/Homer","Ascl2(bHLH)/ESC-Ascl2-ChIP-Seq(GSE97712)/Homer","Nkx3.1(Homeobox)/LNCaP-Nkx3.1-ChIP-Seq(GSE28264)/Homer","Atf1(bZIP)/K562-ATF1-ChIP-Seq(GSE31477)/Homer","Nkx2.1(Homeobox)/LungAC-Nkx2.1-ChIP-Seq(GSE43252)/Homer","Atf7(bZIP)/3T3L1-Atf7-ChIP-Seq(GSE56872)/Homer","Bapx1(Homeobox)/VertebralCol-Bapx1-ChIP-Seq(GSE36672)/Homer","COUP-TFII(NR)/K562-NR2F1-ChIP-Seq(Encode)/Homer","COUP-TFII(NR)/Artia-Nr2f2-ChIP-Seq(GSE46497)/Homer","CRX(Homeobox)/Retina-Crx-ChIP-Seq(GSE20012)/Homer","CUX1(Homeobox)/K562-CUX1-ChIP-Seq(GSE92882)/Homer","Cux2(Homeobox)/Liver-Cux2-ChIP-Seq(GSE35985)/Homer","RAR:RXR(NR),DR0/ES-RAR-ChIP-Seq(GSE56893)/Homer","E2A(bHLH)/proBcell-E2A-ChIP-Seq(GSE21978)/Homer","E2A(bHLH),near_PU.1/Bcell-PU.1-ChIP-Seq(GSE21512)/Homer","Erra(NR)/HepG2-Erra-ChIP-Seq(GSE31477)/Homer","Gfi1b(Zf)/HPC7-Gfi1b-ChIP-Seq(GSE22178)/Homer","GLIS3(Zf)/Thyroid-Glis3.GFP-ChIP-Seq(GSE103297)/Homer","GSC(Homeobox)/FrogEmbryos-GSC-ChIP-Seq(DRA000576)/Homer","HEB(bHLH)/mES-Heb-ChIP-Seq(GSE53233)/Homer","HNF6(Homeobox)/Liver-Hnf6-ChIP-Seq(ERP000394)/Homer","Hoxd12(Homeobox)/ChickenMSG-Hoxd12.Flag-ChIP-Seq(GSE86088)/Homer","LXRE(NR),DR4/RAW-LXRb.biotin-ChIP-Seq(GSE21512)/Homer","Mef2a(MADS)/HL1-Mef2a.biotin-ChIP-Seq(GSE21529)/Homer","Mef2b(MADS)/HEK293-Mef2b.V5-ChIP-Seq(GSE67450)/Homer","Mef2c(MADS)/GM12878-Mef2c-ChIP-Seq(GSE32465)/Homer","Nkx2.2(Homeobox)/NPC-Nkx2.2-ChIP-Seq(GSE61673)/Homer","Nkx2.5(Homeobox)/HL1-Nkx2.5.biotin-ChIP-Seq(GSE21529)/Homer","NPAS2(bHLH)/Liver-NPAS2-ChIP-Seq(GSE39860)/Homer","Npas4(bHLH)/Neuron-Npas4-ChIP-Seq(GSE127793)/Homer","EAR2(NR)/K562-NR2F6-ChIP-Seq(Encode)/Homer","OCT:OCT(POU,Homeobox)/NPC-OCT6-ChIP-Seq(GSE43916)/Homer","Otx2(Homeobox)/EpiLC-Otx2-ChIP-Seq(GSE56098)/Homer","Phox2b(Homeobox)/CLBGA-PHOX2B-ChIP-Seq(GSE90683)/Homer","PRDM10(Zf)/HEK293-PRDM10.eGFP-ChIP-Seq(Encode)/Homer","RARa(NR)/K562-RARa-ChIP-Seq(Encode)/Homer","Reverb(NR),DR2/RAW-Reverba.biotin-ChIP-Seq(GSE45914)/Homer","SCRT1(Zf)/HEK293-SCRT1.eGFP-ChIP-Seq(Encode)/Homer","SF1(NR)/H295R-Nr5a1-ChIP-Seq(GSE44220)/Homer","Snail1(Zf)/LS174T-SNAIL1.HA-ChIP-Seq(GSE127183)/Homer","Slug(Zf)/Mesoderm-Snai2-ChIP-Seq(GSE61475)/Homer","Sox15(HMG)/CPA-Sox15-ChIP-Seq(GSE62909)/Homer","Srebp1a(bHLH)/HepG2-Srebp1a-ChIP-Seq(GSE31477)/Homer","Srebp2(bHLH)/HepG2-Srebp2-ChIP-Seq(GSE31477)/Homer","TEAD1(TEAD)/HepG2-TEAD1-ChIP-Seq(Encode)/Homer","TEAD2(TEA)/Py2T-Tead2-ChIP-Seq(GSE55709)/Homer","TEAD3(TEA)/HepG2-TEAD3-ChIP-Seq(Encode)/Homer","TEAD4(TEA)/Tropoblast-Tead4-ChIP-Seq(GSE37350)/Homer","TEAD(TEA)/Fibroblast-PU.1-ChIP-Seq(Unpublished)/Homer","THRb(NR)/HepG2-THRb.Flag-ChIP-Seq(Encode)/Homer","THRa(NR)/C17.2-THRa-ChIP-Seq(GSE38347)/Homer","THRb(NR)/Liver-NR1A2-ChIP-Seq(GSE52613)/Homer","ZEB1(Zf)/PDAC-ZEB1-ChIP-Seq(GSE64557)/Homer","ZEB2(Zf)/SNU398-ZEB2-ChIP-Seq(GSE103048)/Homer","ZNF136(Zf)/HEK293-ZNF136.GFP-ChIP-Seq(GSE58341)/Homer","ZNF416(Zf)/HEK293-ZNF416.GFP-ChIP-Seq(GSE58341)/Homer"],["AYAGTGCCMYCTRGTGGCCA","CNNBRGCGCCCCCTGSTGGC","ACAGGAAGTG","NRYTTCCGGH","NNAYTTCCTGHN","AACCGGAAGT","ACCGGAAGTG","ACAGGAAGTG","RACCGGAAGT","MACAGGAAGT","ACTTCCKGKT","ATTTCCTGTN","VACAGGAAAT","HACTTCCGGY","NRYTTCCGGY","AAACCACARM","AVCAGGAAGT","GAAASYGAAASY","AGAGGAAGTG","SAAACCACAG","GAAAGTGAAAGT","AVCCGGAAGT","ANCAGGAAGT","AACCGGAAGT","NWAACCACADNN","AGTTTCASTTTC","RCAGGATGTGGT","GRAASTGAAAST","GCTGTGGTTW","ACVAGGAAGT","ASWTCCTGBT","AGTTTCAKTTTC","NATGASTCABNN","GGATGACTCATC","NNATGASTCATH","NDATGASTCAYN","RATGASTCAT","GATGASTCATCN","DATGASTCATHN","VTGACTCATC","DATGASTCAT","GGAAGTGAAAST","MGGAAGTGAAAC","AAAGRGGAAGTG","TGCTGAGTCA","ACTGAAACCA","GGCVGTTR","NHAACBGYYV","AVCAGCTG","ACTTTCACTTTC","GGGGGGGG","TGGCAGTTGG","NAGTTTCABTHTGACTNW","AAGGTGTKAA","YGGCCCCGCCCC","TGTCANYT","GATGACTCAGCA","AWWNTGCTGAGTCAT","RGKGGGCGGAGC","HTGCTGAGTCAT","SVYTTCCNGGAARB","VCAGCTGYTG","CTTTCANTATGACTV","AWWWTGCTGAGTCAT","YTGCCAAG","TGCTGACTCA","ATTAACACCT","MKGGGYGTGGCC","CTTCCGGGAA","AGGTGTGAAM","SAGATAAGRV","TGCAGTTCCMVNWRTGGCCA","AAYTAGGTCA","AAYTAGGTCA","YTGWCADY","RACTACAACTCCCAGVAKGC","GCCACRCCCACY","TGTTKCCTAGCAACM","BBCTTATCTS","GGCCCCGCCCCC","YCTTATCTBN","VGCTGWCAVB","NBWGATAAGR","WAABTAGGTCAV","GGGGGTGTGTCC","TGCGTGGGYG","NYTTCCWGGAAR","CTGTTTAC","NAHCAGCTGD","CACAGCAGGGGG","GGCGGGAAAH","GCCATCTGTT","GGAAATTCCC","TGGGGAAGGGCM","RGKGGGCGKGGC","VTTACGTAAYNNNNN","DRTGTTGCAA","SCCTAGCAACAG","VDGGGYGGGGCY","RRCAGCTGYTSY","VNRVCAGCTGGY","WGGGGATTTCCC","ACTTTCGTTTCT","CCTTTTAWAGSC","ACTACAATTCCC","AAWCTAGGTCARDNN","DAGGTGTBAA","ACCATCTGTT","NAACAGCTGG","AACAGCTG","CSGTGACGTCAC","AGATAAGANN","RACTACAATTCCCAGAAKGC","MCTCCCMCRCAB","CGGTTGCCATGGCAAC","AGATAASR","GTTGCCATGGCAACM","RTTTCTNAGAAA","AGGTGTGAAA","NATTTCCNGGAAAT","NRGCCCCRCCCHBNN","BAACAGCTGT","CTAATKGV","GGCCYCCTGCTGDGH","GTCCCCWGGGGA","RTTATGYAAB","MCAGCTGBYH","NNVVCAGCTGBN","GCTGASTCAGCA","DGGGYGKGGC","CCCCTCCCCCAC","NNNVCTGWGYAAACASN","SGTCACGTGR","ADGGYAGYAGCATCT","SRGTTTCAAA","CRGCTGBNGNSNNSAGATAA","ASWTCAAAGG","NAMCAGCTGK","CHCAGCRGGRGG","RCCATMTGTT","SMCATCTGKH","ATGACGTCATCN","GGTGYTGACAGS","GGGGGAATCCCC","RTCATGTGAC","SCHTGTTTACAT","TWGTCTGV","NDCTAATTAS","AGGAARCAGCTG","CCAGGAACAG","CYTGTTTACWYW","KGTTGCCATGGCAA","TTCCKNAGAA","CTTTGATGTGSB","CCTTTGATST","GGYAATGAAA","RGCCATTAAC","AGGCCTRG","RGCCAATSRG","SARTGGAAAAWRTGAGTCAB","GGTTGCCATGGCAA","CTGTCTGG","TGCCAGCB","NAGATWNBNATCTNN","NYYTGTTTACHN","VAGRACAKNCTGTBC","GKTAATGR","GTCACGTGACYV","VGCCATAAAA","GHCACGTG","VBSYGTCTGG","MTGATGCAAT","NNNCTTTCCAGGAAA","NGCGTGGGCGGR","VCCACGTG","CTGCGCATGCGC","SCCTSAGGSCAW","RGGGCACTAACY","AAGAACATWHTGTTC","ATTTTCCATT","GGAACAGCCG","CTGCCWVCTTTTRTA","GKVTCADRTTWC","DGTAAACA","ABTTCYYRRGAA","TTTTATGGCM","GATTTGCATA","RGCAATNAAA","BTKGGCGGGAAA","RCCACGTGGYYN","WNTGCTGASTCAGCANWTTY","GGCMATGAAA","GWAAYHTGAKMC","VRCCACGTGG","GGCGGGAARN","CVGTSCTCCC","ACWTCAAAGG","CYHATAAAAN","NGCTAATTAG","AGGVNCCTTTGT","SCTGTCAMTCAN","AGGTGTCA","SSGGTCACGTGA","STGCGCATGCGC","ANTTMRCASBNNNGTGYKAAN","HAWGRGGCCM","ATTGCATCAT","ADBTAATTAR","SCTGTCAVTCAV","NABTCCCWDGGGAVH","NANTGCSGCA","CCATATATGGNM","AGATSTNDNNDSAGATAASN","TBGCACGCAA","NVWTGTTTAC","YTAATTRAWWCCAGATGT","ATGCCCTGAGGC","RTACGTGC","TGACANARRCCAGRC","TTSGCGCGAAAA","BSNTGTTTACWYWGN","TATGCWAATBAV","GCCACACCCA","AACATCTGGA","NVCACGTG","GCACGTACCC","TAGGGCAAAGGTCA","GNCACGTG","NNNTAATTAS","DGTCCCYRGGGA","TTCAAAWTAAAAGTC","CCTGCTGAGH","HTTTCCCASG","TGACCTTTNCNT","YCCDNTCCAGGTTTT","AGGTGHCAGACA","DGCACACGTG","SSTAATTA","TTTTATKRGG","VVATGACGTCAT","ATTTGCATAW","NWGGGTGTGGCY","NRAACCRGTTYRAACCRGYT","RGGTCTCTAACY","TAATTAGN","ATGCATWATGCATRW","GCACAYAGTAGGKCY","NRGVACABNVTGTYCY","GSCTGTCACTCA","VDTTTCCCGCCA","NSNNTAATTA","CTGGCAGSCTGCCA","CAAGATGGCGGC","TTAACCCTTTVNKKN","NCYAATAAAA","WATGCAAATGAG","CYTGGCABNSTGCCAR","NGNTCTAGAACCNGV","TGATTRATGGCY","VVCCACGTGG","ARGAGGMCAAAATGW","YCATYAATCA","ATATGCAAAT","BSTTCTRGAABVTTCYAGAA","WAVTCACCMTAASYDAAAAG","TTCTAGAABNTTCTA","GGYAGCAYDTGCTDCCCNNN","CWGGCGGGAA","VAGRACAKWCTGTYC","CCWTTGTYYB","GTGGGCCCCA","BCCWTTGTBYKV","TWVGGTCCGC","GTCACGCTCSCTGM","NRRTGACGTCAT","GGGGCTYGKCTGGGA","RHHCAGAGAGGB","VCAKCTGGNNNCCAGMTGBN","NNNNNBAGATAWYATCTVHN","NGTGTTCAVTSAAGCGKAAA","NNYTAATTAR","CCATTGTATGCAAAT","KCACGTGMCN","BTCAAGGTCA","GNCTGTASTRNTGBCTCHTT","ATGAATATTC","RGGTCADNNAGAGGTCAV","VNAGGKCAAAGGTCA","GGGRAARRGRMCAGMTG","NDGTAATTAC","KCACGTGMCN","TACGTGCV","SSCMATWAAA","TGTTTAYTTAGC","AGATGKDGAGATAAG","GTCWGCTGTYYCTCT","GGMGCTGTCCATGGTGCTGA","GGVTCTCGCGAGAAC","CCWTTGTY","GYCATCMATCAT","RTGATTKATRGN","ATTCTCGCGAGA","NNTGTGGATTSS","MACCTTCYATGGCTCCCTAKTGCCY","ATGAATWATTCATGA","RGRACASNSTGTYCYB","CCATTGTTNY","YSTGGGTGGTCT","ATTGCGCAAC","TGACCTTTGCCCCA","VAGGTCACNSTGACC","NWTAAYCYAATCAWN","GARTGGTCATCGCCC","NTNATGCAAYMNNHTGMAAY","ATGMATATDC","AAGGKGRCGCAGGCA","WWTRTAAACAVG","YDGHTACAWTGTADC","ATGCATAATTCA","WWATRTAAACAN","AAACYKGTTWDACMRGTTTB","WAAGTAAACA","AAGACCCYYN","GAGGTCAAAGGTCA","ATTTGCATAACAATG","TGGAACAGMA","VVRRAACAATGG","GGGTTTTGAAGGATGARTAGGAGTT","AGGTCANTGACCTB","CGTGGGTGGTCC","ATGAATATTCATGAG","CARRGKBCAAAGTYCA","TWGHWACAWTGTWDC","AAACMATTAN","TRTTTACTTW","ARAGGTCANWGAGTTCANNN","NGYCATAAAWCH","ACCRTGACTAATTNN","BCWGATTCAATCAAN","GRTGMTRGAGCC","ATGACGTCATCY","WAAGTAAACA","HWWGTCAGCAWWTTT","ACTYKNATTCGTGNTACTTC","WNTGTTTRYTTTGGCA","TGWAAYCTGABACCB","CCATTGTTYB","SMCAGTCWGAKGGAGGAGGC","AGAAATGACTTCCCT","GCTATTTTTAGC","GTGACCTTGRVN","AGGCCTAG","ATTTCCCAGVAKSCY","GTTAATNATTAA","TGATKGATGR","ACAGCTGTTN","TAATCHGATTAC","NRRRCAWGTCCDGRCATGYY","BCCATTGTTC","GAGCCTGGTACTGWGCCTGR","GGCCATAAATCA","GGTTAAWCATTAA","RRCATGYCYRGRCATGYYYN","RRCATGYCYRGRCATGYYYN","NTAATTDGCYAATTANNWWD","YCTTTGTTCC","BTCAAGGTCA","ACATGCCCGGGCAT","GYMATAAAAH","NNDRCATGYCYNRRCATGYH","KTGACCTTGA","CCTCATGGTGYCYTWYTCCCTTGTG","TAAYCYAATCAA","GAGSCCGAGC","GCAGCCAAGCRTGACH","TYTGACCASWRG","GTCACGTGGT","AGGTCAAGGTCA","TAATCCCN","TAATCAATTA","GTCATGCHTGRCTGS","YTAATYNRATTA","AGTAAACAAAAAAGAACAND","NTAATBNAATTA","TATTGAYY","SSRGCAGCTGCH","AAGCACTTAA","GATGACGTCA","RSCACTYRAG","NGRTGACGTCAY","TTRAGTGSYK","GKBCARAGGTCA","AGRGGTCA","GCTAATCC","TATCGATNAN","HNRAATCAAT","AGGTCAAGGTCA","DNRCAGCTGY","NVCACCTGBN","CAAAGGTCAG","MAATCACTGC","CTCCCTGGGAGGCCN","RGGATTAR","VCAGCTGBNN","NTATYGATCH","HDGYAATGAAAN","RGGTTACTANAGGTCA","CYAAAAATAG","GCTATTTTTGGM","DCYAAAAATAGM","BTBRAGTGSN","RRSCACTYAA","KCCACGTGAC","NHRTCACGACDN","NRBCARRGGTCA","YATGCATATRCATRT","NYTAATCCYB","TTAATTNAATTA","TGGTACATTCCA","TTGAMCTTTG","GTRGGTCASTGGGTCA","GCAACAGGTG","CAAGGHCANV","TRCACCTGCY","SNGCACCTGCHS","RAACAATGGN","RTCACSCCAY","CGGTCACSCCAC","CYRCATTCCA","CCWGGAATGY","TRCATTCCAG","CCWGGAATGY","YCWGGAATGY","GGTCACCTGAGGTCA","GGTCANYTGAGGWCA","TRAGGTCA","VCAGGTRDRY","GNMCAGGTGTGC","YTKGATAHAGTATTCTWGGTNGGCA","WDNCTGGGCA"],["1e-5412","1e-3121","1e-1871","1e-1861","1e-1694","1e-1675","1e-1627","1e-1577","1e-1506","1e-1386","1e-1223","1e-1133","1e-1090","1e-1018","1e-970","1e-956","1e-915","1e-911","1e-886","1e-843","1e-812","1e-806","1e-797","1e-766","1e-735","1e-719","1e-699","1e-697","1e-671","1e-666","1e-641","1e-639","1e-544","1e-533","1e-530","1e-518","1e-514","1e-489","1e-471","1e-451","1e-451","1e-428","1e-303","1e-292","1e-272","1e-244","1e-227","1e-225","1e-213","1e-192","1e-171","1e-162","1e-140","1e-137","1e-136","1e-136","1e-127","1e-123","1e-112","1e-101","1e-97","1e-96","1e-95","1e-94","1e-93","1e-89","1e-84","1e-81","1e-80","1e-76","1e-74","1e-73","1e-73","1e-73","1e-73","1e-70","1e-70","1e-68","1e-67","1e-67","1e-66","1e-65","1e-65","1e-63","1e-62","1e-62","1e-61","1e-59","1e-59","1e-59","1e-58","1e-58","1e-57","1e-55","1e-55","1e-54","1e-54","1e-54","1e-53","1e-53","1e-52","1e-52","1e-52","1e-52","1e-50","1e-50","1e-50","1e-49","1e-49","1e-49","1e-49","1e-48","1e-48","1e-48","1e-47","1e-47","1e-46","1e-46","1e-45","1e-44","1e-43","1e-42","1e-42","1e-40","1e-40","1e-40","1e-39","1e-39","1e-39","1e-39","1e-37","1e-37","1e-35","1e-35","1e-35","1e-34","1e-33","1e-32","1e-31","1e-31","1e-31","1e-31","1e-31","1e-30","1e-30","1e-30","1e-30","1e-30","1e-30","1e-30","1e-28","1e-28","1e-28","1e-27","1e-27","1e-27","1e-27","1e-26","1e-25","1e-25","1e-25","1e-25","1e-25","1e-24","1e-24","1e-23","1e-22","1e-21","1e-21","1e-21","1e-21","1e-21","1e-21","1e-20","1e-20","1e-20","1e-19","1e-19","1e-19","1e-18","1e-18","1e-18","1e-18","1e-18","1e-18","1e-18","1e-17","1e-17","1e-17","1e-17","1e-16","1e-16","1e-16","1e-16","1e-16","1e-15","1e-14","1e-14","1e-14","1e-14","1e-14","1e-14","1e-13","1e-13","1e-13","1e-13","1e-13","1e-13","1e-13","1e-13","1e-13","1e-12","1e-12","1e-11","1e-11","1e-11","1e-10","1e-10","1e-10","1e-10","1e-10","1e-10","1e-10","1e-9","1e-9","1e-9","1e-9","1e-9","1e-9","1e-9","1e-9","1e-8","1e-8","1e-8","1e-8","1e-7","1e-7","1e-7","1e-7","1e-7","1e-7","1e-7","1e-6","1e-6","1e-6","1e-6","1e-6","1e-6","1e-5","1e-5","1e-5","1e-5","1e-5","1e-5","1e-5","1e-4","1e-4","1e-4","1e-4","1e-4","1e-4","1e-4","1e-4","1e-4","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-3","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-2","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e-1","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0","1e0"],[-12460,-7188,-4310,-4286,-3903,-3859,-3747,-3633,-3470,-3193,-2817,-2611,-2511,-2346,-2234,-2202,-2109,-2098,-2041,-1941,-1871,-1857,-1837,-1764,-1693,-1657,-1610,-1607,-1545,-1536,-1478,-1473,-1253,-1228,-1221,-1195,-1184,-1126,-1086,-1039,-1039,-987.5,-699.3,-674.6,-628.4,-563.8,-524.1,-519.6,-491.3,-443.7,-395.9,-374.6,-322.8,-317.5,-314.8,-314.7,-294.2,-283.9,-259.1,-232.8,-223.4,-222.9,-219.2,-218.1,-216.4,-205.3,-194.2,-186.9,-184.8,-175.6,-171.3,-169.9,-169,-169,-168.9,-162.2,-161.6,-157.7,-156.1,-154.9,-153.7,-151.8,-150.6,-146,-144.6,-143.1,-140.6,-137.3,-137.2,-136.9,-134,-133.6,-131.7,-128.5,-127.1,-126.2,-124.8,-124.7,-122.4,-122.3,-121.1,-120.3,-120,-119.9,-116.8,-116.8,-115.7,-114.7,-113.8,-113.5,-113.2,-112.8,-110.9,-110.9,-109.6,-108.9,-107.3,-107.2,-104.9,-103.6,-100.4,-97.69,-97.64,-93.08,-92.75,-92.70999999999999,-91.65000000000001,-91.34,-91.33,-90.33,-86.34999999999999,-86.29000000000001,-82.31,-82.19,-80.63,-78.98,-77.75,-74,-73.56,-72.63,-72.52,-72.41,-71.70999999999999,-71,-70.68000000000001,-69.8,-69.66,-69.36,-69.20999999999999,-69.12,-65.83,-65.73999999999999,-65.44,-64.38,-63.16,-63.12,-62.91,-60.68,-59.03,-58.8,-58.77,-57.66,-57.64,-56.88,-55.27,-55.07,-51.03,-50.36,-49.74,-49.15,-48.99,-48.46,-48.37,-48.04,-46.86,-46.57,-45.87,-44.8,-43.96,-43.19,-42.93,-42.86,-42.73,-42.59,-42.49,-42.36,-41.11,-40.32,-39.6,-39.52,-38.74,-38.28,-38.21,-37.95,-37.88,-34.6,-34.12,-34.05,-33.6,-33.4,-32.68,-32.59,-32.16,-31.68,-31.51,-31.46,-31.19,-30.78,-30.67,-30.4,-30.4,-29.32,-28.01,-27.02,-26.79,-26.35,-24.72,-24.21,-24.18,-23.59,-23.55,-23.23,-23.07,-22.99,-22.29,-22.28,-21.86,-21.75,-21.39,-21.28,-20.99,-19.6,-19.4,-19.27,-18.57,-18.15,-17.93,-17.85,-17.79,-17,-16.99,-16.18,-15.84,-15.71,-14.65,-14.27,-14.23,-13.97,-13.8,-13.21,-12.99,-12.89,-12.54,-12.37,-11.56,-11.37,-11.18,-11.13,-11.12,-10.32,-10.25,-9.736000000000001,-9.542,-9.474,-9.108000000000001,-8.962,-8.802,-8.404999999999999,-7.866,-7.732,-7.695,-7.689,-7.439,-7.318,-7.297,-7.208,-6.997,-6.948,-6.617,-6.483,-6.455,-6.446,-6.186,-5.977,-5.776,-5.762,-5.632,-5.617,-5.491,-5.251,-5.135,-4.972,-4.694,-4.567,-4.45,-4.284,-4.281,-4.132,-3.489,-3.413,-3.289,-3.26,-2.777,-2.644,-2.618,-2.49,-2.292,-2.19,-2.064,-2.061,-1.995,-1.989,-1.808,-1.751,-1.733,-1.561,-1.277,-1.267,-1.266,-1.104,-0.9822,-0.8872,-0.874,-0.8656,-0.834,-0.8162,-0.782,-0.7192,-0.7058,-0.6953,-0.6266,-0.6012,-0.4877,-0.4618,-0.4126,-0.4041,-0.3091,-0.234,-0.1147,-0.09746,-0.09654,-0.09533999999999999,-0.0936,-0.07574,-0.07392,-0.05858,-0.05855,-0.04614,-0.04231,-0.04172,-0.04164,-0.0264,-0.0239,-0.0129,-0.01065,-0.01037,-0.008829,-0.007334,-0.006858,-0.00488,-0.004355,-0.004022,-0.001183,-0.001183,-0.000846,-0.000628,-0.000316,-7.1e-05,-4.6e-05,-4.6e-05,-4e-06,-4e-06,-1e-06,-1e-06,-1e-06,-0,-0,-0,-0,-0,-0,-0,-0,-0,-0,-0,-0,-0,-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0002,0.0004,0.0005999999999999999,0.0007,0.0007,0.0007,0.0009,0.0011,0.0011,0.0012,0.0015,0.0015,0.0021,0.0024,0.0025,0.0025,0.0032,0.0039,0.0048,0.0048,0.0055,0.0056,0.0063,0.008,0.0089,0.0104,0.0137,0.0155,0.0174,0.0205,0.0205,0.0237,0.0449,0.0483,0.0545,0.0559,0.09039999999999999,0.1029,0.1053,0.1192,0.1448,0.1599,0.1807,0.1807,0.1924,0.1931,0.2305,0.2432,0.2469,0.2923,0.387,0.3898,0.3898,0.456,0.5133,0.5627,0.5684,0.5715,0.588,0.5967,0.6156,0.6535,0.6603,0.6652,0.7104,0.7264,0.8114,0.8302,0.8694,0.8742,0.9585,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[12818,14922,34062,36431,31052,40965,35761,45141,29415,11841,30996,23651,19486,19827,19674,28882,36194,5987,16282,21006,7064,17991,22089,12350,23659,4036,4840,12390,20998,22034,27286,12561,9059,12561,14460,15319,14270,6857,16649,18078,16255,7023,34828,7805,5047,12593,38018,33492,74553,15722,34644,33026,12783,32301,40124,61268,1548,1471,30379,1298,15931,21815,3621,1336,36728,15994,46572,30180,11620,26508,13162,563,3240,3240,57141,1239,12808,23376,14752,11491,20621,35803,22401,2450,15910,18873,21378,40346,25378,13838,12521,17990,1675,22116,45190,15693,17278,7429,27769,16992,23060,12334,483,29229,2032,3532,27336,31728,20657,22369,5133,41863,1619,16605,2056,32994,2279,7888,25442,7084,17129,14884,39655,15250,24769,19544,35409,34913,4818,36164,6001,20264,10091,9567,15801,2595,5513,28770,12170,38097,31258,1941,4555,3396,19410,14373,53497,38716,2196,64813,17396,4412,11785,7477,14898,13218,70634,29718,16727,4164,2382,31734,46238,1750,10035,41839,49377,1919,48943,11488,32193,6625,27671,5672,10427,3987,26297,13971,4688,19791,14775,12065,5357,16701,11659,47786,7384,51995,16763,13607,8521,24770,21705,14534,14531,40302,1664,50750,29878,17361,4692,66420,1947,4283,5761,56905,5219,34620,4677,20582,9366,6492,1554,13995,22861,4296,20897,23615,9626,1361,7175,6946,12054,10635,31279,7923,24050,34528,32247,4972,5963,17894,30601,3617,23304,4059,19905,17559,23969,8792,10851,5790,2677,6182,22860,15180,914,2398,1578,3373,28896,8560,1934,6118,35270,9185,8584,8485,3606,10296,3107,19477,7089,2787,12120,4179,289,6982,4225,31865,3967,35676,8315,2291,7369,5972,1114,2553,3718,1714,24477,2846,6568,10065,516,2149,545,22180,6773,15098,24290,5739,14943,19868,1795,1756,203,1145,34111,1771,17056,387,12917,227,322,4445,31780,5911,16994,19979,5054,922,1498,3694,21355,3568,19423,4158,7922,21190,7429,26603,35552,2035,4049,16707,5439,118,8306,2629,154,8756,5349,11165,22932,4165,20031,3929,61,11491,6885,22571,6456,1395,936,1044,13937,1826,119,4771,16526,41419,7456,3481,4706,54518,544,718,17156,6554,10568,3221,1451,1451,703,16542,13434,376,16008,6431,12801,494,1520,5762,8262,17439,7809,542,74664,1895,7243,9088,1728,14774,17064,27172,50607,16234,58685,11512,49587,31510,36569,49826,12747,8057,2210,34596,34420,43827,16168,41223,30668,43083,9947,40831,2712,12739,21712,13869,45394,48088,22536,18167,28585,2437,17357,4697,12639,55301,3005,6899,8284,22452,14904,21917,5328,3972,18393,9647,21710,15805,12462,15727,11205,68861,39247,23224,2203,31246],["12.78%","14.88%","33.97%","36.34%","30.97%","40.86%","35.67%","45.02%","29.34%","11.81%","30.92%","23.59%","19.44%","19.78%","19.62%","28.81%","36.10%","5.97%","16.24%","20.95%","7.05%","17.94%","22.03%","12.32%","23.60%","4.03%","4.83%","12.36%","20.94%","21.98%","27.22%","12.53%","9.04%","12.53%","14.42%","15.28%","14.23%","6.84%","16.61%","18.03%","16.21%","7.00%","34.74%","7.78%","5.03%","12.56%","37.92%","33.41%","74.36%","15.68%","34.55%","32.94%","12.75%","32.22%","40.02%","61.11%","1.54%","1.47%","30.30%","1.29%","15.89%","21.76%","3.61%","1.33%","36.63%","15.95%","46.45%","30.10%","11.59%","26.44%","13.13%","0.56%","3.23%","3.23%","56.99%","1.24%","12.77%","23.32%","14.71%","11.46%","20.57%","35.71%","22.34%","2.44%","15.87%","18.82%","21.32%","40.24%","25.31%","13.80%","12.49%","17.94%","1.67%","22.06%","45.07%","15.65%","17.23%","7.41%","27.70%","16.95%","23.00%","12.30%","0.48%","29.15%","2.03%","3.52%","27.27%","31.65%","20.60%","22.31%","5.12%","41.75%","1.61%","16.56%","2.05%","32.91%","2.27%","7.87%","25.38%","7.07%","17.08%","14.85%","39.55%","15.21%","24.70%","19.49%","35.32%","34.82%","4.81%","36.07%","5.99%","20.21%","10.06%","9.54%","15.76%","2.59%","5.50%","28.70%","12.14%","38.00%","31.18%","1.94%","4.54%","3.39%","19.36%","14.34%","53.36%","38.62%","2.19%","64.64%","17.35%","4.40%","11.75%","7.46%","14.86%","13.18%","70.45%","29.64%","16.68%","4.15%","2.38%","31.65%","46.12%","1.75%","10.01%","41.73%","49.25%","1.91%","48.82%","11.46%","32.11%","6.61%","27.60%","5.66%","10.40%","3.98%","26.23%","13.93%","4.68%","19.74%","14.74%","12.03%","5.34%","16.66%","11.63%","47.66%","7.36%","51.86%","16.72%","13.57%","8.50%","24.71%","21.65%","14.50%","14.49%","40.20%","1.66%","50.62%","29.80%","17.32%","4.68%","66.25%","1.94%","4.27%","5.75%","56.76%","5.21%","34.53%","4.66%","20.53%","9.34%","6.48%","1.55%","13.96%","22.80%","4.28%","20.84%","23.55%","9.60%","1.36%","7.16%","6.93%","12.02%","10.61%","31.20%","7.90%","23.99%","34.44%","32.16%","4.96%","5.95%","17.85%","30.52%","3.61%","23.24%","4.05%","19.85%","17.51%","23.91%","8.77%","10.82%","5.77%","2.67%","6.17%","22.80%","15.14%","0.91%","2.39%","1.57%","3.36%","28.82%","8.54%","1.93%","6.10%","35.18%","9.16%","8.56%","8.46%","3.60%","10.27%","3.10%","19.43%","7.07%","2.78%","12.09%","4.17%","0.29%","6.96%","4.21%","31.78%","3.96%","35.58%","8.29%","2.29%","7.35%","5.96%","1.11%","2.55%","3.71%","1.71%","24.41%","2.84%","6.55%","10.04%","0.51%","2.14%","0.54%","22.12%","6.76%","15.06%","24.23%","5.72%","14.90%","19.82%","1.79%","1.75%","0.20%","1.14%","34.02%","1.77%","17.01%","0.39%","12.88%","0.23%","0.32%","4.43%","31.70%","5.90%","16.95%","19.93%","5.04%","0.92%","1.49%","3.68%","21.30%","3.56%","19.37%","4.15%","7.90%","21.14%","7.41%","26.53%","35.46%","2.03%","4.04%","16.66%","5.42%","0.12%","8.28%","2.62%","0.15%","8.73%","5.34%","11.14%","22.87%","4.15%","19.98%","3.92%","0.06%","11.46%","6.87%","22.51%","6.44%","1.39%","0.93%","1.04%","13.90%","1.82%","0.12%","4.76%","16.48%","41.31%","7.44%","3.47%","4.69%","54.38%","0.54%","0.72%","17.11%","6.54%","10.54%","3.21%","1.45%","1.45%","0.70%","16.50%","13.40%","0.38%","15.97%","6.41%","12.77%","0.49%","1.52%","5.75%","8.24%","17.39%","7.79%","0.54%","74.47%","1.89%","7.22%","9.06%","1.72%","14.74%","17.02%","27.10%","50.48%","16.19%","58.53%","11.48%","49.46%","31.43%","36.47%","49.70%","12.71%","8.04%","2.20%","34.51%","34.33%","43.71%","16.13%","41.12%","30.59%","42.97%","9.92%","40.73%","2.70%","12.71%","21.66%","13.83%","45.28%","47.96%","22.48%","18.12%","28.51%","2.43%","17.31%","4.68%","12.61%","55.16%","3.00%","6.88%","8.26%","22.39%","14.87%","21.86%","5.31%","3.96%","18.35%","9.62%","21.65%","15.76%","12.43%","15.69%","11.18%","68.68%","39.15%","23.16%","2.20%","31.16%"],[2198.8,4826.2,21082.9,23121.5,19103.5,27699.6,23305.4,31835.8,18326.7,5256.9,20631.7,14784.7,11569,12064.1,12098.6,19856.1,26512,2285.4,9671.799999999999,13632.4,3118.9,11297.4,14710,6993.3,16303.8,1395.7,1894.6,7224.1,14317.6,15216.1,19904.9,7539.4,5142.6,7906.4,9456.6,10211.9,9365.6,3663.4,11535.5,12853.8,11299.5,3949.9,29037.3,5016.1,2933.6,9260.4,32788.1,28499.9,69302.2,12373.4,30175.6,28740.5,10161.4,28354.6,35896.2,56736.4,777.5,734.7,26858.1,666.7,13454.5,18950.9,2497.3,709.4,33246.2,13605.8,43014.8,27143.6,9675.799999999999,23706.8,11161.5,231.3,2297.2,2297.2,53669.8,707.4,10885.4,20846.8,12723,9705.799999999999,18257.2,32849.1,19969.9,1694.9,13875.3,16676.8,19070,37402.6,22913.1,11984.5,10774.6,15907.7,1094,19863.4,42244.7,13792.5,15296.4,6137.4,25334.3,15044.6,20824.7,10683.2,218.9,26764.9,1415.7,2692,24976.4,29230,18588.9,20226.9,4118.2,39124.8,1089.2,14761.9,1452.4,30513.4,1645.9,6643.5,23250.8,5926.1,15339.9,13233.8,37123.1,13616,22717.6,17704.4,33042.3,32562.4,3928.2,33793.8,5026,18451.4,8836.799999999999,8347.299999999999,14241.3,2001.6,4625,26784.1,10857.6,35892.8,29219.7,1455.7,3782.7,2740.4,17784.7,12978.4,51095.6,36540.4,1686.7,62356.1,15902.1,3682.8,10560.6,6518,13540.7,11940.2,68265.10000000001,27869,15331.6,3492.6,1887.7,29872.3,44094.2,1339.9,8991.9,39803.1,47292.7,1511,46884.6,10426.6,30443.5,5836.8,26043.2,4949.2,9439.799999999999,3398.9,24742.1,12844.4,4062.3,18469.2,13637.7,11041.8,4693.4,15494.4,10657.1,45865.9,6610,50060.3,15592.6,12556.6,7707.4,23370.9,20393,13466.6,13464.9,38633.1,1349.2,48946.2,28430.3,16255.4,4147.6,64528.7,1613.3,3772,5162.3,55092.5,4654.4,33126.2,4149.9,19424.7,8600.700000000001,5874.5,1278.1,13095.6,21704.1,3827.7,19829.3,22488.4,8926.4,1125.6,6586.3,6371.3,11280.8,9913.200000000001,30026,7317.8,22960.3,33227.6,30996.3,4513.3,5459.3,17003.7,29428.7,3250.1,22302.5,3679.7,18997.3,16713,22970.7,8226.299999999999,10215,5352.2,2395.7,5734.4,21961.2,14471.4,767.4,2149,1382.4,3080.7,27924.6,8070.3,1725.1,5721.9,34236.3,8704.299999999999,8125.7,8030.7,3327.1,9805.9,2861.7,18784.2,6708.2,2565.5,11610.8,3907.9,230,6627.1,3969.5,31023.9,3723.7,34779.3,7944.5,2118.5,7027.5,5672.2,1002.2,2374.8,3501.6,1577.6,23806,2663.1,6274.4,9690.200000000001,451.7,2003.2,479.1,21583.9,6492,14643.1,23680.4,5498,14513.8,19357.3,1682.9,1647,171.4,1062.1,33450.4,1676.5,16655.3,349.9,12611.1,203.8,293.1,4306.2,31237.5,5755.3,16670,19613,4922.9,879.6,1444.6,3597.3,20996.2,3481.7,19132.2,4075.9,7784,20896.6,7319.8,26273.8,35121.3,2003.1,3993.7,16502.7,5370.2,116.9,8211.700000000001,2599.3,153,8668.1,5309.4,11072.8,22729.4,4145.1,19884.4,3934.6,70.5,11494.3,6913.9,22493,6487.1,1433.1,970.4,1083.1,13952.9,1877.3,137.8,4834,16543.5,41253.6,7536.8,3571.8,4807.8,54266.6,594.5,776.2,17255.4,6682.7,10703.2,3333.1,1551.9,1551.9,780.3,16733.3,13650.7,449.2,16280.1,6663.9,13129.7,593.7,1689.7,6054.2,8596.200000000001,17873.8,8178.9,669,74599.10000000001,2137.8,7655.8,9575.1,2007.2,15431.9,17769.2,27934,51266.4,17015.1,59299.8,12431.2,52169.8,35550.2,39578.3,53387.1,13832.7,8893.1,2753.7,36534.7,37148.7,45604.5,18244.7,44217.4,36867.2,43966.7,10712.7,43675.7,5033.8,17083,25493.9,18876.5,46926.5,49059.4,23626.7,19388.1,33247.2,2939.4,18416.9,5405.4,13605,59207.4,3611.2,7594.9,8943,25756.4,16822.2,23342.2,6185.8,4851.1,19512.2,10890.9,22670.2,16926.6,13888.2,17300.2,14167.9,69900.39999999999,42774.8,26875.5,3073.9,34417],["2.22%","4.87%","21.27%","23.32%","19.27%","27.94%","23.51%","32.11%","18.49%","5.30%","20.81%","14.91%","11.67%","12.17%","12.20%","20.03%","26.74%","2.31%","9.76%","13.75%","3.15%","11.40%","14.84%","7.05%","16.45%","1.41%","1.91%","7.29%","14.44%","15.35%","20.08%","7.61%","5.19%","7.98%","9.54%","10.30%","9.45%","3.70%","11.64%","12.97%","11.40%","3.98%","29.29%","5.06%","2.96%","9.34%","33.07%","28.75%","69.91%","12.48%","30.44%","28.99%","10.25%","28.60%","36.21%","57.23%","0.78%","0.74%","27.09%","0.67%","13.57%","19.12%","2.52%","0.72%","33.54%","13.72%","43.39%","27.38%","9.76%","23.91%","11.26%","0.23%","2.32%","2.32%","54.14%","0.71%","10.98%","21.03%","12.83%","9.79%","18.42%","33.14%","20.14%","1.71%","14.00%","16.82%","19.24%","37.73%","23.11%","12.09%","10.87%","16.05%","1.10%","20.04%","42.61%","13.91%","15.43%","6.19%","25.56%","15.18%","21.01%","10.78%","0.22%","27.00%","1.43%","2.72%","25.19%","29.49%","18.75%","20.40%","4.15%","39.47%","1.10%","14.89%","1.47%","30.78%","1.66%","6.70%","23.45%","5.98%","15.47%","13.35%","37.45%","13.73%","22.92%","17.86%","33.33%","32.85%","3.96%","34.09%","5.07%","18.61%","8.91%","8.42%","14.37%","2.02%","4.67%","27.02%","10.95%","36.21%","29.47%","1.47%","3.82%","2.76%","17.94%","13.09%","51.54%","36.86%","1.70%","62.90%","16.04%","3.71%","10.65%","6.57%","13.66%","12.04%","68.86%","28.11%","15.47%","3.52%","1.90%","30.13%","44.48%","1.35%","9.07%","40.15%","47.71%","1.52%","47.29%","10.52%","30.71%","5.89%","26.27%","4.99%","9.52%","3.43%","24.96%","12.96%","4.10%","18.63%","13.76%","11.14%","4.73%","15.63%","10.75%","46.27%","6.67%","50.50%","15.73%","12.67%","7.77%","23.57%","20.57%","13.58%","13.58%","38.97%","1.36%","49.37%","28.68%","16.40%","4.18%","65.09%","1.63%","3.80%","5.21%","55.57%","4.70%","33.42%","4.19%","19.59%","8.68%","5.93%","1.29%","13.21%","21.89%","3.86%","20.00%","22.68%","9.00%","1.14%","6.64%","6.43%","11.38%","10.00%","30.29%","7.38%","23.16%","33.52%","31.27%","4.55%","5.51%","17.15%","29.69%","3.28%","22.50%","3.71%","19.16%","16.86%","23.17%","8.30%","10.30%","5.40%","2.42%","5.78%","22.15%","14.60%","0.77%","2.17%","1.39%","3.11%","28.17%","8.14%","1.74%","5.77%","34.54%","8.78%","8.20%","8.10%","3.36%","9.89%","2.89%","18.95%","6.77%","2.59%","11.71%","3.94%","0.23%","6.68%","4.00%","31.29%","3.76%","35.08%","8.01%","2.14%","7.09%","5.72%","1.01%","2.40%","3.53%","1.59%","24.01%","2.69%","6.33%","9.77%","0.46%","2.02%","0.48%","21.77%","6.55%","14.77%","23.89%","5.55%","14.64%","19.53%","1.70%","1.66%","0.17%","1.07%","33.74%","1.69%","16.80%","0.35%","12.72%","0.21%","0.30%","4.34%","31.51%","5.81%","16.82%","19.78%","4.97%","0.89%","1.46%","3.63%","21.18%","3.51%","19.30%","4.11%","7.85%","21.08%","7.38%","26.50%","35.43%","2.02%","4.03%","16.65%","5.42%","0.12%","8.28%","2.62%","0.15%","8.74%","5.36%","11.17%","22.93%","4.18%","20.06%","3.97%","0.07%","11.59%","6.97%","22.69%","6.54%","1.45%","0.98%","1.09%","14.07%","1.89%","0.14%","4.88%","16.69%","41.61%","7.60%","3.60%","4.85%","54.74%","0.60%","0.78%","17.41%","6.74%","10.80%","3.36%","1.57%","1.57%","0.79%","16.88%","13.77%","0.45%","16.42%","6.72%","13.24%","0.60%","1.70%","6.11%","8.67%","18.03%","8.25%","0.67%","75.25%","2.16%","7.72%","9.66%","2.02%","15.57%","17.92%","28.18%","51.71%","17.16%","59.82%","12.54%","52.63%","35.86%","39.92%","53.85%","13.95%","8.97%","2.78%","36.85%","37.47%","46.00%","18.40%","44.60%","37.19%","44.35%","10.81%","44.06%","5.08%","17.23%","25.72%","19.04%","47.34%","49.49%","23.83%","19.56%","33.54%","2.97%","18.58%","5.45%","13.72%","59.72%","3.64%","7.66%","9.02%","25.98%","16.97%","23.55%","6.24%","4.89%","19.68%","10.99%","22.87%","17.07%","14.01%","17.45%","14.29%","70.51%","43.15%","27.11%","3.10%","34.72%"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Motif Name<\/th>\n      <th>Consensus<\/th>\n      <th>P-value<\/th>\n      <th>Log P-value<\/th>\n      <th>q-value (Benjamini)<\/th>\n      <th># of Target Sequences with Motif(of 100297)<\/th>\n      <th>% of Target Sequences with Motif<\/th>\n      <th># of Background Sequences with Motif(of 99045)<\/th>\n      <th>% of Background Sequences with Motif<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[4,5,6,8]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
 </div>
-<div
-id="assess-scads-cell-scores-correlation-with-chromatin-accessibility"
+<div id="scads-cell-scores-vs.-chromatin-accessibility"
 class="section level3">
-<h3>Assess SCADS cell scores correlation with chromatin
-accessibility</h3>
-<p>Normalize reads by cells in cell score bin</p>
-<pre class="r"><code># ——————————————————————————
-# 0) assume these exist:
-#    count_matrix  # peak×cell dgCMatrix (Hema_mat)
-#    loci          # data.frame with CHR, BP, SNP
-#    cell_subset   # tibble with rownames=Cell_ID,
-#                  #   TotalReads, cs, (and later cs_bin_all)
-#
+<h3>4) SCADS cell scores vs. chromatin accessibility</h3>
+<p>Normalize reads by cells in each cell score bin.</p>
+<pre class="r"><code>cell_subset &lt;- Hema_subset  # does not include TotalReads
 
-# count_matrix &lt;- count_matrix 
-cell_subset  &lt;- Hema_subset  # does not include TotalReads 
-
-# ——————————————————————————
-# 1) build your GRanges for SNPs &amp; peaks 
+# 1. Build GRanges for SNPs and peaks
 snp_gr &lt;- loci %&gt;%
- dplyr::select(CHR,BP,SNP) %&gt;%
-  mutate(CHR = paste0(&quot;chr&quot;,CHR)) %&gt;%
-  makeGRangesFromDataFrame(., 
+  dplyr::select(CHR, BP, SNP) %&gt;%
+  mutate(CHR = paste0(&quot;chr&quot;, CHR)) %&gt;%
+  makeGRangesFromDataFrame(
     seqnames.field     = &quot;CHR&quot;,
     start.field        = &quot;BP&quot;,
     end.field          = &quot;BP&quot;,
@@ -1205,347 +999,189 @@ snp_gr &lt;- loci %&gt;%
   )
 
 peak_df &lt;- tibble(raw = rownames(count_matrix)) %&gt;%
-  separate(raw, into = c(&quot;CHR&quot;,&quot;start&quot;,&quot;end&quot;), sep=&quot;[:_\\-]&quot;, convert=TRUE)
+  separate(raw, into = c(&quot;CHR&quot;, &quot;start&quot;, &quot;end&quot;), sep = &quot;[:_\\-]&quot;, convert = TRUE)
 
-peak_gr &lt;- makeGRangesFromDataFrame(peak_df,
-    seqnames.field     = &quot;CHR&quot;,
-    start.field        = &quot;start&quot;,
-    end.field          = &quot;end&quot;,
-    keep.extra.columns = TRUE
+peak_gr &lt;- makeGRangesFromDataFrame(
+  peak_df,
+  seqnames.field     = &quot;CHR&quot;,
+  start.field        = &quot;start&quot;,
+  end.field          = &quot;end&quot;,
+  keep.extra.columns = TRUE
 )
 
-# ——————————————————————————
-# 2) find overlaps &amp; pull out only those peaks with a snp
+# 2. Find overlapping SNPs and peaks
 hits &lt;- findOverlaps(snp_gr, peak_gr)
 matched &lt;- tibble(
   SNP      = snp_gr$SNP[queryHits(hits)],
   Peak_raw = rownames(count_matrix)[subjectHits(hits)]
 )
 
-# ————————————————
-# 3) pull out counts for only those peaks per cell, melt long
+# 3. Pull read counts for overlapping peaks, melt long
 dt_counts &lt;- as.matrix(count_matrix[matched$Peak_raw, ]) %&gt;%
   as.data.frame() %&gt;%
   tibble::rownames_to_column(&quot;Peak_raw&quot;) %&gt;%
-  pivot_longer(-Peak_raw, names_to=&quot;Cell_ID&quot;, values_to=&quot;reads&quot;) %&gt;%
-  right_join(matched, by=&quot;Peak_raw&quot;, relationship = &quot;many-to-many&quot;)
+  pivot_longer(-Peak_raw, names_to = &quot;Cell_ID&quot;, values_to = &quot;reads&quot;) %&gt;%
+  right_join(matched, by = &quot;Peak_raw&quot;, relationship = &quot;many-to-many&quot;)
 
-
-# get TotalReads for each cell 
-# (1) get a named vector of total reads per cell
+# 4. Add per-cell TotalReads to cell_subset
 total_reads_vec &lt;- colSums(count_matrix)
-
-# (2) make that into a two‐column tibble
-total_reads_df &lt;- tibble(
-  Cell_ID    = names(total_reads_vec),
+total_reads_df  &lt;- tibble(
+  Cell_ID          = names(total_reads_vec),
   TotalReadsSubset = as.integer(total_reads_vec)
 )
+cell_subset &lt;- cell_subset %&gt;% left_join(total_reads_df, by = &quot;Cell_ID&quot;)
 
-# (3) left‐join onto your existing cell_subset
-cell_subset &lt;- cell_subset %&gt;%
-  left_join(total_reads_df, by = &quot;Cell_ID&quot;)
-
-# ——————————————————————————
-# B) join cell‐bins back to the peak‐read rows (get read counts for peaks in cell subset)
+# 5. Join cell bins to peak-read rows
 dt_subset_counts &lt;- dt_counts %&gt;%
-  inner_join(cell_subset %&gt;% dplyr::select(Cell_ID, cs_bin, TotalReadsSubset),
-             by=&quot;Cell_ID&quot;)
-
-# ——————————————————————————
-# C) summarize raw and then normalize
+  inner_join(
+    cell_subset %&gt;% dplyr::select(Cell_ID, cs_bin, TotalReadsSubset),
+    by = &quot;Cell_ID&quot;
+  )</code></pre>
+<pre class="r"><code># Summarize raw counts per SNP per bin
 summary_bins &lt;- dt_subset_counts %&gt;%
   group_by(SNP, cs_bin) %&gt;%
   summarise(
-    total_reads = sum(reads, na.rm=TRUE),
+    total_reads = sum(reads, na.rm = TRUE),
     n_cells     = n_distinct(Cell_ID),
     n_peaks     = n_distinct(Peak_raw),
     .groups     = &quot;drop&quot;
   )
 
-# 1) compute per‐bin library size (sum of TotalReads)
+# Compute per-bin library size and CPM
 bin_lib &lt;- cell_subset %&gt;%
   group_by(cs_bin) %&gt;%
-  summarise(
-    bin_lib_size = sum(TotalReadsSubset, na.rm=TRUE),
-    .groups      = &quot;drop&quot;
-  )
+  summarise(bin_lib_size = sum(TotalReadsSubset, na.rm = TRUE), .groups = &quot;drop&quot;)
 
-# 2) join &amp; add CPM
 result_norm &lt;- summary_bins %&gt;%
-  left_join(bin_lib, by=&quot;cs_bin&quot;) %&gt;%
-  mutate(
-    cpm = total_reads / bin_lib_size * 1e6
-  )</code></pre>
-<p>filter for those that have at least 5 reads (cpm) in 2 bins</p>
-<pre class="r"><code>snps_with_signal_some_bins &lt;- result_norm %&gt;%
+  left_join(bin_lib, by = &quot;cs_bin&quot;) %&gt;%
+  mutate(cpm = total_reads / bin_lib_size * 1e6)</code></pre>
+<p>Filter for SNPs with signal (CPM ≥ 5) in at least 2 bins.</p>
+<pre class="r"><code>snps_with_signal &lt;- result_norm %&gt;%
   group_by(SNP) %&gt;%
   summarise(n_bins_with_signal = sum(cpm &gt;= 5), .groups = &quot;drop&quot;) %&gt;%
-  dplyr::filter(n_bins_with_signal &gt;= 2) # (31)
+  dplyr::filter(n_bins_with_signal &gt;= 2)
 
 filtered_result &lt;- result_norm %&gt;%
-  semi_join(snps_with_signal_some_bins, by = &quot;SNP&quot;)</code></pre>
-<pre class="r"><code># ——————————————————————————
-# D) correlation on the normalized value
-# safe p‐value helper
-safe_pval &lt;- function(x,y){
-  ok &lt;- is.finite(x)&amp;is.finite(y)
-  if(sum(ok)&lt;2||sd(x[ok])==0||sd(y[ok])==0) return(NA_real_)
-  tryCatch(cor.test(x[ok], y[ok])$p.value, error=function(e)NA_real_)
+  semi_join(snps_with_signal, by = &quot;SNP&quot;)</code></pre>
+<pre class="r"><code>safe_pval &lt;- function(x, y) {
+  ok &lt;- is.finite(x) &amp; is.finite(y)
+  if (sum(ok) &lt; 2 || sd(x[ok]) == 0 || sd(y[ok]) == 0) return(NA_real_)
+  tryCatch(cor.test(x[ok], y[ok])$p.value, error = function(e) NA_real_)
 }
 
 corr_df &lt;- filtered_result %&gt;%
   group_by(SNP) %&gt;%
-  #plyr::filter(n_distinct(cs_bin) &gt;= 2) %&gt;%
   dplyr::summarise(
     n_bins = n(),
-    cor    = cor(cs_bin, cpm, method=&quot;pearson&quot;),
+    cor    = cor(cs_bin, cpm, method = &quot;pearson&quot;),
     pval   = safe_pval(cs_bin, cpm),
-    .groups=&quot;drop&quot;
+    .groups = &quot;drop&quot;
   )
 corr_df$fdr &lt;- p.adjust(corr_df$pval, method = &quot;fdr&quot;)
+corr_df     &lt;- corr_df %&gt;% arrange(desc(abs(cor)))
 
-# examine top hits
-corr_df  &lt;- corr_df %&gt;% arrange(desc(abs(cor))) # %&gt;% head(10)
-datatable(corr_df, extensions = &#39;Buttons&#39;,
+datatable(corr_df, extensions = &quot;Buttons&quot;,
   options = list(
-    dom        = &#39;Bfrtip&#39;,
-    buttons    = c(&#39;copy&#39;, &#39;csv&#39;, &#39;excel&#39;, &#39;pdf&#39;, &#39;print&#39;),
+    dom        = &quot;Bfrtip&quot;,
+    buttons    = c(&quot;copy&quot;, &quot;csv&quot;, &quot;excel&quot;, &quot;pdf&quot;, &quot;print&quot;),
     pageLength = 10
   ))</code></pre>
 <div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-070c617dea94f836aa62" style="width:100%;height:auto;"></div>
 <script type="application/json" data-for="htmlwidget-070c617dea94f836aa62">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42"],["rs67289879","rs7933433","rs194746","rs17056705","rs9834996","rs259958","rs6677188","rs3746703","rs185034120","rs12922863","rs72850698","rs3181374","rs12097268","rs1551398","rs7524424","rs744166","rs28510097","rs8122494","rs7240004","rs77980086","rs3024505","rs77239361","rs72870519","rs78703675","rs71381201","rs75944240","rs4303859","rs3743427","rs2057657","rs138504748","rs112401631","rs149290349","rs112694524","rs140020875","rs633059","rs11645239","rs56235845","rs137965","rs11677002","rs12132298","rs12132349","rs153146"],[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[0.99208213458559,0.9644069947117125,0.9525412297501491,0.9435392622966364,-0.9392452251898652,0.9373586921751965,0.9344879921860144,-0.9041579084308775,0.9007960159693232,0.8983028514578256,0.8697469656717958,0.8660896274725217,-0.8593930515569661,0.855474320157313,0.8440306155580395,0.8300854365064615,0.8294845064681809,-0.8219616634943371,0.8202052535767753,-0.8056856175139149,0.7758432345844264,0.7555155458111358,0.7312616955795814,0.634395649832699,0.6137120428411846,0.60651750413667,0.5906290959724941,0.4845508763196683,0.4752259476650464,-0.4305195612019111,0.3985123537995937,0.3903101511570073,-0.376217417921327,0.3732356596631059,0.2997306539405334,-0.2299242467176201,0.1642927809746369,0.09281400759373989,0.06228522349222697,0.03741273966458813,0.03741273966458813,-0.007319653830477988],[0.0008447526359817612,0.008017675913983158,0.01232232165094518,0.01596765054152061,0.01781174993143495,0.01864239679762077,0.01992970411533168,0.03510137804317821,0.0369451249635435,0.03833175135019201,0.05531502593770835,0.05762800410131191,0.06193918905469648,0.06450672641681862,0.07218752805579093,0.08190096329302483,0.08232796827659286,0.08773077441083016,0.08900728859672044,0.09977216850148515,0.123024457451076,0.1396706759988015,0.1603231774514237,0.2503040206705486,0.2708808597482953,0.2781387016247074,0.2943436935074879,0.4081238457710345,0.4185401997497051,0.4692836968061266,0.5063681882486003,0.5159649175332904,0.5325379751706755,0.5360578359647364,0.6241648251700718,0.7098515742690559,0.7917608352152957,0.8819954229487821,0.9207472962544876,0.9523757353605689,0.9523757353605689,0.9906804105104655],[0.03547961071123397,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1195782246919901,0.1609933556708064,0.1609933556708064,0.1609933556708064,0.1935201792504559,0.1935201792504559,0.1935201792504559,0.1935201792504559,0.1967529537401189,0.1967529537401189,0.1967529537401189,0.1967529537401189,0.1967529537401189,0.2095215538531188,0.2460489149021521,0.2666440178158938,0.292764063172165,0.43803203617346,0.4493009795476042,0.4493009795476042,0.4578679676783145,0.6061616686030211,0.6061616686030211,0.6569971755285773,0.6621890914858509,0.6621890914858509,0.6621890914858509,0.6621890914858509,0.7489977902040861,0.8281601699805652,0.8987555426768221,0.974837046417075,0.9756044118327779,0.9756044118327779,0.9756044118327779,0.9906804105104655]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>SNP<\/th>\n      <th>n_bins<\/th>\n      <th>cor<\/th>\n      <th>pval<\/th>\n      <th>fdr<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Bfrtip","buttons":["copy","csv","excel","pdf","print"],"pageLength":10,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
-<pre class="r"><code># saveRDS(corr_df, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8t.rds&quot;) 
-# write.csv(corr_df, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8t.csv&quot;)
+<pre class="r"><code>result2 &lt;- result_norm %&gt;%
+  left_join(corr_df, by = &quot;SNP&quot;) %&gt;%
+  left_join(loci, by = &quot;SNP&quot;)</code></pre>
+<div id="locus-zoom-plots-for-significant-snps" class="section level4">
+<h4>Locus zoom plots for significant SNPs</h4>
+<pre class="r"><code>finedir &lt;- finemap_dir  # used by make_pair_plot via lexical scoping
 
-# ——————————————————————————
-# E) merge back to your plotting table and call your function
-result2 &lt;- result_norm %&gt;%
-  left_join(corr_df, by=&quot;SNP&quot;) %&gt;%
-  left_join(loci, by=&quot;SNP&quot;)
-
-# saveRDS(result2, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/result2_CD8T.rds&quot;) </code></pre>
-<div id="plotting-snp-of-interest" class="section level4">
-<h4>Plotting SNP of interest</h4>
-<pre class="r"><code>combos &lt;- result2[which(result2$fdr&lt;0.15),] %&gt;%
-  distinct(LOCUS, SNP) %&gt;%
-  arrange(LOCUS, SNP)
-  
-finedir &lt;- &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/&quot;</code></pre>
-<pre class="r"><code>make_pair_plot &lt;- function(trait, locus_id, snp_id, flank = 5e5){
-  # a) read the susie file for this locus
+make_pair_plot &lt;- function(trait, locus_id, snp_id, flank = 5e5) {
   fname &lt;- file.path(finedir,
                      sprintf(&quot;%s_%s_susie_L1_finemapping_polyfun.txt.gz&quot;, trait, locus_id))
   ss &lt;- fread(fname)
-  
-  # b) rename to the names locuszoomr expects
+
   ss2 &lt;- ss %&gt;%
+    mutate(PIP2 = 10^(-PIP)) %&gt;%
     dplyr::rename(
-      rsid         = SNP,
-      chrom        = CHR,
-      pos          = BP,
-      other_allele = A1,
-      effect_allele= A2,
-      p            = P      # for the first plot
-    ) %&gt;%
-    # keep the PIP column around
-    mutate(PIP2 = 10^(-PIP))
-  # 
-  # # c) panel 1: classic –log10(P)
-  # loc1 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank,
-  #            ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
-  # p1 &lt;- locus_plot(loc1, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – LP&quot;))
-  
-  # d) panel 2: PIP² as y
+      rsid          = SNP,
+      chrom         = CHR,
+      pos           = BP,
+      other_allele  = A1,
+      effect_allele = A2,
+      p             = PIP2
+    )
+
+  loc2 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank, ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+  locus_plot(loc2, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – PIP&quot;))
+}
+
+make_pair_plot2 &lt;- function(trait, locus_id, snp_id, start = NULL, stop = NULL, flank = 5e5) {
+  fname &lt;- file.path(finedir,
+                     sprintf(&quot;%s_%s_susie_L1_finemapping_polyfun.txt.gz&quot;, trait, locus_id))
+  ss &lt;- fread(fname)
+
   ss2 &lt;- ss %&gt;%
-    # keep the PIP column around
-    mutate(PIP2 = 10^(-PIP))%&gt;%
+    mutate(PIP2 = 10^(-PIP)) %&gt;%
     dplyr::rename(
-      rsid         = SNP,
-      chrom        = CHR,
-      pos          = BP,
-      other_allele = A1,
-      effect_allele= A2,
-      p            = PIP2      # for the first plot
-    ) 
-  loc2 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank,
-             ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
-  p2 &lt;- locus_plot(loc2, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – PIP&quot;))
-  
-  # e) combine side‐by‐side
-  # p1 + 
-  p2
+      rsid          = SNP,
+      chrom         = CHR,
+      pos           = BP,
+      other_allele  = A1,
+      effect_allele = A2,
+      p             = PIP2
+    )
+
+  loc2 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank, ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+  if (!is.null(start) &amp;&amp; !is.null(stop)) loc2$xrange &lt;- c(start, stop)
+
+  locus_plot(loc2, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – PIP&quot;))
 }</code></pre>
-<pre class="r"><code>combos1 &lt;- combos[combos$SNP==&quot;rs7933433&quot;,]
-# 3) loop over all pairs, save PDF
-for(i in seq_len(nrow(combos1))){
+<pre class="r"><code>combos  &lt;- result2[which(result2$fdr &lt; 0.15), ] %&gt;%
+  distinct(LOCUS, SNP) %&gt;%
+  arrange(LOCUS, SNP)
+
+combos1 &lt;- combos[combos$SNP == &quot;rs7933433&quot;, ]
+
+for (i in seq_len(nrow(combos1))) {
   L &lt;- combos1$LOCUS[i]
   S &lt;- combos1$SNP[i]
   cat(sprintf(&quot;Plotting %s / %s …\n&quot;, L, S))
-  # pdf(file=sprintf(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/HemaNK_%s_%s_5e3.pdf&quot;,L, S) , width = 6, height = 6)
-  print(make_pair_plot(trait = &quot;IBD&quot;, L, S,flank=5e3))
-  # dev.off()
+  print(make_pair_plot(trait = &quot;IBD&quot;, L, S, flank = 5e3))
 }</code></pre>
 <pre><code>Plotting 1175 / rs7933433 …</code></pre>
 <pre><code>rs7933433, chromosome 11, position 128189450 to 128199450</code></pre>
 <pre><code>32 SNPs/datapoints</code></pre>
 <pre><code>No gene transcripts</code></pre>
 <pre><code>No genes to plot</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-22-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-22-1">
-Past versions of unnamed-chunk-22-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-22-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-22-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/cd8t-locus-plot1-1.png" width="672" style="display: block; margin: auto;" /></p>
 <pre><code>NULL</code></pre>
-<pre class="r"><code>make_pair_plot2 &lt;- function(trait, locus_id, snp_id, start = NULL, stop = NULL, flank = 5e5){
-  # a) read the susie file for this locus
-  fname &lt;- file.path(finedir,
-                     sprintf(&quot;%s_%s_susie_L1_finemapping_polyfun.txt.gz&quot;, trait, locus_id))
-  ss &lt;- fread(fname)
-  
-  # b) rename to the names locuszoomr expects
-  ss2 &lt;- ss %&gt;%
-    dplyr::rename(
-      rsid         = SNP,
-      chrom        = CHR,
-      pos          = BP,
-      other_allele = A1,
-      effect_allele= A2,
-      p            = P      # for the first plot
-    ) %&gt;%
-    # keep the PIP column around
-    mutate(PIP2 = 10^(-PIP))
-  
-  # d) panel 2: PIP² as y
-  ss2 &lt;- ss %&gt;%
-    # keep the PIP column around
-    mutate(PIP2 = 10^(-PIP)) %&gt;%
-    dplyr::rename(
-      rsid         = SNP,
-      chrom        = CHR,
-      pos          = BP,
-      other_allele = A1,
-      effect_allele= A2,
-      p            = PIP2      # for the second plot
-    ) 
-  
-  # Create locus object with either start/stop OR flank
-  if (!is.null(start) &amp;&amp; !is.null(stop)) {
-    # Use explicit genomic coordinates
-    loc2 &lt;- locus(data = ss2, index_snp = snp_id, flank = flank,
-             ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
-    loc2$xrange &lt;- c(start, stop)
-  } else {
-    # Use flank distance
-    loc2 &lt;- locus(data = ss2, 
-                  index_snp = snp_id, 
-                  flank = flank,
-                  ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
-  }
-  
-  p2 &lt;- locus_plot(loc2, main = paste0(&quot;Locus: &quot;, locus_id, &quot; | &quot;, snp_id, &quot; – PIP&quot;))
-  
-  # e) return plot
-  p2
-}</code></pre>
-<pre class="r"><code>for(i in seq_len(nrow(combos1))){
+<pre class="r"><code>for (i in seq_len(nrow(combos1))) {
   L &lt;- combos1$LOCUS[i]
   S &lt;- combos1$SNP[i]
   cat(sprintf(&quot;Plotting %s / %s …\n&quot;, L, S))
-  # pdf(file=sprintf(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/HemaNK_%s_%s_4.pdf&quot;,L, S) , width = 6, height = 3)
-  print(make_pair_plot2(trait = &quot;IBD&quot;, L, S, start = 128190000, stop = 128380000, flank=3e6))
-  # dev.off()
+  print(make_pair_plot2(trait = &quot;IBD&quot;, L, S, start = 128190000, stop = 128380000, flank = 3e6))
 }</code></pre>
 <pre><code>Plotting 1175 / rs7933433 …</code></pre>
 <pre><code>rs7933433, chromosome 11, position 125194450 to 131194450</code></pre>
 <pre><code>6749 SNPs/datapoints</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-24-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-24-1">
-Past versions of unnamed-chunk-24-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-24-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/ffda413f03088ea76999c1058215fe9b85ac1064/docs/figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-24-1.png" target="_blank">ffda413</a>
-</td>
-<td>
-ly979
-</td>
-<td>
-2026-03-24
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/cd8t-locus-plot2-1.png" width="672" style="display: block; margin: auto;" /></p>
 <pre><code>NULL</code></pre>
 <pre class="r"><code>plot_snp_accessibility &lt;- function(chr,
                                    snp_pos,
-                                   window_size = 5e4,
-                                   peak_mat,            # SummarizedExperiment or dgCMatrix
-                                   Hema_NK,             # data frame with Cell_ID and cs_bin
-                                   bin_lib,             # tibble with cs_bin and bin_lib_size
-                                   genome_build = &quot;hg19&quot;,
+                                   window_size     = 5e4,
+                                   peak_mat,
+                                   Hema_NK,
+                                   bin_lib,
+                                   genome_build    = &quot;hg19&quot;,
                                    gene_annotation = TRUE,
-                                   snp_id = NULL) {
+                                   snp_id          = NULL) {
 
   region_start &lt;- snp_pos - window_size
   region_end   &lt;- snp_pos + window_size
 
   # 1. Extract peaks
   if (inherits(peak_mat, &quot;SummarizedExperiment&quot;)) {
-    peak_gr &lt;- rowRanges(peak_mat)
+    peak_gr    &lt;- rowRanges(peak_mat)
     counts_mat &lt;- assay(peak_mat, &quot;counts&quot;)
   } else if (inherits(peak_mat, &quot;dgCMatrix&quot;)) {
     stop(&quot;dgCMatrix provided but no rowRanges. Please supply SummarizedExperiment with rowRanges.&quot;)
@@ -1555,25 +1191,25 @@ ly979
 
   sel_peaks &lt;- subset(peak_gr,
                       seqnames == chr &amp;
-                      start &lt;= region_end &amp;
-                      end &gt;= region_start)
+                      start    &lt;= region_end &amp;
+                      end      &gt;= region_start)
 
   if (length(sel_peaks) == 0) {
     warning(&quot;No peaks found in window.&quot;)
     return(NULL)
   }
 
-  # 2. Cells per cs_bin
+  # 2. Group cells by bin
   cells_by_bin &lt;- Hema_NK %&gt;%
     group_by(cs_bin) %&gt;%
     summarize(cells = list(Cell_ID), .groups = &quot;drop&quot;) %&gt;%
     deframe()
 
-  # 3. Subset count matrix
-  peak_names &lt;- names(sel_peaks)
+  # 3. Subset count matrix to selected peaks
+  peak_names     &lt;- names(sel_peaks)
   counts_mat_sub &lt;- counts_mat[peak_names, , drop = FALSE]
 
-  # 4. Bin counts
+  # 4. Sum raw counts per bin
   bin_counts &lt;- lapply(cells_by_bin, function(cells) {
     valid_cells &lt;- intersect(cells, colnames(counts_mat_sub))
     rowSums(counts_mat_sub[, valid_cells, drop = FALSE])
@@ -1584,36 +1220,34 @@ ly979
   bin_lib_vec &lt;- bin_lib %&gt;% dplyr::select(cs_bin, bin_lib_size) %&gt;% deframe()
 
   bin_counts_cpm &lt;- mapply(function(raw_counts, bin_name) {
-    bin_idx &lt;- sub(&quot;.*bin&quot;, &quot;&quot;, bin_name)
-    lib_size &lt;- bin_lib_vec[bin_idx]
+    lib_size &lt;- bin_lib_vec[sub(&quot;.*bin&quot;, &quot;&quot;, bin_name)]
     (raw_counts / lib_size) * 1e6
   }, raw_counts = bin_counts, bin_name = names(bin_counts), SIMPLIFY = FALSE)
 
-  # 6. Tracks
+  # 6. Build DataTracks
   dt_tracks &lt;- mapply(function(counts, bin_name) {
     DataTrack(
-      range = sel_peaks,
-      data = counts,
-      genome = genome_build,
-      chromosome = chr,
-      name = bin_name,
-      type = &quot;histogram&quot;,
-      ylim = c(0, max(unlist(bin_counts_cpm)) * 1.05),
-      # *** Make background white ***
+      range            = sel_peaks,
+      data             = counts,
+      genome           = genome_build,
+      chromosome       = chr,
+      name             = bin_name,
+      type             = &quot;histogram&quot;,
+      ylim             = c(0, max(unlist(bin_counts_cpm)) * 1.05),
       background.panel = &quot;white&quot;,
       background.title = &quot;white&quot;,
-      col.histogram = &quot;#1f78b4&quot;,
-      fill.histogram = &quot;#a6cee3&quot;,
-      cex.axis = 0.7,
-      cex.title  = 0.6,
-      just.group = &quot;right&quot;,
-      fontsize  = 12
+      col.histogram    = &quot;#1f78b4&quot;,
+      fill.histogram   = &quot;#a6cee3&quot;,
+      cex.axis         = 0.7,
+      cex.title        = 0.6,
+      just.group       = &quot;right&quot;,
+      fontsize         = 12
     )
   }, counts = bin_counts_cpm, bin_name = names(bin_counts_cpm), SIMPLIFY = FALSE)
-  
+
   axisTrack &lt;- GenomeAxisTrack()
 
-  # 7. Optional Gene Track
+  # 7. Optional gene annotation track
   geneTrack &lt;- NULL
   if (gene_annotation) {
     if (!requireNamespace(&quot;EnsDb.Hsapiens.v75&quot;, quietly = TRUE)) {
@@ -1622,7 +1256,6 @@ ly979
       library(EnsDb.Hsapiens.v75)
       library(AnnotationFilter)
       chr_ensembl &lt;- sub(&quot;^chr&quot;, &quot;&quot;, chr)
-      # Construct gene annotation using filters
       genes_gr &lt;- genes(
         EnsDb.Hsapiens.v75,
         filter = AnnotationFilterList(
@@ -1632,54 +1265,51 @@ ly979
         ),
         return.type = &quot;GRanges&quot;
       )
-      # Build GeneRegionTrack from that GRanges
       geneTrack &lt;- GeneRegionTrack(
-        range     = genes_gr,
-        genome    = &quot;GRCh37&quot;,
-        chromosome = chr,
-        name      = &quot;Genes&quot;,
+        range                = genes_gr,
+        genome               = &quot;GRCh37&quot;,
+        chromosome           = chr,
+        name                 = &quot;Genes&quot;,
         transcriptAnnotation = &quot;symbol&quot;,
-        stacking  = &quot;squish&quot;,
-        rotation.title = 0,
-        cex.title = 0.6,
-        fontsize  = 12,
-        rotation.title = 0
+        stacking             = &quot;squish&quot;,
+        rotation.title       = 0,
+        cex.title            = 0.6,
+        fontsize             = 12
       )
     }
   }
 
-  # 8. SNP annotation
+  # 8. SNP annotation track
   snpTrack &lt;- AnnotationTrack(
     GRanges(chr, IRanges(snp_pos, snp_pos)),
-    name   = ifelse(is.null(snp_id), paste0(&quot;SNP @&quot;, snp_pos), snp_id),
-    genome = genome_build,
-    fill   = &quot;red&quot;,
-    col    = &quot;red&quot;,
-    lwd = 5,
-    fontsize  = 8,
+    name           = ifelse(is.null(snp_id), paste0(&quot;SNP @&quot;, snp_pos), snp_id),
+    genome         = genome_build,
+    fill           = &quot;red&quot;,
+    col            = &quot;red&quot;,
+    lwd            = 5,
+    fontsize       = 8,
     rotation.title = 0
   )
 
-  # 9. Plot
+  # 9. Render
   plotTracks(
     c(list(axisTrack, snpTrack), if (!is.null(geneTrack)) list(geneTrack), dt_tracks),
-    from = region_start,
-    to = region_end,
+    from                 = region_start,
+    to                   = region_end,
     transcriptAnnotation = &quot;symbol&quot;,
-    main = paste0(ifelse(is.null(snp_id), &quot;&quot;, snp_id), &quot; ±&quot;, window_size/1000, &quot;kb&quot;),
-    background.panel = &quot;white&quot;,
-    col.axis = &quot;black&quot;,
-    cex.title = 0.6,
-    fontfamily.title = &quot;sans&quot;,
-    type = &quot;histogram&quot;,
-    grid = TRUE,
-    col.grid = &quot;gray&quot;,
-    lty.grid = &quot;dotted&quot;
+    main                 = paste0(ifelse(is.null(snp_id), &quot;&quot;, snp_id), &quot; ±&quot;, window_size / 1000, &quot;kb&quot;),
+    background.panel     = &quot;white&quot;,
+    col.axis             = &quot;black&quot;,
+    cex.title            = 0.6,
+    fontfamily.title     = &quot;sans&quot;,
+    type                 = &quot;histogram&quot;,
+    grid                 = TRUE,
+    col.grid             = &quot;gray&quot;,
+    lty.grid             = &quot;dotted&quot;
   )
 }</code></pre>
 <pre class="r"><code>Hema_NK &lt;- Hema_subset
 
-# pdf(file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_rs7933433_5e3.pdf&quot;, width = 6, height = 6)
 plot_snp_accessibility(
   chr         = &quot;chr11&quot;,
   snp_pos     = 128194450,
@@ -1689,15 +1319,20 @@ plot_snp_accessibility(
   bin_lib     = bin_lib,
   snp_id      = &quot;rs7933433&quot;
 )</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-26-1.png" width="672" style="display: block; margin: auto;" /></p>
-<pre class="r"><code># dev.off()</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/cd8t-gviz-plot-1.png" width="672" style="display: block; margin: auto;" /></p>
 </div>
 </div>
-<div id="obtain-scenic-regulon-from-murim-chois-groups-covid19-paper"
-class="section level3">
-<h3>Obtain SCENIC regulon from Murim Choi’s group’s COVID19 paper</h3>
-<pre class="r"><code>regulons &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/qtl_mapping/Regulon/regulons.rds&quot;)
-head(regulons, n = 2)</code></pre>
+<div id="scenic-regulon-enrichment" class="section level3">
+<h3>5) SCENIC regulon enrichment</h3>
+<pre class="r"><code>regulons          &lt;- readRDS(paste0(regulon_dir, &quot;regulons.rds&quot;))
+regulons_metadata &lt;- fread(paste0(regulon_dir, &quot;20251023_regulonActivity_byCellType.txt&quot;))</code></pre>
+<pre><code>Warning in fread(paste0(regulon_dir,
+&quot;20251023_regulonActivity_byCellType.txt&quot;)): Detected 7 column names but the
+data has 8 columns (i.e. invalid file). Added 1 extra default column name for
+the first column which is guessed to be row names or an index. Use setnames()
+afterwards if this guess is not correct, or fix the file write command that
+created the file to create a valid file.</code></pre>
+<pre class="r"><code>head(regulons, n = 2)</code></pre>
 <pre><code>$`AR_(+)`
  [1] &quot;SPOCD1&quot;  &quot;PPP1R21&quot; &quot;SPARC&quot;   &quot;PACSIN1&quot; &quot;PNOC&quot;    &quot;FAM221B&quot; &quot;RHOBTB1&quot;
  [8] &quot;PNMA1&quot;   &quot;MAP1A&quot;   &quot;ARHGAP6&quot;
@@ -1744,13 +1379,6 @@ $`ARNTL_(+)`
 [229] &quot;MED15&quot;     &quot;PI4KA&quot;     &quot;GNAZ&quot;      &quot;RNF185&quot;    &quot;CDC42EP1&quot;  &quot;H1F0&quot;     
 [235] &quot;LINC00899&quot; &quot;SCML1&quot;     &quot;DDX3X&quot;     &quot;MAOA&quot;      &quot;NUDT10&quot;    &quot;TCEAL2&quot;   
 [241] &quot;PLXNA3&quot;   </code></pre>
-<pre class="r"><code>regulons_metadata &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/qtl_mapping/Regulon/20251023_regulonActivity_byCellType.txt&quot;)</code></pre>
-<pre><code>Warning in
-fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/qtl_mapping/Regulon/20251023_regulonActivity_byCellType.txt&quot;):
-Detected 7 column names but the data has 8 columns (i.e. invalid file). Added 1
-extra default column name for the first column which is guessed to be row names
-or an index. Use setnames() afterwards if this guess is not correct, or fix the
-file write command that created the file to create a valid file.</code></pre>
 <pre class="r"><code>head(regulons_metadata)</code></pre>
 <pre><code>         V1          B      CD4 T      CD8 T         DC       Mono         NK
      &lt;char&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;
@@ -1768,68 +1396,40 @@ file write command that created the file to create a valid file.</code></pre>
 4: 0.11597445
 5: 0.11508372
 6: 0.08969387</code></pre>
-<div id="calculate-enrichment-of-our-gene-list-in-regulons"
+<div id="a-get-gene-list-nearest-genes-to-correlated-variants-cor-0.2"
 class="section level4">
-<h4>Calculate enrichment of our gene list in regulons</h4>
-<ol style="list-style-type: decimal">
-<li>get gene list (nearest genes to the variants with correlation &gt;
-0.2)</li>
-</ol>
-<p>CD8T cells</p>
-<pre class="r"><code># srun --mem-per-cpu=64GB --time=6:00:00 --pty /bin/bash
-# module load R/4.3.3 
-# R 
-# .libPaths(c(.libPaths(), &quot;/dartfs-hpc/admin/opt/el8/Rlibs/4.3/&quot;, &quot;/dartfs/rc/lab/S/Szhao/liyang/R/x86_64-pc-linux-gnu-library/4.3&quot;))
-# library(data.table)
-
-# polyfun_res &lt;- fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/polyfun_output/finemapping/processed/IBD_finemapped_susie_L1.txt.gz&quot;)
-corr_df &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8.rds&quot;)
-corr_df_polyfun_res &lt;- merge(corr_df, polyfun_res, by=&quot;SNP&quot;)
-# saveRDS(corr_df_polyfun_res,file= &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8_polyfun.rds&quot;)
+<h4>a) Get gene list — nearest genes to correlated variants (|cor| &gt;
+0.2)</h4>
+<pre class="r"><code>corr_df         &lt;- readRDS(paste0(cd8t_dir, &quot;corr_df_cd8.rds&quot;))
+corr_df_polyfun &lt;- merge(corr_df, polyfun_res, by = &quot;SNP&quot;)
 
 library(GenomicRanges)
 library(AnnotationDbi)
 library(org.Hs.eg.db)
 
-.libPaths(c(.libPaths(), &quot;/dartfs/rc/lab/S/Szhao/liyang/conda/base_clone/lib/R/library&quot;))
+.libPaths(c(.libPaths(), paste0(base_dir, &quot;conda/base_clone/lib/R/library&quot;)))
 
 library(TxDb.Hsapiens.UCSC.hg19.knownGene)
 
-# Convert SNPs table to GRanges 
-corr_df_polyfun_res &lt;- readRDS(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/corr_df_cd8_polyfun.rds&quot;)
-corr_df_polyfun_res &lt;- corr_df_polyfun_res[which(abs(corr_df_polyfun_res$cor)&gt;0.2),]
+corr_df_polyfun &lt;- readRDS(paste0(cd8t_dir, &quot;corr_df_cd8_polyfun.rds&quot;))
+corr_df_polyfun &lt;- corr_df_polyfun[which(abs(corr_df_polyfun$cor) &gt; 0.2), ]
+
 gr_snps &lt;- GRanges(
-  seqnames = paste0(&quot;chr&quot;, corr_df_polyfun_res$CHR),
-  ranges = IRanges(start = corr_df_polyfun_res$BP, end = corr_df_polyfun_res$BP),
-  SNP = corr_df_polyfun_res$SNP
+  seqnames = paste0(&quot;chr&quot;, corr_df_polyfun$CHR),
+  ranges   = IRanges(start = corr_df_polyfun$BP, end = corr_df_polyfun$BP),
+  SNP      = corr_df_polyfun$SNP
 )
 
-# Get hg19 gene coordinates
 genes &lt;- genes(TxDb.Hsapiens.UCSC.hg19.knownGene)
 genes &lt;- keepStandardChromosomes(genes, pruning.mode = &quot;coarse&quot;)
+genes$gene_name &lt;- mapIds(org.Hs.eg.db,
+                          keys      = genes$gene_id,
+                          column    = &quot;SYMBOL&quot;,
+                          keytype   = &quot;ENTREZID&quot;,
+                          multiVals = &quot;first&quot;)
 
-# Get gene symbols
-gene_symbols &lt;- mapIds(org.Hs.eg.db,
-                       keys = genes$gene_id,
-                       column = &quot;SYMBOL&quot;,
-                       keytype = &quot;ENTREZID&quot;,
-                       multiVals = &quot;first&quot;)
-genes$gene_name &lt;- gene_symbols
-
-# Find nearest genes *and compute distances* 
 nearest_hits &lt;- nearest(gr_snps, genes, select = &quot;all&quot;)
-distances &lt;- distance(gr_snps[queryHits(nearest_hits)],
-                      genes[subjectHits(nearest_hits)])
-
-# nearest_tbl &lt;- data.frame(
-#   SNP = gr_snps$SNP[queryHits(nearest_hits)],
-#   CHR = seqnames(gr_snps)[queryHits(nearest_hits)],
-#   BP = start(gr_snps)[queryHits(nearest_hits)],
-#   gene_id = genes$gene_id[subjectHits(nearest_hits)],
-#   gene_name = genes$gene_name[subjectHits(nearest_hits)],
-#   dist = mcols(nearest_hits)$distance
-# )
-nearest_tbl &lt;- data.frame(
+nearest_tbl  &lt;- data.frame(
   SNP       = mcols(gr_snps)$SNP[queryHits(nearest_hits)],
   CHR       = as.character(seqnames(gr_snps))[queryHits(nearest_hits)],
   BP        = start(gr_snps)[queryHits(nearest_hits)],
@@ -1838,102 +1438,61 @@ nearest_tbl &lt;- data.frame(
   dist      = distance(gr_snps[queryHits(nearest_hits)], genes[subjectHits(nearest_hits)])
 )
 
-# Background gene set for GSEA
 target_genes &lt;- unique(nearest_tbl$gene_name)
+write.table(target_genes,
+            paste0(cd8t_dir, &quot;CD8_target_genes_for_GSEA.txt&quot;),
+            quote = FALSE, row.names = FALSE, col.names = FALSE)</code></pre>
+</div>
+<div id="b-one-sided-fishers-exact-test-for-regulon-enrichment"
+class="section level4">
+<h4>b) One-sided Fisher’s exact test for regulon enrichment</h4>
+<pre class="r"><code>target_genes &lt;- unlist(fread(paste0(cd8t_dir, &quot;CD8_target_genes_for_GSEA.txt&quot;), header = FALSE))
+all_genes    &lt;- unique(unlist(regulons))
 
-# Save or inspect
-write.table(target_genes, &quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/CD8_target_genes_for_GSEA.txt&quot;,
-            quote = FALSE, row.names = FALSE, col.names = FALSE)
-# head(nearest_tbl)
-# saveRDS(nearest_tbl, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/nearest_tbl.rds&quot;) </code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Calculate enrichment</li>
-</ol>
-<pre class="r"><code># Updated ORA 
-
-target_genes &lt;- unlist(c(fread(&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/CD8_target_genes_for_GSEA.txt&quot;, header=F)))
-
-# Background universe = all unique genes in regulons
-all_genes &lt;- unique(unlist(regulons))
-
-# tf &lt;- &quot;TCF7_(+)&quot;
+# A one-sided Fisher&#39;s exact test (alternative = &quot;greater&quot;) is applied to each TF regulon.
+# The strength of enrichment is quantified using the odds ratio returned by the test.
 test_enrichment &lt;- function(tf, target_genes, regulons, all_genes) {
   tf_targets &lt;- regulons[[tf]]
-  
-  # Get counts for the 2x2 table
-  # a_overlap &lt;- sum(target_genes %in% tf_targets)
-  # b_target_not_regulon &lt;- length(target_genes) - a_overlap
-  # c_regulon_not_target &lt;- length(tf_targets) - a_overlap
-  # d_not_in_either &lt;- length(all_genes) - length(target_genes) - length(tf_targets) + a_overlap
   a &lt;- sum(target_genes %in% tf_targets)
   b &lt;- length(target_genes) - a
-  c &lt;- length(tf_targets) 
+  c &lt;- length(tf_targets)
   d &lt;- 2e4 - c
-  
-  # Build contingency table
-  mat &lt;- matrix(c(
-    a, c,
-    b, d
-  ), nrow = 2, byrow = TRUE) # Note: byrow = TRUE is safer
-  
-  # Fisher’s test
-  p &lt;- fisher.test(mat, alternative = &quot;greater&quot;)$p.value
-  fold_enrichment &lt;- fisher.test(mat, alternative = &quot;greater&quot;)$estimate
-  
+
+  mat &lt;- matrix(c(a, c, b, d), nrow = 2, byrow = TRUE)
+  ft  &lt;- fisher.test(mat, alternative = &quot;greater&quot;)
+
   data.frame(
-    TF = tf,
-    Overlap = a,
-    Regulon_size = length(tf_targets),
-    P_value = p,
-    Fold_Enrichment = fold_enrichment, # Add this
-    Overlap_genes = paste(intersect(target_genes, tf_targets), collapse = &quot;, &quot;)
+    TF              = tf,
+    Overlap         = a,
+    Regulon_size    = length(tf_targets),
+    P_value         = ft$p.value,
+    Fold_Enrichment = ft$estimate,
+    Overlap_genes   = paste(intersect(target_genes, tf_targets), collapse = &quot;, &quot;)
   )
 }
 
-# A one-sided Fisher&#39;s exact test (alternative = &quot;greater&quot;) was then applied to each table to determine whether the observed overlap exceeded what would be expected by chance. The strength of enrichment was quantified using the odds ratio returned by the test
-
-# Run across all regulons
-results &lt;- do.call(rbind, lapply(names(regulons), test_enrichment, target_genes, regulons, all_genes))
-
-# subset regulons to those with &lt; 500 genes
-# results &lt;- results[which(results$Regulon_size &lt; 500), ]
+results     &lt;- do.call(rbind, lapply(names(regulons), test_enrichment, target_genes, regulons, all_genes))
 results$FDR &lt;- p.adjust(results$P_value, method = &quot;fdr&quot;)
+results     &lt;- results[order(results$P_value), ]
+results_sig &lt;- results[results$FDR &lt; 0.2, ]</code></pre>
+<p>Output: cell-type-level enrichment scores for each regulon. Each AUC
+value measures how active a TF’s regulon is in a given cell type.</p>
+<pre class="r"><code>regulons_metadata$TF &lt;- gsub(&quot;\\((\\+|-)\\)&quot;, &quot;_(\\1)&quot;, regulons_metadata$V1)
+results_sig_CD8T     &lt;- merge(results_sig, regulons_metadata[, c(&quot;TF&quot;, &quot;CD8 T&quot;)], by = &quot;TF&quot;)
 
-# View top hits
-results &lt;- results[order(results$P_value), ]
-# head(results)
-
-# get significantly enriched regulons 
-results_sig &lt;- results[results$FDR&lt;0.2,]</code></pre>
-<p>Output results with cell type level (NK cells) enrichment scores for
-each regulon. Each AUC value is a quantitative measure of how active a
-transcription factor’s regulon (TF + target genes) is in a given cell or
-cell type.The AUC measures the enrichment of the regulon’s target genes
-in the top of the ranked list.</p>
-<pre class="r"><code># get NK cell enrichment score (AUC regulon activity scores)
-regulons_metadata$TF &lt;- gsub(&quot;\\((\\+|-)\\)&quot;, &quot;_(\\1)&quot;, regulons_metadata$V1)
-  # gsub(&quot;\\(\\+&quot;, &quot;_(+)&quot;, regulons_metadata$V1)
-# results_sig_NK &lt;- merge(results_sig, regulons_metadata[, c(&quot;TF&quot;, &quot;NK&quot;)], by=&quot;TF&quot;)
-results_sig_CD8T &lt;- merge(results_sig, regulons_metadata[, c(&quot;TF&quot;, &quot;CD8 T&quot;)], by=&quot;TF&quot;)
-
-# write.csv(results_sig_CD8T, file=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/regulon_results_sig_CD8T.csv&quot;)
-
-datatable(results_sig_CD8T, extensions = &#39;Buttons&#39;,
+datatable(results_sig_CD8T, extensions = &quot;Buttons&quot;,
   options = list(
-    dom        = &#39;Bfrtip&#39;,
-    buttons    = c(&#39;copy&#39;, &#39;csv&#39;, &#39;excel&#39;, &#39;pdf&#39;, &#39;print&#39;),
+    dom        = &quot;Bfrtip&quot;,
+    buttons    = c(&quot;copy&quot;, &quot;csv&quot;, &quot;excel&quot;, &quot;pdf&quot;, &quot;print&quot;),
     pageLength = 10
   ))</code></pre>
 <div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-ccc8048ff46f26f6194b" style="width:100%;height:auto;"></div>
 <script type="application/json" data-for="htmlwidget-ccc8048ff46f26f6194b">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"],["ATF3_(+)","BACH1_(+)","CREM_(+)","DDIT3_(+)","EGR2_(+)","ELF1_(+)","ETS1_(+)","ETS2_(+)","FOS_(+)","FOSB_(+)","FOSL2_(+)","HIF1A_(+)","IRF1_(+)","KLF9_(+)","MAFF_(+)","REL_(+)","RELB_(+)","SP1_(+)","SPIB_(+)","TCF7_(+)"],[7,9,8,4,3,14,19,10,13,8,10,9,13,5,7,9,9,5,10,2],[1350,1815,1087,281,235,3801,6521,1608,2972,1618,2182,1725,3189,599,1240,2099,1604,500,2440,18],[0.009478366681822979,0.004113514547453272,0.0005959309119100206,0.001649996736366495,0.008852573300768982,0.004432522948777607,0.009758083777134779,0.0004142894708786909,0.001377706234600992,0.007168647129871765,0.004217985577166715,0.002924458793093278,0.002642137544893093,0.004260582510930775,0.006043009610549972,0.0105260014695971,0.001777257866835315,0.00197178273334903,0.009255160761920679,0.0005843621247405312],[3.334262606554415,3.339434812111307,4.970710916861218,8.767867593443563,7.644172511139585,2.711954541199678,2.31011382676107,4.398727960949757,3.23813183624207,3.245668301159346,3.140328070956771,3.531028193912107,2.979353193267623,5.223021143537737,3.651409887396469,2.842575381633531,3.822272375318021,6.288829690397548,2.767769890853284,65.12211642366105],["ZFP36L2, TRIB1, PTGER4, ZFP36L1, IRF1, PTPN2, STAT3","PRKCB, TRIB1, ZFP36L1, IRF1, TNFSF8, LPP, TBC1D1, ERRFI1, TPD52L2","ZFP36L2, CIITA, PTGER4, IRF1, TNFSF8, IL23R, PTPN2, ERRFI1","TRIB1, PTGER4, ZFP36L1, ERRFI1","TRIB1, ZFP36L1, IRF1","SMARCE1, ZFP36L2, POM121C, PTGER4, IRF1, ZNF831, TNFSF8, LPP, IL23R, PTPN2, STAT3, IL19, ETS1, IP6K2","SMARCE1, ZFP36L2, PRKCB, UCKL1, POM121C, PTGER4, IRF1, ZNF831, TNFSF8, NELFCD, LPP, CCND3, RMI2, STAT3, ERRFI1, ELP6, RORC, ETS1, IP6K2","ZFP36L2, CIITA, TRIB1, ZFP36L1, IRF1, IL10, TNFSF8, CTIF, PTPN2, TPD52L2","ZFP36L2, CIITA, TRIB1, PTGER4, ZFP36L1, IRF1, ZNF831, IL10, LPP, CCND3, CTIF, PTPN2, STAT3","ZFP36L2, TRIB1, PTGER4, ZFP36L1, IRF1, TNFSF8, LPP, IL23R","ZFP36L2, PRKCB, TRIB1, PTGER4, ZFP36L1, IRF1, IL10, ERRFI1, RORC, TPD52L2","TRIB1, ZFP36L1, IRF1, IL10, CTIF, PTPN2, STAT3, ERRFI1, TPD52L2","ZFP36L2, PRKCB, POM121C, TRIB1, PTGER4, IRF1, IL10, LPP, TBC1D1, STAT3, ERRFI1, RORC, IP6K2","ZFP36L2, IL10, TBC1D1, CTIF, STAT3","ZFP36L2, TRIB1, IRF1, IL10, CTIF, IL19, TPD52L2","ZFP36L2, PRKCB, CIITA, POM121C, PTGER4, ZFP36L1, IRF1, LPP, TBC1D1","SMARCE1, ZFP36L1, IRF1, IL10, TNFSF8, CCND3, PTPN2, STAT3, IP6K2","PRKCB, IRF1, LPP, TBC1D1, ERRFI1","SMARCE1, PRKCB, CIITA, UCKL1, PTGER4, ZFP36L1, IRF1, TBC1D1, CCND3, IP6K2","ZFP36L2, ETS1"],[0.1931073421159304,0.1282022022107985,0.07469000762605592,0.105912901105605,0.1931073421159304,0.1282022022107985,0.1931073421159304,0.07469000762605592,0.105912901105605,0.1796940880554523,0.1282022022107985,0.1221773895781192,0.1221773895781192,0.1282022022107985,0.1622979723976278,0.1978888276284256,0.105912901105605,0.105912901105605,0.1931073421159304,0.07469000762605592],[0.117452154424209,0.0748338695749088,0.105450587575489,0.162056228446047,0.061648783064736,0.0850127979217925,0.07964587290159029,0.0776594716214421,0.102814695172319,0.117098864689819,0.0861703999470308,0.0887939033979018,0.0786676456062631,0.123766660265792,0.09109724855867569,0.0722924750295902,0.0828294811184374,0.06377551507136681,0.100863302690507,0.198559857169389]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>TF<\/th>\n      <th>Overlap<\/th>\n      <th>Regulon_size<\/th>\n      <th>P_value<\/th>\n      <th>Fold_Enrichment<\/th>\n      <th>Overlap_genes<\/th>\n      <th>FDR<\/th>\n      <th>CD8 T<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Bfrtip","buttons":["copy","csv","excel","pdf","print"],"pageLength":10,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,7,8]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
-<ol start="3" style="list-style-type: decimal">
-<li>Plotting enrichment Plot</li>
-</ol>
-<pre class="r"><code># 1. Create column for -log10(FDR)
-dot_plot_data &lt;- results_sig
+</div>
+<div id="c-enrichment-dot-plot" class="section level4">
+<h4>c) Enrichment dot plot</h4>
+<pre class="r"><code>dot_plot_data    &lt;- results_sig
 dot_plot_data$TF &lt;- gsub(&quot;_\\(\\+\\)&quot;, &quot;&quot;, dot_plot_data$TF)
-
-theme_set(theme_minimal() + theme(text = element_text(family = &quot;sans&quot;))) 
 
 p &lt;- ggplot(dot_plot_data, aes(x = Fold_Enrichment, y = reorder(TF, Fold_Enrichment))) +
   geom_point(aes(color = FDR, size = Overlap)) +
@@ -1941,22 +1500,21 @@ p &lt;- ggplot(dot_plot_data, aes(x = Fold_Enrichment, y = reorder(TF, Fold_Enri
   scale_size_continuous(name = &quot;Overlap Genes&quot;) +
   labs(
     title = &quot;Regulon Enrichment Dot Plot&quot;,
-    x = &quot;Fold enrichment&quot;,
-    y = &quot;TF Regulon&quot;
+    x     = &quot;Fold enrichment&quot;,
+    y     = &quot;TF Regulon&quot;
   ) +
-  theme_bw(base_size = 14) +   # &lt;-- increases base font size
+  theme_bw(base_size = 14) +
   theme(
-    plot.title = element_text(size = 16, face = &quot;bold&quot;),
-    axis.title = element_text(size = 16),
-    axis.text = element_text(size = 16),
+    plot.title   = element_text(size = 16, face = &quot;bold&quot;),
+    axis.title   = element_text(size = 16),
+    axis.text    = element_text(size = 16),
     legend.title = element_text(size = 16),
     legend.text  = element_text(size = 16),
-    text = element_text(family = &quot;sans&quot;)
+    text         = element_text(family = &quot;sans&quot;)
   )
 
 print(p)</code></pre>
-<p><img src="figure/abstract_p1_r2b_new6.Rmd/unnamed-chunk-31-1.png" width="576" style="display: block; margin: auto;" /></p>
-<pre class="r"><code># ggsave(filename=&quot;/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250617_hg19_fdr_gc_new2/updated/cd8t/HemaCD8T_regulon_enrichment2.pdf&quot;, plot=p, width = 6, height = 6)</code></pre>
+<p><img src="figure/abstract_p1_r2b_new6.Rmd/regulon-dotplot-1.png" width="576" style="display: block; margin: auto;" /></p>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -1968,7 +1526,7 @@ Session information
 <pre class="r"><code>sessionInfo()</code></pre>
 <pre><code>R version 4.3.2 (2023-10-31)
 Platform: x86_64-conda-linux-gnu (64-bit)
-Running under: Ubuntu 22.04.2 LTS
+Running under: Red Hat Enterprise Linux 8.10 (Ootpa)
 
 Matrix products: default
 BLAS/LAPACK: /dartfs/rc/lab/S/Szhao/liyang/conda/base_clone/lib/libopenblasp-r0.3.23.so;  LAPACK version 3.11.0
@@ -1981,7 +1539,7 @@ locale:
  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
 [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
-time zone: Etc/UTC
+time zone: America/New_York
 tzcode source: system (glibc)
 
 attached base packages:
