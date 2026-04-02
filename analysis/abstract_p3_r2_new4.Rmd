@@ -1,5 +1,5 @@
 ---
-title: "Abstract p3r2 - Hickey and IBD - new3"
+title: "Application results (Part 2) - Figure 6"
 author: "LY"
 date: "2026-01-25"
 output: html_document
