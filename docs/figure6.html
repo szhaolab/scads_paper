@@ -358,7 +358,7 @@ cells</h1>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+workflowr <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -369,8 +369,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> </a>
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
+</a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -383,9 +383,9 @@ aria-hidden="true"></span> </a>
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 1
+aria-hidden="true"></span> 0
 </p>
 <p>
 <strong>Knit directory:</strong> <code>scads_paper/</code> <span
@@ -426,924 +426,17 @@ results.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongobjectspresent">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>Environment:</strong> objects present
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
 </p>
 </div>
-<div id="strongEnvironmentstrongobjectspresent"
-class="panel-collapse collapse">
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
 <div class="panel-body">
-<p>
-The global environment had objects present when the code in the R
-Markdown file was run. These objects can affect the analysis in your R
-Markdown file in unknown ways. For reproduciblity it’s best to always
-run the code in an empty environment. Use <code>wflow_publish</code> or
-<code>wflow_build</code> to ensure that the code is always run in an
-empty environment.
-</p>
-<p>
-The following objects were defined in the global environment when these
-results were created:
-</p>
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th style="text-align:left;">
-Name
-</th>
-<th style="text-align:left;">
-Class
-</th>
-<th style="text-align:left;">
-Size
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-ab
-</td>
-<td style="text-align:left;">
-list
-</td>
-<td style="text-align:left;">
-7.2 Mb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-auc
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-1.6 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-blue
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-112 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-cd8
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-298.4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-cells
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-6.8 Mb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-CT
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-120 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-d5
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-120 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-dend
-</td>
-<td style="text-align:left;">
-dendrogram
-</td>
-<td style="text-align:left;">
-12.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-dend_segments
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-100.1 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-en
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-22 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-ETS_RE
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-232 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig4_bars
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-236 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig4_dendrogram
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-2.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig4_heatmap
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-292 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig4_matrix
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-17.1 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig4_summary
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-151 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig5a_inset
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-5 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig5a_main
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-144.8 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig5b
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-161.8 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig5c
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-168.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-fig5d_tracks
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-440.1 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-g
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-2 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-green
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-112 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GREY
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-120 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-grey_cell
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-112 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-grey_nocall
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-112 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-grey_ns
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-120 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-hema
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-4.9 Mb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-het
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-11 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-het_m
-</td>
-<td style="text-align:left;">
-matrix;array
-</td>
-<td style="text-align:left;">
-4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-in_win
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-27.9 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-ins
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-92.4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-inset_panel
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-106.9 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-matrix;array
-</td>
-<td style="text-align:left;">
-449.9 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-lab
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-704 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-mean_m
-</td>
-<td style="text-align:left;">
-matrix;array
-</td>
-<td style="text-align:left;">
-4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-methods
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-648 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-MIN_SIG_CELLS
-</td>
-<td style="text-align:left;">
-numeric
-</td>
-<td style="text-align:left;">
-56 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-mono_box
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-1.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-n_dor
-</td>
-<td style="text-align:left;">
-integer
-</td>
-<td style="text-align:left;">
-56 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-orange
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-112 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-pi
-</td>
-<td style="text-align:left;">
-gg;ggplot
-</td>
-<td style="text-align:left;">
-421.4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-PINK
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-112 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-pk
-</td>
-<td style="text-align:left;">
-integer
-</td>
-<td style="text-align:left;">
-56 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-pm
-</td>
-<td style="text-align:left;">
-gg;ggplot
-</td>
-<td style="text-align:left;">
-871.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-purple
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-304 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-PURPLE
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-376 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-range_m
-</td>
-<td style="text-align:left;">
-matrix;array
-</td>
-<td style="text-align:left;">
-4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-rank_bar
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-156.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-ratio
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-9.2 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-ref
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-560 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-roc
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-1.9 Mb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-roc_auc
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-22.9 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-roc_curve
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-30.2 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-roc_draw
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-60.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-runs
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-7.6 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-s
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-15.8 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-score_panel
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-45.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-setting_row
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-39 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-sim
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-135.2 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-sim_panel
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-98.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-sm
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-2.4 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-st
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-2.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-strip_column
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-111.9 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-strip_panel
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-38 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-swarm
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-98.5 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-tg
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-6.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-theme_umap
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-5.5 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-ticks3
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-78.8 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-top_share
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-10.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-topic_cor
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-25.6 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-tr
-</td>
-<td style="text-align:left;">
-data.frame
-</td>
-<td style="text-align:left;">
-4.8 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-traits
-</td>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:left;">
-560 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-truth_panel
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-5.3 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-umap_panel
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-176.7 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-umap_score
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-51.9 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-vb
-</td>
-<td style="text-align:left;">
-data.table;data.frame
-</td>
-<td style="text-align:left;">
-21.8 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-widen
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-9.2 Kb
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WIN
-</td>
-<td style="text-align:left;">
-list
-</td>
-<td style="text-align:left;">
-480 bytes
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-with_legend
-</td>
-<td style="text-align:left;">
-function
-</td>
-<td style="text-align:left;">
-29.6 Kb
-</td>
-</tr>
-</tbody>
-</table>
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
 </div>
 </div>
 </div>
@@ -1417,15 +510,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree54b9ed348478498ffcbfd33c74e498a1c17172a4targetblank54b9ed3a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreece48019f926d4ad14e57bf527047a04d336efd72targetblankce48019a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/54b9ed348478498ffcbfd33c74e498a1c17172a4" target="_blank">54b9ed3</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/ce48019f926d4ad14e57bf527047a04d336efd72" target="_blank">ce48019</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree54b9ed348478498ffcbfd33c74e498a1c17172a4targetblank54b9ed3a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertreece48019f926d4ad14e57bf527047a04d336efd72targetblankce48019a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -1435,7 +528,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/54b9ed348478498ffcbfd33c74e498a1c17172a4" target="_blank">54b9ed3</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/ce48019f926d4ad14e57bf527047a04d336efd72" target="_blank">ce48019</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -1503,6 +596,40 @@ Message
 Rmd
 </td>
 <td>
+<a href="https://github.com/szhaolab/scads_paper/blob/ce48019f926d4ad14e57bf527047a04d336efd72/analysis/figure6.Rmd" target="_blank">ce48019</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+<td>
+Figure 6 page: drop the organoid CRISPRi panels (d-f)
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/052e0eb6ee0be4520044249f527cd781496bd111/docs/figure6.html" target="_blank">052e0eb</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+<td>
+Build site.
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
 <a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/analysis/figure6.Rmd" target="_blank">5979eb4</a>
 </td>
 <td>
@@ -1545,9 +672,8 @@ epithelium. SCADS scores rise along the differentiation trajectory from
 stem cells to mature enterocytes (panels a, b). At a fine-mapped IBD
 locus near <em>RNF186</em>, the two putative causal variants rs1317209
 and rs7553638 lie in peaks whose accessibility falls as the SCADS score
-rises (panel c). Repressing the element that contains rs7553638 by
-CRISPR interference in a colon organoid lowers <em>RNF186</em>
-expression (panels d-f).</p>
+rises (panel c). Panels d-f, the CRISPR interference experiment in a
+colon organoid, are not covered on this page.</p>
 <div id="inputs" class="section level2">
 <h2>Inputs</h2>
 <ul>
@@ -1565,10 +691,6 @@ href="https://www.ebi.ac.uk/gwas/studies/GCST004131">GCST004131</a>
 distributed with <a
 href="https://github.com/omerwe/polyfun">PolyFun</a>. S-LDSC uses the
 1000 Genomes EUR Phase 3 reference with the baseline-LD v2.2 model.</li>
-<li><strong>CRISPRi Perturb-seq:</strong> single-cell RNA-seq with guide
-capture of a human colon organoid line transduced with guides that
-target candidate IBD and colorectal cancer variant elements, and
-non-targeting control guides (this study).</li>
 </ul>
 </div>
 <div id="running-scads-and-the-variant-analyses" class="section level2">
@@ -1624,15 +746,6 @@ score, with log library size as offset, for every fine-mapped variant
 with PIP &gt; 0.3 in a peak with at least 10 reads (BH FDR over these
 variants):</p>
 <pre class="r"><code>fit &lt;- MASS::glm.nb(reads_in_peak ~ scale(score) + offset(log(library_size)))</code></pre>
-<p><strong>Organoid CRISPRi</strong> (<code>organoid_seurat.R</code>,
-<code>organoid_sceptre.R</code>, <code>06_organoid_export.R</code>).
-Colon organoids carrying dCas9-KRAB were transduced with a guide library
-against candidate IBD and colorectal cancer variant elements (two guides
-each), promoter positive controls and non-targeting controls, and
-profiled by single-cell RNA-seq with guide capture. sceptre (high MOI,
-left-sided test, cluster as a covariate) tests each element against
-every gene; the pair shown in panel d is <em>RNF186</em> and the element
-containing rs7553638.</p>
 </div>
 <div id="panels" class="section level2">
 <h2>Panels</h2>
@@ -1947,140 +1060,6 @@ kable(tests[SNP %in% peaks$snp, .(variant = SNP, PIP = round(PIP, 3), reads, `be
 </tr>
 </tbody>
 </table>
-</div>
-<div id="d.-crispri-of-the-element-containing-rs7553638"
-class="section level3">
-<h3>d. CRISPRi of the element containing rs7553638</h3>
-<p>Normalised <em>RNF186</em> expression in cells carrying a guide to
-the element (Treatment) and in the control cells (all cells without a
-guide to the element, sceptre’s control group for a high multiplicity of
-infection). The label gives the log2 fold change reported in the paper
-and the P-value bin of the sceptre discovery result for the pair.</p>
-<pre class="r"><code>d_cells  &lt;- fread(file.path(D, &quot;fig6d_cells.tsv.gz&quot;))
-d_result &lt;- fread(file.path(D, &quot;fig6d_result.tsv&quot;))
-plot_fig6d(d_cells, d_result, lfc = -0.52)</code></pre>
-<p><img src="figure/figure6.Rmd/fig6d-1.png" alt="" width="510" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig6d-1">
-Past versions of fig6d-1.png
-</button>
-</p>
-<div id="fig-fig6d-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure6.Rmd/fig6d-1.png" target="_blank">5979eb4</a>
-</td>
-<td>
-Siming Zhao
-</td>
-<td>
-2026-12-21
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code>kable(d_result[, .(response = response_id, element = grna_target, `cells with a guide (RNF186 &gt; 0)` = n_nonzero_trt,
-                   `control cells (RNF186 &gt; 0)` = n_nonzero_cntrl,
-                   P = formatC(p_value, format = &quot;g&quot;, digits = 2), control_group)],
-      caption = &quot;sceptre discovery result for RNF186 and the element containing rs7553638.&quot;)</code></pre>
-<table style="width:100%;">
-<caption>sceptre discovery result for RNF186 and the element containing
-rs7553638.</caption>
-<colgroup>
-<col width="8%" />
-<col width="11%" />
-<col width="31%" />
-<col width="26%" />
-<col width="7%" />
-<col width="13%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">response</th>
-<th align="left">element</th>
-<th align="right">cells with a guide (RNF186 &gt; 0)</th>
-<th align="right">control cells (RNF186 &gt; 0)</th>
-<th align="left">P</th>
-<th align="left">control_group</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">RNF186</td>
-<td align="left">candidate_5</td>
-<td align="right">249</td>
-<td align="right">2523</td>
-<td align="left">4.6e-08</td>
-<td align="left">complement</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div id="e-f.-organoid-cell-types-and-rnf186-expression"
-class="section level3">
-<h3>e, f. Organoid cell types and RNF186 expression</h3>
-<p>Cell types of the organoid scRNA-seq, and <em>RNF186</em> expression
-over the same UMAP. The colour bar of f runs from 1 to 100: the
-expression values are cut into 100 bins, as Seurat’s
-<code>FeaturePlot()</code> does with a 100-colour palette.</p>
-<pre class="r"><code>ef &lt;- fread(file.path(D, &quot;fig6ef_cells.tsv.gz&quot;))
-plot_fig6e(ef) | plot_fig6f(ef)</code></pre>
-<p><img src="figure/figure6.Rmd/fig6ef-1.png" alt="" width="1500" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig6ef-1">
-Past versions of fig6ef-1.png
-</button>
-</p>
-<div id="fig-fig6ef-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure6.Rmd/fig6ef-1.png" target="_blank">5979eb4</a>
-</td>
-<td>
-Siming Zhao
-</td>
-<td>
-2026-12-21
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -2108,25 +1087,24 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] viridisLite_0.4.3 knitr_1.51        data.table_1.17.8 patchwork_1.3.2  
-[5] cowplot_1.2.0     ggplot2_3.5.2     workflowr_1.7.1  
+[1] knitr_1.51        patchwork_1.3.2   ggplot2_3.5.2     data.table_1.17.8
+[5] workflowr_1.7.1  
 
 loaded via a namespace (and not attached):
- [1] sass_0.4.10        generics_0.1.4     lattice_0.21-9     stringi_1.8.7     
- [5] digest_0.6.39      magrittr_2.0.3     evaluate_1.0.5     grid_4.3.2        
- [9] RColorBrewer_1.1-3 fastmap_1.2.0      R.oo_1.27.1        Matrix_1.6-1.1    
-[13] rprojroot_2.0.4    jsonlite_2.0.0     R.utils_2.13.0     processx_3.8.5    
-[17] whisker_0.4.1      ps_1.8.1           promises_1.5.0     httr_1.4.8        
-[21] mgcv_1.9-0         scales_1.4.0       jquerylib_0.1.4    cli_3.6.5         
-[25] rlang_1.1.6        R.methodsS3_1.8.2  splines_4.3.2      withr_3.0.2       
-[29] cachem_1.1.0       yaml_2.3.12        otel_0.2.0         tools_4.3.2       
-[33] dplyr_1.1.4        httpuv_1.6.15      png_0.1-8          vctrs_0.6.5       
-[37] R6_2.6.1           lifecycle_1.0.5    git2r_0.36.2       stringr_1.6.0     
-[41] fs_1.6.6           pkgconfig_2.0.3    callr_3.7.6        pillar_1.11.1     
-[45] bslib_0.10.0       later_1.4.8        gtable_0.3.6       glue_1.8.0        
-[49] Rcpp_1.1.0         xfun_0.52          tibble_3.3.1       tidyselect_1.2.1  
-[53] rstudioapi_0.17.1  farver_2.1.2       nlme_3.1-163       htmltools_0.5.9   
-[57] rmarkdown_2.29     labeling_0.4.3     compiler_4.3.2     getPass_0.2-4     </code></pre>
+ [1] sass_0.4.10        generics_0.1.4     stringi_1.8.7      digest_0.6.39     
+ [5] magrittr_2.0.3     evaluate_1.0.5     grid_4.3.2         RColorBrewer_1.1-3
+ [9] fastmap_1.2.0      R.oo_1.27.1        rprojroot_2.0.4    jsonlite_2.0.0    
+[13] processx_3.8.5     R.utils_2.13.0     whisker_0.4.1      ps_1.8.1          
+[17] promises_1.5.0     httr_1.4.8         scales_1.4.0       jquerylib_0.1.4   
+[21] cli_3.6.5          rlang_1.1.6        R.methodsS3_1.8.2  withr_3.0.2       
+[25] cachem_1.1.0       yaml_2.3.12        otel_0.2.0         tools_4.3.2       
+[29] dplyr_1.1.4        httpuv_1.6.15      vctrs_0.6.5        R6_2.6.1          
+[33] lifecycle_1.0.5    git2r_0.36.2       stringr_1.6.0      fs_1.6.6          
+[37] pkgconfig_2.0.3    callr_3.7.6        pillar_1.11.1      bslib_0.10.0      
+[41] later_1.4.8        gtable_0.3.6       glue_1.8.0         Rcpp_1.1.0        
+[45] xfun_0.52          tibble_3.3.1       tidyselect_1.2.1   rstudioapi_0.17.1 
+[49] farver_2.1.2       htmltools_0.5.9    labeling_0.4.3     rmarkdown_2.29    
+[53] compiler_4.3.2     getPass_0.2-4     </code></pre>
 </div>
 </div>
 </div>
