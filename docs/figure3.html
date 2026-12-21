@@ -383,9 +383,9 @@ aria-hidden="true"></span> </a>
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 2
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>scads_paper/</code> <span
@@ -408,21 +408,18 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
-changes </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguncommittedchanges"
+<div id="strongRMarkdownfilestronguptodate"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown is untracked by Git. To know which version of the R
-Markdown file created these results, you’ll want to first commit it to
-the Git repo. If you’re still working on the analysis, you can ignore
-this warning. When you’re finished, you can run
-<code>wflow_publish</code> to commit the R Markdown file and build the
-HTML.</p>
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
 </div>
 </div>
 </div>
@@ -760,15 +757,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree54b9ed348478498ffcbfd33c74e498a1c17172a4targetblank54b9ed3a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/54b9ed348478498ffcbfd33c74e498a1c17172a4" target="_blank">54b9ed3</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree54b9ed348478498ffcbfd33c74e498a1c17172a4targetblank54b9ed3a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -778,7 +775,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/54b9ed348478498ffcbfd33c74e498a1c17172a4" target="_blank">54b9ed3</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -797,39 +794,6 @@ Ignored files:
     Ignored:    .claude/
     Ignored:    code/.DS_Store
 
-Untracked files:
-    Untracked:  analysis/figure2.Rmd
-    Untracked:  analysis/figure3.Rmd
-    Untracked:  analysis/figure4.Rmd
-    Untracked:  analysis/figure5.Rmd
-    Untracked:  analysis/figure6.Rmd
-    Untracked:  code/figure2/
-    Untracked:  code/figure3/
-    Untracked:  code/figure4/
-    Untracked:  code/figure5/
-    Untracked:  code/figure6/
-    Untracked:  output/figure2/
-    Untracked:  output/figure3/
-    Untracked:  output/figure4/
-    Untracked:  output/figure5/
-    Untracked:  output/figure6/
-
-Unstaged changes:
-    Modified:   README.md
-    Modified:   analysis/index.Rmd
-
-Staged changes:
-    Renamed1:   analysis/Hema_traits2.Rmd
-    Renamed2:   archive/original_submission/Hema_traits2.Rmd
-    Renamed1:   analysis/abstract_p1_r2b_new6.Rmd
-    Renamed2:   archive/original_submission/abstract_p1_r2b_new6.Rmd
-    Renamed1:   analysis/abstract_p3_r2_new4.Rmd
-    Renamed2:   archive/original_submission/abstract_p3_r2_new4.Rmd
-    Renamed1:   analysis/scads_p2a2_add.Rmd
-    Renamed2:   archive/original_submission/scads_p2a2_add.Rmd
-    Renamed1:   analysis/scads_p3_setup2_final.Rmd
-    Renamed2:   archive/original_submission/scads_p3_setup2_final.Rmd
-
 </code></pre>
 <p>
 Note that any generated files, e.g. HTML, png, CSS, etc., are not
@@ -843,10 +807,74 @@ have uncommitted changes.
 <hr>
 </div>
 <div id="versions" class="tab-pane fade">
+
 <p>
-There are no past versions. Publish this analysis with
-<code>wflow_publish()</code> to start tracking its development.
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/figure3.Rmd</code>) and HTML
+(<code>docs/figure3.html</code>) files. If you’ve configured a remote
+Git repository (see <code>?wflow_git_remote</code>), click on the
+hyperlinks in the table below to view the files as they were in that
+past version.
 </p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/analysis/figure3.Rmd" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+<td>
+Pages for the main figures of the revised paper (Figures 2-6)
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure3.html" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+<td>
+Pages for the main figures of the revised paper (Figures 2-6)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 <hr>
 </div>
 </div>
@@ -1092,6 +1120,43 @@ sim_panel(&quot;scads_score&quot;, &quot;SCADS\nscore&quot;, &quot;Cells ranked 
   sim_panel(&quot;gchromvar_z&quot;, &quot;g-chromVAR\nz score&quot;,
             expression(&quot;Cells ranked by g-chromVAR&quot; ~ italic(z) ~ &quot;score&quot;))</code></pre>
 <p><img src="figure/figure3.Rmd/panel-abc-1.png" alt="" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-panel-abc-1">
+Past versions of panel-abc-1.png
+</button>
+</p>
+<div id="fig-panel-abc-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure3.Rmd/panel-abc-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="panel-d-hematopoiesis-cell-types" class="section level2">
 <h2>Panel d: hematopoiesis cell types</h2>
@@ -1106,6 +1171,43 @@ ggplot(hema, aes(UMAP1, UMAP2, colour = cell_type)) +
   theme_minimal(base_size = 12) +
   theme(axis.text = element_blank(), legend.position = &quot;left&quot;)</code></pre>
 <p><img src="figure/figure3.Rmd/panel-d-1.png" alt="" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-panel-d-1">
+Past versions of panel-d-1.png
+</button>
+</p>
+<div id="fig-panel-d-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure3.Rmd/panel-d-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p>Monocytes are <code>11_CD14.Mono.1</code> and
 <code>12_CD14.Mono.2</code> (6,165 cells, boxed on the UMAP).</p>
 </div>
@@ -1120,6 +1222,43 @@ ranking also used for the SCADS curve in h.</p>
   rank_bar(hema, &quot;scads_z&quot;, hema$monocyte, key = c(&quot;Other&quot;, &quot;Monocyte&quot;)) +
   plot_layout(heights = c(1, 0.1))</code></pre>
 <p><img src="figure/figure3.Rmd/panel-e-1.png" alt="" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-panel-e-1">
+Past versions of panel-e-1.png
+</button>
+</p>
+<div id="fig-panel-e-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure3.Rmd/panel-e-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="panels-f-and-g-scavenge-trs-and-g-chromvar-z-score"
 class="section level2">
@@ -1130,6 +1269,43 @@ not reach; they have no TRS and are ranked lowest.</p>
   (umap_score(hema, &quot;gchromvar_z&quot;, &quot;g-chromVAR\nz score&quot;) /
      rank_bar(hema, &quot;gchromvar_z&quot;, hema$monocyte) + plot_layout(heights = c(1, 0.1)))</code></pre>
 <p><img src="figure/figure3.Rmd/panel-fg-1.png" alt="" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-panel-fg-1">
+Past versions of panel-fg-1.png
+</button>
+</p>
+<div id="fig-panel-fg-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure3.Rmd/panel-fg-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="panel-h-roc-curves-for-the-monocytes" class="section level2">
 <h2>Panel h: ROC curves for the monocytes</h2>
@@ -1155,6 +1331,43 @@ ggplot(roc_draw, aes(fpr, tpr, colour = method, linetype = method)) +
   theme(panel.border = element_rect(fill = NA), legend.position = c(0.62, 0.17),
         legend.key.width = unit(1.6, &quot;cm&quot;), legend.background = element_blank())</code></pre>
 <p><img src="figure/figure3.Rmd/panel-h-1.png" alt="" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-panel-h-1">
+Past versions of panel-h-1.png
+</button>
+</p>
+<div id="fig-panel-h-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure3.Rmd/panel-h-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>knitr::kable(data.frame(method = auc$method, AUROC = round(auc$auc, 3),
                         `monocytes among top-ranked cells` = sprintf(&quot;%.1f%%&quot;, 100 * sapply(methods, function(s)
                           top_share(hema[[s]], hema$monocyte))), check.names = FALSE),

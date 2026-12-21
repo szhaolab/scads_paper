@@ -383,9 +383,9 @@ aria-hidden="true"></span> </a>
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 2
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>scads_paper/</code> <span
@@ -408,21 +408,18 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
-changes </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguncommittedchanges"
+<div id="strongRMarkdownfilestronguptodate"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown is untracked by Git. To know which version of the R
-Markdown file created these results, you’ll want to first commit it to
-the Git repo. If you’re still working on the analysis, you can ignore
-this warning. When you’re finished, you can run
-<code>wflow_publish</code> to commit the R Markdown file and build the
-HTML.</p>
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
 </div>
 </div>
 </div>
@@ -1123,15 +1120,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree54b9ed348478498ffcbfd33c74e498a1c17172a4targetblank54b9ed3a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>
+<a href="https://github.com/szhaolab/scads_paper/tree/54b9ed348478498ffcbfd33c74e498a1c17172a4" target="_blank">54b9ed3</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree54b9ed348478498ffcbfd33c74e498a1c17172a4targetblank54b9ed3a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -1141,7 +1138,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>.
+<a href="https://github.com/szhaolab/scads_paper/tree/54b9ed348478498ffcbfd33c74e498a1c17172a4" target="_blank">54b9ed3</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -1160,39 +1157,6 @@ Ignored files:
     Ignored:    .claude/
     Ignored:    code/.DS_Store
 
-Untracked files:
-    Untracked:  analysis/figure2.Rmd
-    Untracked:  analysis/figure3.Rmd
-    Untracked:  analysis/figure4.Rmd
-    Untracked:  analysis/figure5.Rmd
-    Untracked:  analysis/figure6.Rmd
-    Untracked:  code/figure2/
-    Untracked:  code/figure3/
-    Untracked:  code/figure4/
-    Untracked:  code/figure5/
-    Untracked:  code/figure6/
-    Untracked:  output/figure2/
-    Untracked:  output/figure3/
-    Untracked:  output/figure4/
-    Untracked:  output/figure5/
-    Untracked:  output/figure6/
-
-Unstaged changes:
-    Modified:   README.md
-    Modified:   analysis/index.Rmd
-
-Staged changes:
-    Renamed1:   analysis/Hema_traits2.Rmd
-    Renamed2:   archive/original_submission/Hema_traits2.Rmd
-    Renamed1:   analysis/abstract_p1_r2b_new6.Rmd
-    Renamed2:   archive/original_submission/abstract_p1_r2b_new6.Rmd
-    Renamed1:   analysis/abstract_p3_r2_new4.Rmd
-    Renamed2:   archive/original_submission/abstract_p3_r2_new4.Rmd
-    Renamed1:   analysis/scads_p2a2_add.Rmd
-    Renamed2:   archive/original_submission/scads_p2a2_add.Rmd
-    Renamed1:   analysis/scads_p3_setup2_final.Rmd
-    Renamed2:   archive/original_submission/scads_p3_setup2_final.Rmd
-
 </code></pre>
 <p>
 Note that any generated files, e.g. HTML, png, CSS, etc., are not
@@ -1206,10 +1170,74 @@ have uncommitted changes.
 <hr>
 </div>
 <div id="versions" class="tab-pane fade">
+
 <p>
-There are no past versions. Publish this analysis with
-<code>wflow_publish()</code> to start tracking its development.
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/figure5.Rmd</code>) and HTML
+(<code>docs/figure5.html</code>) files. If you’ve configured a remote
+Git repository (see <code>?wflow_git_remote</code>), click on the
+hyperlinks in the table below to view the files as they were in that
+past version.
 </p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/analysis/figure5.Rmd" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+<td>
+Pages for the main figures of the revised paper (Figures 2-6)
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/szhaolab/scads_paper/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure5.html" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+<td>
+Pages for the main figures of the revised paper (Figures 2-6)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 <hr>
 </div>
 </div>
@@ -1473,6 +1501,43 @@ pi &lt;- fig5a_inset(cells, size = 0.5, stroke = 0.25, base = 9) +
   theme(plot.background = element_rect(colour = PINK, linewidth = 1.2, fill = &quot;white&quot;), plot.margin = margin(3, 3, 3, 3))
 pm + inset_element(pi, left = 0.47, bottom = 0.64, right = 1, top = 1, align_to = &quot;full&quot;)</code></pre>
 <p><img src="figure/figure5.Rmd/fig5a-1.png" alt="" width="1050" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig5a-1">
+Past versions of fig5a-1.png
+</button>
+</p>
+<div id="fig-fig5a-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure5.Rmd/fig5a-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="b" class="section level3">
 <h3>b</h3>
@@ -1516,6 +1581,43 @@ CM cells.</caption>
 </table>
 <pre class="r"><code>fig5b(cells, L)</code></pre>
 <p><img src="figure/figure5.Rmd/fig5b-1.png" alt="" width="900" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig5b-1">
+Past versions of fig5b-1.png
+</button>
+</p>
+<div id="fig-fig5b-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure5.Rmd/fig5b-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="c" class="section level3">
 <h3>c</h3>
@@ -1679,6 +1781,43 @@ target genes in DoRothEA in the regulon and K of all N DoRothEA genes;
 ETS-family regulons are in red.</p>
 <pre class="r"><code>fig5c(en)</code></pre>
 <p><img src="figure/figure5.Rmd/fig5c-1.png" alt="" width="900" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig5c-1">
+Past versions of fig5c-1.png
+</button>
+</p>
+<div id="fig-fig5c-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure5.Rmd/fig5c-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>ratio &lt;- function(x) { p &lt;- tstrsplit(x, &quot;/&quot;); as.numeric(p[[1]]) / as.numeric(p[[2]]) }
 kable(en[FDR &lt; 0.1][, .(Regulon = term, k, `k / n` = GeneRatio, `K / N` = BgRatio,
                         `Fold enrichment` = round(ratio(GeneRatio) / ratio(BgRatio), 1),
@@ -1797,6 +1936,43 @@ locus_plot(loc, filter_gene_name = &quot;ETS1&quot;, heights = c(3, 1.7), text_p
            yaxp = c(0, 0.4, 2), labels = &quot;index&quot;, label_x = 3, label_y = 0, cex.axis = 1, cex.lab = 1.1, cex.text = 0.9)</code></pre>
 <pre class="r"><code>grid::grid.raster(png::readPNG(file.path(d5, &quot;fig5d_pip_track.png&quot;)))</code></pre>
 <p><img src="figure/figure5.Rmd/fig5d-pip-1.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig5d-pip-1">
+Past versions of fig5d-pip-1.png
+</button>
+</p>
+<div id="fig-fig5d-pip-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure5.Rmd/fig5d-pip-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p><strong>Lower part.</strong> Accessibility at rs7933433 in the 1,685
 CD8+ CM cells, split by score into four equal-sized bins (score range in
 brackets). Each track counts the Tn5 insertions within 75 bp of each
@@ -1807,6 +1983,43 @@ insertions in the peak containing rs7933433
 Across the five bins of step 4 this peak has r = 0.89.</p>
 <pre class="r"><code>fig5d_tracks(cd8, ins, pk)</code></pre>
 <p><img src="figure/figure5.Rmd/fig5d-tracks-1.png" alt="" width="60%" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig5d-tracks-1">
+Past versions of fig5d-tracks-1.png
+</button>
+</p>
+<div id="fig-fig5d-tracks-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/szhaolab/scads_paper/blob/5979eb43fbe1bc170d748f150e14e47c1629efb1/docs/figure/figure5.Rmd/fig5d-tracks-1.png" target="_blank">5979eb4</a>
+</td>
+<td>
+Siming Zhao
+</td>
+<td>
+2026-12-21
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
