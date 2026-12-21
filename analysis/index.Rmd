@@ -16,7 +16,7 @@ The method is implemented in the R package [scads](https://github.com/szhaolab/s
 
 ## Main figures
 
-Figure 1 is a schematic overview of the method. Each page below describes the inputs, the SCADS run and the code that draws every panel of the figure; the scripts are in `code/figureN/` and the processed results the pages read are in `output/figureN/`.
+Figure 1 is a schematic overview of the method. Each page below describes the inputs, the SCADS run and the code that draws the panels of the figure (for Figure 6, panels a-c); the scripts are in `code/figureN/` and the processed results the pages read are in `output/figureN/`.
 
 * [Figure 2: SCADS in simulations](figure2.html)
 * [Figure 3: Benchmarking with the monocyte count trait](figure3.html)

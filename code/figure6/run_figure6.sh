@@ -17,6 +17,3 @@ Rscript $C/02_umap_subset.R $UMAP_XLSX $OUT/fig6_cell_scores.tsv.gz $OUT/fig6b_c
 Rscript $C/03_trajectory.R $COUNTS_HG38 $OUT/fig6b_cells.tsv.gz $OUT        # R with monocle3
 Rscript $C/04_pip_track.R $FINEMAP $OUT
 Rscript $C/05_coverage.R $COUNTS_HG19 $FRAG_DIR $CHAIN_DIR $OUT/fig6b_cells.tsv.gz $OUT/fig6_cell_scores.tsv.gz $FINEMAP $OUT
-
-# panels d-f, after organoid_seurat.R and organoid_sceptre.R (see README.md)
-# Rscript $C/06_organoid_export.R organoid/NT_comb.rds organoid/sceptre_discovery.rds $OUT

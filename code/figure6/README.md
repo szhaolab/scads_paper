@@ -12,7 +12,6 @@ tables in `output/figure6/`, which the page reads to draw the panels; `fig6_plot
 | IBD GWAS summary statistics | de Lange et al. 2017, GWAS Catalog [GCST004131](https://www.ebi.ac.uk/gwas/studies/GCST004131) |
 | S-LDSC reference files (1000 Genomes EUR Phase 3, baseline-LD v2.2, HapMap3 weights) | [Alkes Price group LDSCORE files](https://zenodo.org/records/7768714) |
 | LD for fine-mapping | UK Biobank LD matrices (b37) distributed with [PolyFun](https://github.com/omerwe/polyfun) |
-| CRISPRi Perturb-seq of a human colon organoid (panels d-f) | this study |
 
 ## Steps
 
@@ -24,11 +23,9 @@ tables in `output/figure6/`, which the page reads to draw the panels; `fig6_plot
 | 3 | `03_trajectory.R <count_matrix.rds> <fig6b_cells> <out_dir>`: Monocle 3 trajectory on the UMAP, rooted at the stem cells | `fig6a_cells.tsv.gz`, `fig6a_trajectory.tsv`, `fig6a_root.tsv` | a |
 | 4 | functionally informed fine-mapping (PolyFun + SuSiE, see below), then `04_pip_track.R <finemap_table> <out_dir>` | `fig6c_pip.tsv`, `fig6c_genes.tsv` | c (top) |
 | 5 | `05_coverage.R <count_matrix.rds> <fragments_dir> <chain_dir> <fig6b_cells> <cell_scores> <finemap_table> <out_dir>`: Tn5 insertions by score bin and the cell-level test | `fig6c_cells.tsv.gz`, `fig6c_insertions.tsv.gz`, `fig6c_peaks.tsv`, `fig6c_celltest.tsv` | c (bottom) |
-| 6 | organoid CRISPRi Perturb-seq: `organoid_seurat.R` (cells, clusters, UMAP), `organoid_sceptre.R` (guide-to-gene tests), then `06_organoid_export.R <seurat_rds> <sceptre_rds> <out_dir>` | `fig6d_cells.tsv.gz`, `fig6d_result.tsv`, `fig6ef_cells.tsv.gz` | d-f |
 
 `run_figure6.sh` runs steps 1-5 in order. Steps 1, 2, 4 and 5 ran with R 4.3.2 and scads 0.9.1, step 3 with R 4.5.1 and
-monocle3 1.4.26, step 6 with R 4.3.2, Seurat 4.3.0.1 and sceptre 0.10.3. Each step takes a few minutes, except the
-sceptre analysis (about 10 hours on 16 cores); step 5 needs about 30 GB of memory for the count matrix.
+monocle3 1.4.26. Each step takes a few minutes; step 5 needs about 30 GB of memory for the count matrix.
 
 `fig6_plot.R` holds the plot function of each panel and is sourced by the page.
 

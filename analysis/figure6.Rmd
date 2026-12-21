@@ -17,8 +17,8 @@ D <- "output/figure6"
 Figure 6 applies SCADS to inflammatory bowel disease (IBD) in single-cell chromatin accessibility (scATAC-seq) of the
 human colon epithelium. SCADS scores rise along the differentiation trajectory from stem cells to mature enterocytes
 (panels a, b). At a fine-mapped IBD locus near *RNF186*, the two putative causal variants rs1317209 and rs7553638 lie in
-peaks whose accessibility falls as the SCADS score rises (panel c). Repressing the element that contains rs7553638 by
-CRISPR interference in a colon organoid lowers *RNF186* expression (panels d-f).
+peaks whose accessibility falls as the SCADS score rises (panel c). Panels d-f, the CRISPR interference experiment in a
+colon organoid, are not covered on this page.
 
 ## Inputs
 
@@ -30,8 +30,6 @@ CRISPR interference in a colon organoid lowers *RNF186* expression (panels d-f).
   [GCST004131](https://www.ebi.ac.uk/gwas/studies/GCST004131) (25,042 cases, 34,915 controls; hg19).
 * **LD for fine-mapping:** UK Biobank LD matrices (b37) distributed with [PolyFun](https://github.com/omerwe/polyfun).
   S-LDSC uses the 1000 Genomes EUR Phase 3 reference with the baseline-LD v2.2 model.
-* **CRISPRi Perturb-seq:** single-cell RNA-seq with guide capture of a human colon organoid line transduced with guides
-  that target candidate IBD and colorectal cancer variant elements, and non-targeting control guides (this study).
 
 ## Running SCADS and the variant analyses
 
@@ -90,12 +88,6 @@ in a peak with at least 10 reads (BH FDR over these variants):
 fit <- MASS::glm.nb(reads_in_peak ~ scale(score) + offset(log(library_size)))
 ```
 
-**Organoid CRISPRi** (`organoid_seurat.R`, `organoid_sceptre.R`, `06_organoid_export.R`). Colon organoids carrying
-dCas9-KRAB were transduced with a guide library against candidate IBD and colorectal cancer variant elements (two guides
-each), promoter positive controls and non-targeting controls, and profiled by single-cell RNA-seq with guide capture.
-sceptre (high MOI, left-sided test, cluster as a covariate) tests each element against every gene; the pair shown in
-panel d is *RNF186* and the element containing rs7553638.
-
 ## Panels
 
 ### a. Cell types and the differentiation trajectory
@@ -148,33 +140,4 @@ tests <- fread(file.path(D, "fig6c_celltest.tsv"))
 kable(tests[SNP %in% peaks$snp, .(variant = SNP, PIP = round(PIP, 3), reads, `beta per SD` = round(beta, 3),
                                    z = round(z, 1), FDR = formatC(fdr, format = "g", digits = 2))],
       caption = sprintf("Cell-level test (%d variants tested).", nrow(tests)))
-```
-
-### d. CRISPRi of the element containing rs7553638
-
-Normalised *RNF186* expression in cells carrying a guide to the element (Treatment) and in the control cells (all cells
-without a guide to the element, sceptre's control group for a high multiplicity of infection). The label gives the log2 fold
-change reported in the paper and the P-value bin of the sceptre discovery result for the pair.
-
-```{r fig6d, fig.width = 3.4, fig.height = 4}
-d_cells  <- fread(file.path(D, "fig6d_cells.tsv.gz"))
-d_result <- fread(file.path(D, "fig6d_result.tsv"))
-plot_fig6d(d_cells, d_result, lfc = -0.52)
-```
-
-```{r fig6d-table}
-kable(d_result[, .(response = response_id, element = grna_target, `cells with a guide (RNF186 > 0)` = n_nonzero_trt,
-                   `control cells (RNF186 > 0)` = n_nonzero_cntrl,
-                   P = formatC(p_value, format = "g", digits = 2), control_group)],
-      caption = "sceptre discovery result for RNF186 and the element containing rs7553638.")
-```
-
-### e, f. Organoid cell types and RNF186 expression
-
-Cell types of the organoid scRNA-seq, and *RNF186* expression over the same UMAP. The colour bar of f runs from 1 to
-100: the expression values are cut into 100 bins, as Seurat's `FeaturePlot()` does with a 100-colour palette.
-
-```{r fig6ef, fig.width = 10, fig.height = 5}
-ef <- fread(file.path(D, "fig6ef_cells.tsv.gz"))
-plot_fig6e(ef) | plot_fig6f(ef)
 ```

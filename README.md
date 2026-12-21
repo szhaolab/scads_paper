@@ -8,7 +8,7 @@ SCADS R package: https://github.com/szhaolab/scads (version 0.9.1 was used for t
 
 ## Layout
 
-- `analysis/figureN.Rmd` — one page per main figure (Figures 2–6): inputs, the SCADS run and the code that draws each panel. The rendered pages are in `docs/`.
+- `analysis/figureN.Rmd` — one page per main figure (Figures 2–6): inputs, the SCADS run and the code that draws the panels (for Figure 6, panels a-c). The rendered pages are in `docs/`.
 - `code/figureN/` — the scripts behind each figure, with a `README.md` giving the order of steps.
 - `output/figureN/` — the processed results the pages read.
 - `code/` (top level) — the Snakemake pipeline for the simulations.

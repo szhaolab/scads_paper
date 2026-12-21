@@ -1,2 +1,0 @@
-response_id	grna_target	n_nonzero_trt	n_nonzero_cntrl	pass_qc	p_value	fold_change	se_fold_change	log_2_fold_change	significant	control_group
-RNF186	candidate_5	249	2523	TRUE	4.60560986909991e-08	0.726265611663769	0.0472127216641197	-0.461430824145997	TRUE	complement
