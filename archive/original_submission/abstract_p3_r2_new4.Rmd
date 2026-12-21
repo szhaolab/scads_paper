@@ -1,5 +1,5 @@
 ---
-title: "Abstract p3r2 - Hickey and IBD - new3"
+title: "Application results (Part 2) - Figure 6"
 author: "LY"
 date: "2026-01-25"
 output: html_document
@@ -13,7 +13,7 @@ library(ggplot2)
 library(corrplot)
 library(fastTopics)
 library(patchwork)
-library(BuenColors) 
+library(BuenColors)
 library(SummarizedExperiment)
 library(Seurat)
 library(Signac)
@@ -24,167 +24,55 @@ library(Gviz)
 library(viridis)
 library(locuszoomr)
 library(EnsDb.Hsapiens.v75)
+
+base_dir     <- "/dartfs/rc/lab/S/Szhao/liyang/"
+scads_dir2   <- paste0(base_dir, "SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/")
+finemap_dir2 <- paste0(scads_dir2, "polyfun_output2/finemapping/")
+hickey_dir   <- paste0(base_dir, "SCSviaTM/data/Hickey_2023/")
+code_dir     <- paste0(base_dir, "SCSviaTM/code/R/")
 ```
 
 # New run (1/23/2026)
 
-Add ASH adjusted cell score
+## SCADS results
 
-```{bash eval=F}
-# ns = 1000 (check run with newest corrected baseline)
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/
-
-cp /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new/fasTopics_fit.rds . 
-
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/run_snakefile2.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/snakefile_20250810.smk /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/config7_hg19_r2_k15_gc_new6.yaml /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/workflow2/cluster_config.json 10 60 /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/
+```{r load-results}
+res <- readRDS(paste0(scads_dir2, "scads_15Topics_results.rds"))
+cs_res <- readRDS(paste0(scads_dir2, "cs_res.rds"))
 ```
 
-### scads results
+### Cell score distribution
 
-```{r}
-# load results
-res <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/scads_15Topics_results.rds")
-```
-
-Check the L after running fastTopics
-
-```{r echo=FALSE,fig.width=10, fig.height=6}
-library(ggplot2)
-Lmat <- res$out1$fastTopics_fit$L
-plots <- lapply(seq_len(ncol(Lmat)), function(i){
-  ggplot(data.frame(x=Lmat[,i]), aes(x)) +
-    geom_histogram(bins=100, fill="grey80", color="black") +
-    labs(title = paste0("Topic ", i)) +
-    theme_minimal()
-})
-
-# this will automatically wrap into rows of 3
-wrap_plots(plots, ncol = 5)
-```
-
-Check the F after running fastTopics
-
-```{r echo=FALSE,fig.width=10, fig.height=6}
-# check the F after running fastTopics
-Fmat <- res$out1$Fmat
-plots <- lapply(seq_len(ncol(Fmat)), function(i){
-  ggplot(data.frame(x=Fmat[,i]), aes(x)) +
-    geom_histogram(bins=100, fill="grey80", color="black") +
-    labs(title = paste0("Topic ", i)) +
-    theme_minimal()
-})
-
-# this will automatically wrap into rows of 3
-wrap_plots(plots, ncol = 5)
-```
-
-#### 1. Check topic cutoffs for binarization of peaks 
-
-Heatmap of a sample of 100K peaks
-
-```{r echo=FALSE}
-Pmat_bin <- as.matrix((res$out1$Pmat > 0.5) + 0)
-colnames(Pmat_bin) <- colnames(Fmat)
-
-# Generate a heatmap with the binary matrix
-# heatmap(Pmat_bin, 
-#         Rowv = NA, 
-#         col = colorRampPalette(c("blue", "red"))(2), 
-#         scale = "none")
-# take first 100K peaks only
-mini <- Pmat_bin[1:100000, , drop=FALSE]
-
-heatmap(
-  mini,
-  Rowv  = NA,
-  Colv  = NA,
-  col   = c("blue","red"),
-  scale = "none",
-  margins = c(3,3)
-)
-```
-
-#### 2. Visualize topics on structure plot
-
-```{r echo=FALSE}
-library(fastTopics)
-structure_plot(res$out1$fastTopics_fit)
-```
-
-### Checking LDSC 
-
-#### 3. Examine LDSC enrichment results 
-
-Number of open peaks per topic (p_jk > 0.5)
-
-```{r echo=FALSE}
-Pmat_bin <- as.matrix((res$out1$Pmat > 0.5) + 0)
-colnames(Pmat_bin) <- colnames(res$out1$Fmat)
-print(colSums(Pmat_bin))
-```
-
-LDSC enrichment results
-
-```{r echo=FALSE}
-ldsc_res <- res$cs_res$ldsc_res_table
-datatable(ldsc_res, options = list(pageLength = 15)) 
-```
-
-
-### Examine cell score 
-
-```{r echo=FALSE}
-cs <- res$cs_res$cs
-hist(cs, breaks=100)
-```
-
-```{r}
-setwd("/dartfs/rc/lab/S/Szhao/liyang/scads")
-devtools::load_all()
-
-cs_res <- get_cs(topic_res = res$out1,
-                 ldsc_res_dir = "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/",
-                 trait = "IBD", 
-                 nTopics = 15)
-```
-
-### Examine cell score 
-
-```{r echo=FALSE}
+```{r cell-score-hist2, echo=FALSE}
 cs <- cs_res$cs
-hist(cs, breaks=100)
+hist(cs, breaks = 100)
 ```
 
-### Plotting cells on UMAP
+## UMAP plots
 
-Use 41586_2023_5915_MOESM15_ESM.xlsx (see tab: 4D - Colon Epi UMAP). These UMAP positions are based on scRNA-seq data 
+Use `41586_2023_5915_MOESM15_ESM.xlsx` (tab: 4D - Colon Epi UMAP). UMAP positions are based on
+scRNA-seq data.
 
-```{r}
-Hickey_file <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/data/Hickey_2023/41586_2023_5915_MOESM15_ESM_UMAP.xlsx"
+```{r umap-data-load}
+Hickey_file <- paste0(hickey_dir, "41586_2023_5915_MOESM15_ESM_UMAP.xlsx")
 excel_sheets(Hickey_file)
 
-umap_df <- read_excel(
-  path  = Hickey_file,
-  sheet = "4D - Colon Epi UMAP"
-)
+umap_df <- read_excel(path = Hickey_file, sheet = "4D - Colon Epi UMAP")
 dim(umap_df)
 colnames(umap_df) <- c("Cell_ID", "UMAP_1", "UMAP_2", "CellType")
 
-Lmat <- res$out1$Lmat
+Lmat    <- res$out1$Lmat
 Cell_ID <- sub("#", "_", rownames(Lmat))
-cs_df <- data.frame(cbind(Cell_ID, cs))
+cs_df   <- data.frame(cbind(Cell_ID, cs))
 
-merged_df <- merge(umap_df, cs_df, by = "Cell_ID")
-# saveRDS(merged_df, "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/merged_df.rds")
-```
-
-```{r}
-# merged_df <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/merged_df.rds")
+merged_df            <- merge(umap_df, cs_df, by = "Cell_ID")
+merged_df$Cell_Score <- as.numeric(merged_df$cs)
 table(merged_df$CellType)
 ```
 
-```{r fig.width=8, fig.height=5}
+### Cell type UMAP
+
+```{r umap-celltype, fig.width=8, fig.height=5}
 label_positions <- merged_df %>%
   dplyr::group_by(CellType) %>%
   dplyr::summarise(
@@ -193,475 +81,138 @@ label_positions <- merged_df %>%
     .groups = "drop"
   )
 
-  cat("Plotting UMAP...\n")
-  p1 <- ggplot(merged_df, aes(x = UMAP_1, y = UMAP_2, color = CellType)) +
-    geom_point(alpha = 0.7, size = 0.5) + 
-    geom_text(
-    data = label_positions,
-    aes(label = CellType),
-    color = "black",
-    size = 3.5,     # adjust text size
-    fontface = "bold",
-    font = "sans",
+p1 <- ggplot(merged_df, aes(x = UMAP_1, y = UMAP_2, color = CellType)) +
+  geom_point(alpha = 0.7, size = 0.5) +
+  geom_text(
+    data          = label_positions,
+    aes(label     = CellType),
+    color         = "black",
+    size          = 3.5,
+    fontface      = "bold",
+    font          = "sans",
     check_overlap = TRUE
   ) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
-    # scale_color_gradientn(
-    #   colours = purple_ramp,
-    #   values  = scales::rescale(c(0, 0.25, 0.5, 0.75, 1)) # optional if you want equal spacing
-    # ) +
-    labs(title = "UMAP of scATAC-seq Data (Colored by cell type)",
-         x = "UMAP1", y = "UMAP2", color = "Cell type") +
-    theme_minimal() +
+  labs(
+    title = "UMAP of scATAC-seq Data (Colored by cell type)",
+    x = "UMAP1", y = "UMAP2", color = "Cell type"
+  ) +
+  theme_minimal() +
   theme(
-    legend.text = element_text(size = 12),
-    legend.title = element_text(size = 12),
+    legend.text     = element_text(size = 12),
+    legend.title    = element_text(size = 12),
     legend.key.size = unit(0.4, "cm")
   ) +
   guides(color = guide_legend(override.aes = list(size = 4)))
-  
-print(p1)
 
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_IBD_umap_cell_types2.pdf", plot=p1, width = 8, height = 5)
+print(p1)
 ```
 
-Adjust to color cell score by actual quantiles 
+### Cell score UMAP — FDR < 0.05 (grey background)
 
-```{r}
-# Compute quantiles (you can use summary() too)
-merged_df$Cell_Score <- as.numeric(merged_df$cs)
-q <- quantile(as.numeric(merged_df$Cell_Score), probs = c(0, 0.25, 0.5, 0.75, 1))
+```{r umap-cs-fdr-grey}
+res$cs_res$fdr_cell <- p.adjust(res$cs_res$p_cell, method = "BH")
+merged_df$fdr_cell  <- res$cs_res$fdr_cell
+merged_df$z_cell    <- res$cs_res$z_cell
+merged_df$sig_cs    <- ifelse(merged_df$fdr_cell < 0.05, merged_df$Cell_Score, NA)
 
-# Define your ramp
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
+q           <- quantile(merged_df$Cell_Score, probs = c(0, 0.25, 0.5, 0.75, 1))
 
-# Plot
-p1 <- ggplot(merged_df, aes(x = UMAP_1, y = UMAP_2, color = Cell_Score)) +
-  geom_point(alpha = 0.7, size = 0.5) + 
+p1 <- ggplot(merged_df, aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
+  geom_point(alpha = 0.7, size = 0.5) +
   geom_text(
-    data = label_positions,
-    aes(label = CellType),
-    color = "black",
-    size = 2.5,     # adjust text size
-    fontface = "bold",
+    data          = label_positions,
+    aes(label     = CellType),
+    color         = "black",
+    size          = 2.5,
+    fontface      = "bold",
     check_overlap = TRUE
   ) +
   scale_color_gradientn(
-    colours = purple_ramp,
-    values  = scales::rescale(q),  # Map to [0, 1]
-    limits  = c(q[1], q[5]),       # Optional: clamp at min/max
-    oob     = scales::squish       # Prevent values outside range from breaking scale
+    colours  = purple_ramp,
+    values   = scales::rescale(q),
+    limits   = c(q[1], q[5]),
+    na.value = "darkgray",
+    name     = "SCADS cell score",
+    oob      = scales::squish
   ) +
   labs(
-    title = "UMAP of scATAC-seq Data (Colored by Cell Score)",
-    x = "UMAP1", y = "UMAP2", color = "scads cell score"
+    title = "UMAP of scATAC-seq Data (Colored by cell score)",
+    x = "UMAP1", y = "UMAP2"
   ) +
   theme_minimal()
 
 print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_IBD_umap_purple.pdf", plot=p1, width = 6, height = 4)
-```
-```{r}
-
-# Create a new column that is NA for insignificant cells
-res$cs_res$fdr_cell <- p.adjust(res$cs_res$p_cell, method = "BH")
-merged_df$fdr_cell <- res$cs_res$fdr_cell
-merged_df$z_cell <- res$cs_res$z_cell
-merged_df$sig_cs <- ifelse(merged_df$fdr_cell < 0.05, merged_df$Cell_Score, NA)
-# saveRDS(merged_df, "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/merged_df.rds")
-
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-GREY_COLOR <- "darkgray"
-q <- quantile(as.numeric(merged_df$Cell_Score), probs = c(0, 0.25, 0.5, 0.75, 1))
-
-  cat("Plotting UMAP...\n")
-  p1 <- ggplot(merged_df, aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
-    geom_point(alpha = 0.7, size = 0.5) +
-    geom_text(
-    data = label_positions,
-    aes(label = CellType),
-    color = "black",
-    size = 2.5,     # adjust text size
-    fontface = "bold",
-    check_overlap = TRUE
-  ) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
-    # scale_color_gradientn(
-    #   colours = purple_ramp,
-    #   limits  = c(0, max(merged_df$Cell_Score)), # Ensure the gradient starts at 0
-    #   na.value = GREY_COLOR,           # Maps all NA values to grey
-    #   name = "SCADS cell score"
-    # ) +
-    scale_color_gradientn(
-    colours = purple_ramp,
-    values  = scales::rescale(q),  # Map to [0, 1]
-    limits  = c(q[1], q[5]),       # Optional: clamp at min/max
-    na.value = GREY_COLOR, 
-    name = "SCADS cell score",
-    oob     = scales::squish       # Prevent values outside range from breaking scale
-  ) +
-    labs(title = "UMAP of scATAC-seq Data (Colored by cell score)",
-         x = "UMAP1", y = "UMAP2", color = "SCADS cell score") +
-    theme_minimal()
-  
-print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_IBD_umap_purple_fdr.pdf", plot=p1, width = 6, height = 4)
-
 ```
 
-```{r}
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-GREY_COLOR <- "pink"
-q <- quantile(as.numeric(merged_df$Cell_Score), probs = c(0, 0.25, 0.5, 0.75, 1))
+## Finemapping
 
-  cat("Plotting UMAP...\n")
-  p1 <- ggplot(merged_df, aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
-    geom_point(alpha = 0.7, size = 0.5) +
-    geom_text(
-    data = label_positions,
-    aes(label = CellType),
-    color = "black",
-    size = 2.5,     # adjust text size
-    fontface = "bold",
-    check_overlap = TRUE
-  ) +
-    # scale_color_gradient(low = "blue", high = "red") +  # Customize color gradient
-    # scale_color_gradientn(
-    #   colours = purple_ramp,
-    #   limits  = c(0, max(merged_df$Cell_Score)), # Ensure the gradient starts at 0
-    #   na.value = GREY_COLOR,           # Maps all NA values to grey
-    #   name = "SCADS cell score"
-    # ) +
-    scale_color_gradientn(
-    colours = purple_ramp,
-    values  = scales::rescale(q),  # Map to [0, 1]
-    limits  = c(q[1], q[5]),       # Optional: clamp at min/max
-    na.value = GREY_COLOR, 
-    name = "SCADS cell score",
-    oob     = scales::squish       # Prevent values outside range from breaking scale
-  ) +
-    labs(title = "UMAP of scATAC-seq Data (Colored by cell score)",
-         x = "UMAP1", y = "UMAP2", color = "SCADS cell score") +
-    theme_minimal()
-  
-print(p1)
+### Significant topic annotations only
+
+Finemapping results (L = 5):
+
+```{r finemapping-results2}
+polyfun_res <- fread(paste0(scads_dir2, "polyfun_output2/finemapping/processed/IBD_finemapped_susie_L1.txt.gz"))
+loci        <- polyfun_res[which(as.numeric(polyfun_res$PIP) > 0.3), ]
+datatable(loci)
 ```
 
+## Colon epithelial subset and IBD
 
-
-### Analysis of topics in Colon epithelial cells 
-
-```{r}
-Lmat <- data.frame(res$out1$Lmat)
-Lmat$Cell_ID <- Cell_ID
-merged_df_L <- merge(merged_df, Lmat, by=c("Cell_ID"))
-```
-
-
-```{r}
-# Fast correlation analysis instead of full visualization
-analyze_topic_disease_correlation <- function(cell_data,
-                                            disease_score_col = "Cell_Score",
-                                            topic_cols = NULL) {
-  
-  if (is.null(topic_cols)) {
-    topic_cols <- grep("^k[0-9]+$", colnames(cell_data), value = TRUE)
-  }
-  
-  cat("Computing topic-disease correlations...\n")
-  
-  correlations <- sapply(topic_cols, function(topic) {
-    cor(cell_data[[disease_score_col]], cell_data[[topic]], use = "complete.obs")
-  })
-  
-  # Create results dataframe
-  cor_results <- data.frame(
-    Topic = gsub("^k", "Topic ", names(correlations)),
-    Correlation = as.numeric(correlations),
-    AbsCorrelation = abs(as.numeric(correlations)),
-    stringsAsFactors = FALSE
-  ) %>%
-    dplyr::arrange(desc(AbsCorrelation))
-  
-  # Plot correlation results
-  p <- ggplot(cor_results, aes(x = reorder(Topic, Correlation), y = Correlation)) +
-    geom_col(aes(fill = Correlation > 0), alpha = 0.8) +
-    coord_flip() +
-    scale_fill_manual(values = c("TRUE" = "red", "FALSE" = "blue"),
-                     name = "Correlation", labels = c("Negative", "Positive")) +
-    theme_minimal() +
-    labs(
-      title = "Topic Correlation with Disease Score",
-      x = "Topic",
-      y = "Correlation Coefficient",
-      subtitle = paste("Based on", nrow(cell_data), "cells")
-    ) +
-    geom_hline(yintercept = 0, linetype = "dashed")
-  
-  return(list(correlations = cor_results, plot = p))
-}
-
-cor_results <- analyze_topic_disease_correlation(
-  cell_data = merged_df_L,
-  disease_score_col = "Cell_Score"
-)
-
-print(cor_results$plot)  # Shows which topics correlate with disease
-# head(cor_results$correlations, 10)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_IBD_corr_plot.pdf", plot=cor_results$plot, width = 6, height = 4)
-```
-
-### Finemapping 
-
-```{bash eval=F}
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/bed_dir
-
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/
-cp ../k*_output/k*_annotations.bed bed_dir/
-
-for bed_file in bed_dir/*_annotations.bed; do
-  # Remove the "chr" prefix and ensure tab-delimited columns
-  awk 'BEGIN {OFS="\t"} {gsub(/^chr/, "", $1); print $0}' "$bed_file" > "${bed_file%.bed}_modified.bed"
-  
-  # Rename the modified file back to the original file name
-  mv "${bed_file%.bed}_modified.bed" "$bed_file"
-done
-```
-
-```{bash eval=F}
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/
-
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/finemapping/submit_smk.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/finemapping/snake-ldsc-ly-7-ibd2.smk
-```
-
-Look into finemapping results (L = 5)
-
-```{r}
-polyfun_res <- fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/finemapping/processed/IBD_finemapped_susie_L1.txt.gz")
-L13 <- polyfun_res[polyfun_res$LOCUS=="13",]
-
-# write.csv(L13, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/Locus13.csv")
-
-loci <- polyfun_res[which(as.numeric(polyfun_res$PIP)>0.3),]
-datatable(loci) # 160  15
-```
-
-
-#### Finemapping with significant annotations 
-
-```{r}
-res$cs_res$ldsc_res_table[res$cs_res$ldsc_res_table$Enrichment_p<0.05,]
-```
-
-```{bash eval=F}
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output2/
-mkdir /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output2/bed_dir
-
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output2/
-for i in 1 2 4 6 7 9 10 12 13 14; do
-    cp "../k${i}_output/k${i}_annotations.bed" bed_dir/
-done
-
-for bed_file in bed_dir/*_annotations.bed; do
-  # Remove the "chr" prefix and ensure tab-delimited columns
-  awk 'BEGIN {OFS="\t"} {gsub(/^chr/, "", $1); print $0}' "$bed_file" > "${bed_file%.bed}_modified.bed"
-  
-  # Rename the modified file back to the original file name
-  mv "${bed_file%.bed}_modified.bed" "$bed_file"
-done
-```
-
-```{bash eval=F}
-cd /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output2/
-
-sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/finemapping/submit_smk.sbatch /dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/finemapping/snake-ldsc-ly-7-ibd2_copy.smk
-```
-
-Look into finemapping results (L = 5)
-
-```{r}
-polyfun_res <- fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output2/finemapping/processed/IBD_finemapped_susie_L1.txt.gz")
-# L13 <- polyfun_res[polyfun_res$LOCUS=="13",]
-
-# write.csv(L13, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new/polyfun_output4/Locus13.csv")
-
-# L13_res2 <- fread("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new/polyfun_output4/finemapping/IBD_13_susie_L1_finemapping_polyfun.txt.gz")
-
-loci <- polyfun_res[which(as.numeric(polyfun_res$PIP)>0.3),]
-datatable(loci) # 160  15
-```
-
-
-
-### Colon epithelial subset and IBD 
-
-Get count matrix and umap data frame
-
-```{r}
-count_matrix <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/scATAC_Hickey_colon_epi_44K_counts_matrix.rds")
-dim(count_matrix) # 499517  44580
+```{r count-matrix-load}
+count_matrix <- readRDS(paste0(scads_dir2, "scATAC_Hickey_colon_epi_44K_counts_matrix.rds"))
+dim(count_matrix)  # 499517 x 44580
 rownames(count_matrix) <- gsub("[:\\-]", "_", rownames(count_matrix))
-
-# merged_df <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/merged_df.rds")
-dim(merged_df) # 44580     9
+dim(merged_df)     # 44580 x 9
 ```
 
-
-### Bin the whole subset of colon epithelial cells 
-
-```{r}
+```{r subset-bin-fn}
+# Bin all cells in the subset (no per-cell-type grouping)
 subset_and_bin2 <- function(df,
-                           cell_types = NULL,
-                           umap_xlim  = NULL,
-                           umap_ylim  = NULL,
-                           n_bins     = 5) {
-  
+                            cell_types = NULL,
+                            umap_xlim  = NULL,
+                            umap_ylim  = NULL,
+                            n_bins     = 5) {
   out <- df %>%
-    {if(!"Cell_ID" %in% colnames(.)) tibble::rownames_to_column(., "Cell_ID") else .} %>%
+    {if (!"Cell_ID" %in% colnames(.)) tibble::rownames_to_column(., "Cell_ID") else .} %>%
     mutate(cs = as.numeric(Cell_Score))
-  
-  # 1) filter on cell types if requested
-  if (!is.null(cell_types)) {
-    out <- out %>% dplyr::filter(CellType %in% cell_types)
-  }
-  
-  # 2) filter on UMAP region
-  if (!is.null(umap_xlim)) {
-    out <- out %>% dplyr::filter(UMAP1 >= umap_xlim[1], UMAP1 <= umap_xlim[2])
-  }
-  if (!is.null(umap_ylim)) {
-    out <- out %>% dplyr::filter(UMAP2 >= umap_ylim[1], UMAP2 <= umap_ylim[2])
-  }
-  
-  # 3) bin across the entire selected cluster (NO group_by)
-  out <- out %>%
-    mutate(cs_bin = ntile(cs, n_bins))
-  
-  return(out)
+
+  if (!is.null(cell_types)) out <- out %>% dplyr::filter(CellType %in% cell_types)
+  if (!is.null(umap_xlim))  out <- out %>% dplyr::filter(UMAP1 >= umap_xlim[1], UMAP1 <= umap_xlim[2])
+  if (!is.null(umap_ylim))  out <- out %>% dplyr::filter(UMAP2 >= umap_ylim[1], UMAP2 <= umap_ylim[2])
+
+  out %>% mutate(cs_bin = ntile(cs, n_bins))
 }
 ```
 
-1) Examine cell subset
-
-```{r}
+```{r colon-subset}
 merged_df$UMAP1 <- merged_df$UMAP_1
 merged_df$UMAP2 <- merged_df$UMAP_2
-merged_df$Cell_Score <- as.numeric(merged_df$cs)
-Hickey_subset2 <- subset_and_bin2(merged_df,
-                       cell_types = c("Best4+ Enterocytes","CyclingTA 1", "CyclingTA 2", "Enterocytes", "Immature Enterocytes","Stem", "TA1", "TA2"),
-                       umap_xlim  = c(-5,8),
-                       umap_ylim  = c(-8,11),
-                       n_bins     = 5)
-# 37,184 cells 
-# save(count_matrix, Hickey_subset2, file="")
-# saveRDS(Hickey_subset2, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new/Hickey_subset2_colonepi_IBD_metadata.rds")
+
+Hickey_subset2 <- subset_and_bin2(
+  merged_df,
+  cell_types = c("Best4+ Enterocytes", "CyclingTA 1", "CyclingTA 2", "Enterocytes",
+                 "Immature Enterocytes", "Stem", "TA1", "TA2"),
+  umap_xlim  = c(-5, 8),
+  umap_ylim  = c(-8, 11),
+  n_bins     = 5
+)
+# 37,184 cells
 ```
 
-```{r fig.height=4, fig.width=5}
-q <- quantile(Hickey_subset2$Cell_Score, probs = c(0, 0.25, 0.5, 0.75, 1))
-
-# Define your ramp
+```{r umap-subset-cs, fig.height=4, fig.width=5}
+q           <- quantile(Hickey_subset2$Cell_Score, probs = c(0, 0.25, 0.5, 0.75, 1))
 purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-GREY_COLOR <- "darkgrey"
 
-# Plot
-p1 <- Hickey_subset2 %>% ggplot(aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
+p1 <- Hickey_subset2 %>%
+  ggplot(aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
   geom_point(alpha = 0.7, size = 0.6) +
   scale_color_gradientn(
-    colours = purple_ramp,
-    values  = scales::rescale(q),  # Map to [0, 1]
-    limits  = c(q[1], q[5]),       # Optional: clamp at min/max
-    na.value = GREY_COLOR, 
-    oob     = scales::squish       # Prevent values outside range from breaking scale
-  ) +
-  labs(
-    title = "UMAP of scATAC-seq Data (Colored by Cell Score)",
-    x = "UMAP1", y = "UMAP2", color = "SCADS cell score"
-  ) +
-  theme_minimal()
-
-print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_subset_IBD_umap_purple_fdr.pdf", plot=p1, height = 4, width = 5)
-```
-
-### Colon epithelial subset and IBD (Restrict to cells with sig_cs)
-
-1) Examine cell subset
-
-```{r}
-source("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/code/R/analysis_func.R")
-Hickey_subset2_sigcs <- Hickey_subset2[which(!is.na(Hickey_subset2$sig_cs)),] # 35,674  cells
-# save(count_matrix, Hickey_subset2, file="")
-# saveRDS(Hickey_subset2_sigcs, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new/Hickey_subset2_sigcs_colonepi_IBD_metadata.rds")
-```
-
-```{r}
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-Hickey_subset2_sigcs %>% ggplot(aes(x = UMAP_1, y = UMAP_2, color = Cell_Score)) +
-      geom_point(alpha = 0.8, size = 0.6) +
-      scale_color_gradientn(
-        colours = purple_ramp,
-        name    = "cell score\n(cs)"
-      ) +
-      labs(
-        title = paste0("UMAP: ", "NK cells (Hickey) "),
-        x     = "UMAP1", y = "UMAP2"
-      ) +
-      theme_minimal(base_size = 14) +
-      theme(
-        plot.title      = element_text(hjust = 0.5),
-        axis.title      = element_text(size = 12),
-        axis.text       = element_text(color = "black"),  # ← show numbers
-        axis.ticks       = element_line(color = "black")  # ← show tick‐marks
-      )
-```
-
-```{r fig.height=4, fig.width=5}
-q <- quantile(as.numeric(Hickey_subset2_sigcs$Cell_Score), probs = c(0, 0.25, 0.5, 0.75, 1))
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-# ramp <- c( "#0571b0", "#92c5de", "#DCD0FF", "#f4a582","#ca0020")
-
-# Plot
-p1 <- Hickey_subset2_sigcs %>% ggplot(aes(x = UMAP_1, y = UMAP_2, color = Cell_Score)) +
-  geom_point(alpha = 0.7, size = 0.5) +
-  scale_color_gradientn(
-    colours = purple_ramp,
-    values  = scales::rescale(q),  # Map to [0, 1]
-    limits  = c(q[1], q[5]),       # Optional: clamp at min/max
-    oob     = scales::squish       # Prevent values outside range from breaking scale
-  ) +
-  labs(
-    title = "UMAP of scATAC-seq Data (Colored by Cell Score)",
-    x = "UMAP1", y = "UMAP2", color = "scads cell score"
-  ) +
-  theme_minimal()
-
-print(p1)
-
-# ggsave(filename="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_subset_IBD_umap_purple_sigcs.pdf", plot=p1, height = 4, width = 5)
-```
-
-```{r fig.height=4, fig.width=5}
-q <- quantile(Hickey_subset2_sigcs$Cell_Score, probs = c(0, 0.25, 0.5, 0.75, 1))
-
-# Define your ramp
-purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
-GREY_COLOR <- "darkgrey"
-
-# Plot
-p1 <- Hickey_subset2_sigcs %>% ggplot(aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
-  geom_point(alpha = 0.7, size = 0.6) +
-  scale_color_gradientn(
-    colours = purple_ramp,
-    values  = scales::rescale(q),  # Map to [0, 1]
-    limits  = c(q[1], q[5]),       # Optional: clamp at min/max
-    na.value = GREY_COLOR, 
-    oob     = scales::squish       # Prevent values outside range from breaking scale
+    colours  = purple_ramp,
+    values   = scales::rescale(q),
+    limits   = c(q[1], q[5]),
+    na.value = "darkgrey",
+    oob      = scales::squish
   ) +
   labs(
     title = "UMAP of scATAC-seq Data (Colored by Cell Score)",
@@ -672,50 +223,62 @@ p1 <- Hickey_subset2_sigcs %>% ggplot(aes(x = UMAP_1, y = UMAP_2, color = sig_cs
 print(p1)
 ```
 
-```{r}
+## Colon epithelial subset — restrict to cells with sig_cs
+
+```{r sigcs-subset}
+source(paste0(code_dir, "analysis_func.R"))
+Hickey_subset2_sigcs <- Hickey_subset2[which(!is.na(Hickey_subset2$sig_cs)), ]
+# 35,674 cells
+```
+
+```{r umap-sigcs3, fig.height=4, fig.width=5}
+q           <- quantile(Hickey_subset2_sigcs$Cell_Score, probs = c(0, 0.25, 0.5, 0.75, 1))
+purple_ramp <- c("white", "#DCD0FF", "#A884FF", "#6A45B1", "#421766")
+
+p1 <- Hickey_subset2_sigcs %>%
+  ggplot(aes(x = UMAP_1, y = UMAP_2, color = sig_cs)) +
+  geom_point(alpha = 0.7, size = 0.6) +
+  scale_color_gradientn(
+    colours  = purple_ramp,
+    values   = scales::rescale(q),
+    limits   = c(q[1], q[5]),
+    na.value = "darkgrey",
+    oob      = scales::squish
+  ) +
+  labs(
+    title = "UMAP of scATAC-seq Data (Colored by Cell Score)",
+    x = "UMAP1", y = "UMAP2", color = "SCADS cell score"
+  ) +
+  theme_minimal()
+
+print(p1)
+```
+
+```{r bin-summary}
 bin_summary <- Hickey_subset2_sigcs %>%
-  # 1. Group the data by the bin category
   group_by(cs_bin) %>%
-  
-  # 2. Calculate the min and max for the Cell_Score column in each group
   summarise(
-    Min_CS = min(Cell_Score, na.rm = TRUE),
-    Max_CS = max(Cell_Score, na.rm = TRUE),
+    Min_CS  = min(Cell_Score, na.rm = TRUE),
+    Max_CS  = max(Cell_Score, na.rm = TRUE),
     Mean_CS = mean(Cell_Score, na.rm = TRUE),
-    .groups = 'drop' # Recommended for clean output
+    .groups = "drop"
   )
-
 print(bin_summary)
 ```
 
-### Obtain correlation of CS and chromatin accessibility (Subset to cells with sig_cs)
+## CS vs. chromatin accessibility
 
-#### Normalize reads by cells in cell score bin 
+Normalize reads by cells in each cell score bin.
 
-```{r}
-# ——————————————————————————
-# 0) assume these exist:
-#    count_matrix  # peak×cell dgCMatrix (Hema_mat)
-#    loci          # data.frame with CHR, BP, SNP
-#    cell_subset   # tibble with rownames=Cell_ID,
-#                  #   TotalReads, cs, (and later cs_bin_all)
-#
-
-# count_matrix <- count_matrix 
-cell_subset  <- Hickey_subset2_sigcs  # does not include TotalReads 
+```{r accessibility-setup}
+cell_subset         <- Hickey_subset2_sigcs
 cell_subset$Cell_ID <- gsub("_", "#", Hickey_subset2_sigcs$Cell_ID)
 
-# cell_subset  <- Hickey_subset2  # does not include TotalReads 
-# cell_subset$Cell_ID <- gsub("_", "#", Hickey_subset2$Cell_ID)
-
-# loci <- polyfun_res[polyfun_res$SNP %in% c("rs7553638","rs1317209"),]
-
-# ——————————————————————————
-# 1) build your GRanges for SNPs & peaks 
+# 1. Build GRanges for SNPs and peaks
 snp_gr <- loci %>%
- dplyr::select(CHR,BP,SNP) %>%
-  mutate(CHR = paste0("chr",CHR)) %>%
-  makeGRangesFromDataFrame(., 
+  dplyr::select(CHR, BP, SNP) %>%
+  mutate(CHR = paste0("chr", CHR)) %>%
+  makeGRangesFromDataFrame(
     seqnames.field     = "CHR",
     start.field        = "BP",
     end.field          = "BP",
@@ -723,299 +286,210 @@ snp_gr <- loci %>%
   )
 
 peak_df <- tibble(raw = rownames(count_matrix)) %>%
-  separate(raw, into = c("CHR","start","end"), sep="[:_\\-]", convert=TRUE)
+  separate(raw, into = c("CHR", "start", "end"), sep = "[:_\\-]", convert = TRUE)
 
-peak_gr <- makeGRangesFromDataFrame(peak_df,
-    seqnames.field     = "CHR",
-    start.field        = "start",
-    end.field          = "end",
-    keep.extra.columns = TRUE
+peak_gr <- makeGRangesFromDataFrame(
+  peak_df,
+  seqnames.field     = "CHR",
+  start.field        = "start",
+  end.field          = "end",
+  keep.extra.columns = TRUE
 )
 
-# ——————————————————————————
-# 2) find overlaps & pull out only those peaks with a snp
+# 2. Find overlapping SNPs and peaks
 hits <- findOverlaps(snp_gr, peak_gr)
 matched <- tibble(
   SNP      = snp_gr$SNP[queryHits(hits)],
   Peak_raw = rownames(count_matrix)[subjectHits(hits)]
 )
 
-# ————————————————
-# 3) pull out counts for only those peaks per cell, melt long
+# 3. Pull read counts for overlapping peaks, melt long
 dt_counts <- as.matrix(count_matrix[matched$Peak_raw, ]) %>%
   as.data.frame() %>%
   tibble::rownames_to_column("Peak_raw") %>%
-  pivot_longer(-Peak_raw, names_to="Cell_ID", values_to="reads") %>%
+  pivot_longer(-Peak_raw, names_to = "Cell_ID", values_to = "reads") %>%
   right_join(matched, by = "Peak_raw", relationship = "many-to-many")
 
-
-# get TotalReads for each cell 
-# (1) get a named vector of total reads per cell
+# 4. Add per-cell TotalReads to cell_subset
 total_reads_vec <- colSums(count_matrix)
-
-# (2) make that into a two‐column tibble
-total_reads_df <- tibble(
+total_reads_df  <- tibble(
   Cell_ID    = names(total_reads_vec),
   TotalReads = as.integer(total_reads_vec)
 )
+cell_subset <- cell_subset %>% left_join(total_reads_df, by = "Cell_ID")
 
-# (3) left‐join onto your existing cell_subset
-cell_subset <- cell_subset %>%
-  left_join(total_reads_df, by = "Cell_ID")
-
-# ——————————————————————————
-# B) join cell‐bins back to the peak‐read rows (get read counts for peaks in cell subset)
+# 5. Join cell bins to peak-read rows
 dt_subset_counts <- dt_counts %>%
-  inner_join(cell_subset %>% dplyr::select(Cell_ID, cs_bin, TotalReads),
-             by="Cell_ID")
+  inner_join(
+    cell_subset %>% dplyr::select(Cell_ID, cs_bin, TotalReads),
+    by = "Cell_ID"
+  )
+```
 
-# ——————————————————————————
-# C) summarize raw and then normalize
+```{r accessibility-normalize}
+# Summarize raw counts per SNP per bin
 summary_bins <- dt_subset_counts %>%
   group_by(SNP, cs_bin) %>%
   summarise(
-    total_reads = sum(reads, na.rm=TRUE),
+    total_reads = sum(reads, na.rm = TRUE),
     n_cells     = n_distinct(Cell_ID),
     n_peaks     = n_distinct(Peak_raw),
     .groups     = "drop"
   )
 
-# 1) compute per‐bin library size (sum of TotalReads)
+# Per-bin library size and CPM
 bin_lib <- cell_subset %>%
   group_by(cs_bin) %>%
-  summarise(
-    bin_lib_size = sum(TotalReads, na.rm=TRUE),
-    .groups      = "drop"
-  )
+  summarise(bin_lib_size = sum(TotalReads, na.rm = TRUE), .groups = "drop")
 
-# 2) join & add CPM
 result_norm <- summary_bins %>%
-  left_join(bin_lib, by="cs_bin") %>%
-  mutate(
-    cpm = total_reads / bin_lib_size * 1e6
-  )
+  left_join(bin_lib, by = "cs_bin") %>%
+  mutate(cpm = total_reads / bin_lib_size * 1e6)
 ```
 
-filter for those that have at least 5 reads (cpm) in 2 bins
+Filter for SNPs with signal (CPM ≥ 5) in at least 2 bins.
 
-```{r}
-snps_with_signal_some_bins <- result_norm %>%
+```{r accessibility-filter}
+snps_with_signal <- result_norm %>%
   group_by(SNP) %>%
   summarise(n_bins_with_signal = sum(cpm >= 5), .groups = "drop") %>%
-  dplyr::filter(n_bins_with_signal >= 2) # (31)
+  dplyr::filter(n_bins_with_signal >= 2)
 
 filtered_result <- result_norm %>%
-  semi_join(snps_with_signal_some_bins, by = "SNP")
+  semi_join(snps_with_signal, by = "SNP")
 ```
 
-```{r}
-# ——————————————————————————
-# D) correlation on the normalized value
-# safe p‐value helper
-safe_pval <- function(x,y){
-  ok <- is.finite(x)&is.finite(y)
-  if(sum(ok)<2||sd(x[ok])==0||sd(y[ok])==0) return(NA_real_)
-  tryCatch(cor.test(x[ok], y[ok])$p.value, error=function(e)NA_real_)
+```{r accessibility-correlation}
+safe_pval <- function(x, y) {
+  ok <- is.finite(x) & is.finite(y)
+  if (sum(ok) < 2 || sd(x[ok]) == 0 || sd(y[ok]) == 0) return(NA_real_)
+  tryCatch(cor.test(x[ok], y[ok])$p.value, error = function(e) NA_real_)
 }
 
 corr_df <- filtered_result %>%
   group_by(SNP) %>%
-  #plyr::filter(n_distinct(cs_bin) >= 2) %>%
   dplyr::summarise(
     n_bins = n(),
-    cor    = cor(cs_bin, cpm, method="pearson"),
+    cor    = cor(cs_bin, cpm, method = "pearson"),
     pval   = safe_pval(cs_bin, cpm),
-    .groups="drop"
+    .groups = "drop"
   )
 corr_df$fdr <- p.adjust(corr_df$pval, method = "fdr")
-
-# examine top hits
 corr_df %>% arrange(desc(abs(cor))) %>% head(10)
 
-# saveRDS(corr_df, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/corr_df_colonepi.rds")
-# write.csv(corr_df, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/corr_df.csv")
-
-# ——————————————————————————
-# E) merge back to your plotting table and call your function
 result2 <- result_norm %>%
-  left_join(corr_df, by="SNP") %>%
-  left_join(loci, by="SNP")
-
-# saveRDS(result2, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/result2.rds")
+  left_join(corr_df, by = "SNP") %>%
+  left_join(loci, by = "SNP")
 ```
 
-#### Plotting FDR 
+### Correlation plots
 
-```{r fig.width=6, fig.height=6}
-result2_plot <- result2[which(result2$fdr<0.2),]
-
-# svg(file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15/Hickey_colonepi_subset_IBD_corrplots.svg")
-plot_snp_cs_correlation_cpm(
-  df        = result2_plot,
-  cor_col   = "cor",
-  pval_col  = "pval",
-  threshold = 0.5,
-  facet_ncol= 4
-)
-# dev.off()
+```{r accessibility-corrplot, fig.width=6, fig.height=6}
+result2_plot <- result2[which(result2$fdr < 0.2), ]
 ```
 
+## Region plots for significant SNPs
 
-### Plot region plots for SNPs 
+```{r locus-functions}
+finedir <- finemap_dir2  # used by make_pair_plot (sourced) and make_pair_plot2
 
-1) Simple manhattan plot and gene annotations (p-value and PIP)
-
-We want to plot the region of this variant (SNP) 
-
-```{r}
-combos <- result2_plot %>%
-  distinct(LOCUS, SNP) %>%
-  arrange(LOCUS, SNP)
-
-cat("Plotting ", nrow(combos), "SNPs")
-  
-finedir <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/finemapping/"
-
-# 3) loop over all pairs, save PDF
-for(i in seq_len(nrow(combos))){
-  L <- combos$LOCUS[i]
-  S <- combos$SNP[i]
-  cat(sprintf("Plotting %s / %s …\n", L, S))
-  # pdf(file=sprintf("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_subset_IBD_%s_region_plot2.pdf", S))
-  plot <- make_pair_plot(trait = "IBD", L, S,flank=1e5)
-  plot
-  # dev.off()
-}
-```
-
-```{r}
-make_pair_plot2 <- function(trait, locus_id, snp_id, start = NULL, stop = NULL, flank = 5e5){
-  # a) read the susie file for this locus
+make_pair_plot2 <- function(trait, locus_id, snp_id, start = NULL, stop = NULL, flank = 5e5) {
   fname <- file.path(finedir,
                      sprintf("%s_%s_susie_L1_finemapping_polyfun.txt.gz", trait, locus_id))
   ss <- fread(fname)
-  
-  # b) rename to the names locuszoomr expects
+
   ss2 <- ss %>%
-    dplyr::rename(
-      rsid         = SNP,
-      chrom        = CHR,
-      pos          = BP,
-      other_allele = A1,
-      effect_allele= A2,
-      p            = P      # for the first plot
-    ) %>%
-    # keep the PIP column around
-    dplyr::mutate(PIP2 = 10^(-PIP))
-  
-  # d) panel 2: PIP² as y
-  ss2 <- ss %>%
-    # keep the PIP column around
     dplyr::mutate(PIP2 = 10^(-PIP)) %>%
     dplyr::rename(
-      rsid         = SNP,
-      chrom        = CHR,
-      pos          = BP,
-      other_allele = A1,
-      effect_allele= A2,
-      p            = PIP2      # for the second plot
-    ) 
-  
-  # Create locus object with either start/stop OR flank
-  if (!is.null(start) && !is.null(stop)) {
-    # Use explicit genomic coordinates
-    loc2 <- locus(data = ss2, index_snp = snp_id, flank = flank,
-             ens_db = "EnsDb.Hsapiens.v75")
-    loc2$xrange <- c(start, stop)
-  } else {
-    # Use flank distance
-    loc2 <- locus(data = ss2, 
-                  index_snp = snp_id, 
-                  flank = flank,
-                  ens_db = "EnsDb.Hsapiens.v75")
-  }
-  
-  p2 <- locus_plot(loc2, main = paste0("Locus: ", locus_id, " | ", snp_id, " – PIP"))
-  
-  # e) return plot
-  p2
+      rsid          = SNP,
+      chrom         = CHR,
+      pos           = BP,
+      other_allele  = A1,
+      effect_allele = A2,
+      p             = PIP2
+    )
+
+  loc2 <- locus(data = ss2, index_snp = snp_id, flank = flank, ens_db = "EnsDb.Hsapiens.v75")
+  if (!is.null(start) && !is.null(stop)) loc2$xrange <- c(start, stop)
+
+  locus_plot(loc2, main = paste0("Locus: ", locus_id, " | ", snp_id, " – PIP"))
 }
 ```
 
-
-```{r}
+```{r locus-plot1}
 combos <- result2_plot %>%
   distinct(LOCUS, SNP) %>%
   arrange(LOCUS, SNP)
+```
 
-combos <- combos[2,]
-  
-finedir <- "/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/finemapping/"
+### rs7553638
 
-for(i in seq_len(nrow(combos))){
-  L <- combos$LOCUS[i]
-  S <- combos$SNP[i]
+```{r locus-plot2}
+combos1 <- result2_plot %>%
+  distinct(LOCUS, SNP) %>%
+  arrange(LOCUS, SNP) %>%
+  dplyr::slice(2)
+
+for (i in seq_len(nrow(combos1))) {
+  L <- combos1$LOCUS[i]
+  S <- combos1$SNP[i]
   cat(sprintf("Plotting %s / %s …\n", L, S))
-  # pdf(file=sprintf("/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/polyfun_output/finemapping/processed/HickeyColonepi_%s_%s_both_ht3.pdf",L, S) , width = 6, height = 3)
-  print(make_pair_plot2(trait = "IBD", L, S, start = 20130000, stop = 20240000, flank=7e4))
-  # dev.off()
+  print(make_pair_plot2(trait = "IBD", L, S, start = 20130000, stop = 20240000, flank = 7e4))
 }
 ```
 
+### Gviz accessibility tracks
 
-```{r}
+```{r gviz-function}
 plot_snp_accessibility2 <- function(chr,
-                                   snp_pos,
-                                   snp_pos2,
-                                   window_size = 5e4,
-                                   window_start = 1e5,
-                                   window_end = 2e5,
-                                   peak_mat,            # SummarizedExperiment or dgCMatrix
-                                   Hema_NK,             # data frame with Cell_ID and cs_bin
-                                   bin_lib,             # tibble with cs_bin and bin_lib_size
-                                   genome_build = "hg19",
-                                   gene_annotation = TRUE,
-                                   snp_id = NULL,
-                                   snp_id2 = NULL) {
+                                    snp_pos,
+                                    snp_pos2,
+                                    window_size  = 5e4,
+                                    window_start = 1e5,
+                                    window_end   = 2e5,
+                                    peak_mat,
+                                    Hema_NK,
+                                    bin_lib,
+                                    genome_build    = "hg19",
+                                    gene_annotation = TRUE,
+                                    snp_id          = NULL,
+                                    snp_id2         = NULL) {
 
   region_start <- window_start
   region_end   <- window_end
 
   # 1. Extract peaks
   if (inherits(peak_mat, "SummarizedExperiment")) {
-    peak_gr <- rowRanges(peak_mat)
+    peak_gr    <- rowRanges(peak_mat)
     counts_mat <- assay(peak_mat, "counts")
   } else if (inherits(peak_mat, "dgCMatrix")) {
-    peak_gr <- peak_gr
+    peak_gr    <- peak_gr
     counts_mat <- peak_mat
-    # stop("dgCMatrix provided but no rowRanges. Please supply SummarizedExperiment with rowRanges.")
   } else {
     stop("Unsupported peak_mat format.")
   }
 
   sel_peaks <- subset(peak_gr,
                       seqnames == chr &
-                      start <= region_end &
-                      end >= region_start)
+                      start    <= region_end &
+                      end      >= region_start)
 
   if (length(sel_peaks) == 0) {
     warning("No peaks found in window.")
     return(NULL)
   }
 
-  # 2. Cells per cs_bin
+  # 2. Group cells by bin
   cells_by_bin <- Hema_NK %>%
     group_by(cs_bin) %>%
     summarize(cells = list(Cell_ID), .groups = "drop") %>%
     deframe()
 
   # 3. Subset count matrix
-  # peak_names <- names(sel_peaks)
-  peak_names <- paste0(seqnames(sel_peaks), "_", start(sel_peaks), "_", end(sel_peaks))
-  # head(peak_names)
+  peak_names     <- paste0(seqnames(sel_peaks), "_", start(sel_peaks), "_", end(sel_peaks))
   counts_mat_sub <- counts_mat[peak_names, , drop = FALSE]
 
-  # 4. Bin counts
+  # 4. Sum raw counts per bin
   bin_counts <- lapply(cells_by_bin, function(cells) {
     valid_cells <- intersect(cells, colnames(counts_mat_sub))
     rowSums(counts_mat_sub[, valid_cells, drop = FALSE])
@@ -1026,281 +500,111 @@ plot_snp_accessibility2 <- function(chr,
   bin_lib_vec <- bin_lib %>% dplyr::select(cs_bin, bin_lib_size) %>% deframe()
 
   bin_counts_cpm <- mapply(function(raw_counts, bin_name) {
-    bin_idx <- sub(".*bin", "", bin_name)
-    lib_size <- bin_lib_vec[bin_idx]
+    lib_size <- bin_lib_vec[sub(".*bin", "", bin_name)]
     (raw_counts / lib_size) * 1e6
   }, raw_counts = bin_counts, bin_name = names(bin_counts), SIMPLIFY = FALSE)
 
-  # 6. Tracks
+  # 6. Build DataTracks
   dt_tracks <- mapply(function(counts, bin_name) {
     DataTrack(
-      range = sel_peaks,
-      data = counts,
-      genome = genome_build,
-      chromosome = chr,
-      name = bin_name,
-      type = "histogram",
-      ylim = c(0, max(unlist(bin_counts_cpm)) * 1.05),
+      range            = sel_peaks,
+      data             = counts,
+      genome           = genome_build,
+      chromosome       = chr,
+      name             = bin_name,
+      type             = "histogram",
+      ylim             = c(0, max(unlist(bin_counts_cpm)) * 1.05),
       background.panel = "white",
       background.title = "white",
-      col.histogram = "#1f78b4",
-      fill.histogram = "#a6cee3",
-      cex.axis = 0.7,
-      cex.title  = 0.6,
-      just.group = "right",
-      fontsize  = 12
+      col.histogram    = "#1f78b4",
+      fill.histogram   = "#a6cee3",
+      cex.axis         = 0.7,
+      cex.title        = 0.6,
+      just.group       = "right",
+      fontsize         = 12
     )
   }, counts = bin_counts_cpm, bin_name = names(bin_counts_cpm), SIMPLIFY = FALSE)
-  
+
   axisTrack <- GenomeAxisTrack()
 
-  # 7. Optional Gene Track
+  # 7. Optional gene annotation track
   geneTrack <- NULL
-  if (gene_annotation) {
-    if (!requireNamespace("EnsDb.Hsapiens.v75", quietly = TRUE)) {
-      warning("EnsDb.Hsapiens.v75 not available. Skipping gene track.")
-    } else {
-      library(EnsDb.Hsapiens.v75)
-      library(AnnotationFilter)
-      chr_ensembl <- sub("^chr", "", chr)
-      # Construct gene annotation using filters
-      genes_gr <- genes(
-        EnsDb.Hsapiens.v75,
-        filter = AnnotationFilterList(
-          SeqNameFilter(chr_ensembl),
-          GeneStartFilter(region_end, condition = "<="),
-          GeneEndFilter(region_start, condition = ">=")
-        ),
-        return.type = "GRanges"
-      )
-      # Build GeneRegionTrack from that GRanges
-      geneTrack <- GeneRegionTrack(
-        range     = genes_gr,
-        genome    = "GRCh37",
-        chromosome = chr,
-        name      = "Genes",
-        transcriptAnnotation = "symbol",
-        stacking  = "squish",
-        rotation.title = 0,
-        cex.title = 0.6,
-        fontsize  = 12,
-        rotation.title = 0
-      )
-    }
+  if (gene_annotation && requireNamespace("EnsDb.Hsapiens.v75", quietly = TRUE)) {
+    library(EnsDb.Hsapiens.v75)
+    library(AnnotationFilter)
+    chr_ensembl <- sub("^chr", "", chr)
+    genes_gr <- genes(
+      EnsDb.Hsapiens.v75,
+      filter = AnnotationFilterList(
+        SeqNameFilter(chr_ensembl),
+        GeneStartFilter(region_end, condition = "<="),
+        GeneEndFilter(region_start, condition = ">=")
+      ),
+      return.type = "GRanges"
+    )
+    geneTrack <- GeneRegionTrack(
+      range                = genes_gr,
+      genome               = "GRCh37",
+      chromosome           = chr,
+      name                 = "Genes",
+      transcriptAnnotation = "symbol",
+      stacking             = "squish",
+      rotation.title       = 0,
+      cex.title            = 0.6,
+      fontsize             = 12
+    )
   }
 
-  # 8. SNP annotation
+  # 8. SNP annotation tracks
   snpTrack <- AnnotationTrack(
     GRanges(chr, IRanges(snp_pos, snp_pos)),
-    name   = ifelse(is.null(snp_id), paste0("SNP @", snp_pos), snp_id),
-    genome = genome_build,
-    fill   = "red",
-    col    = "red",
-    lwd = 5,
-    fontsize  = 6,
-    rotation.title = 0
+    name           = ifelse(is.null(snp_id), paste0("SNP @", snp_pos), snp_id),
+    genome         = genome_build,
+    fill           = "red", col = "red", lwd = 5,
+    fontsize       = 6, rotation.title = 0
   )
-  
   snpTrack2 <- AnnotationTrack(
     GRanges(chr, IRanges(snp_pos2, snp_pos2)),
-    name   = ifelse(is.null(snp_id2), paste0("SNP @", snp_pos2), snp_id2),
-    genome = genome_build,
-    fill   = "red",
-    col    = "red",
-    lwd = 5,
-    fontsize  = 6,
-    rotation.title = 0
+    name           = ifelse(is.null(snp_id2), paste0("SNP @", snp_pos2), snp_id2),
+    genome         = genome_build,
+    fill           = "red", col = "red", lwd = 5,
+    fontsize       = 6, rotation.title = 0
   )
 
-  # 9. Plot
+  # 9. Render
   plotTracks(
     c(list(axisTrack, snpTrack, snpTrack2), if (!is.null(geneTrack)) list(geneTrack), dt_tracks),
-    from = region_start,
-    to = region_end,
+    from                 = region_start,
+    to                   = region_end,
     transcriptAnnotation = "symbol",
-    main = paste0(ifelse(is.null(snp_id), "", snp_id)),
-    background.panel = "white",
-    col.axis = "black",
-    cex.title = 0.6,
-    fontfamily.title = "sans",
-    type = "histogram",
-    grid = TRUE,
-    col.grid = "gray",
-    lty.grid = "dotted"
+    main                 = ifelse(is.null(snp_id), "", snp_id),
+    background.panel     = "white",
+    col.axis             = "black",
+    cex.title            = 0.6,
+    fontfamily.title     = "sans",
+    type                 = "histogram",
+    grid                 = TRUE,
+    col.grid             = "gray",
+    lty.grid             = "dotted"
   )
 }
 ```
 
+### rs1317209 and rs7553638
 
-```{r}
-# pdf(file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc_new6/Hickey_colonepi_subset_IBD_rs1317209_rs7553638_binplot.pdf")
+```{r gviz-plot}
 plot_snp_accessibility2(
-  chr         = "chr1",
-  snp_pos     = 20140036,
-  snp_pos2 = 20198937,
+  chr          = "chr1",
+  snp_pos      = 20140036,
+  snp_pos2     = 20198937,
   window_start = 20130000,
-  window_end = 20200000,
-  peak_mat    = count_matrix,
-  Hema_NK     = cell_subset,
-  bin_lib     = bin_lib,
-  snp_id      = "rs1317209",
+  window_end   = 20200000,
+  peak_mat     = count_matrix,
+  Hema_NK      = cell_subset,
+  bin_lib      = bin_lib,
+  snp_id       = "rs1317209",
   snp_id2      = "rs7553638"
 )
-# dev.off()
 ```
 
-
-
-
-
-
-
-
-### Obtain correlation of CS and chromatin accessibility (No subsetting to cells with sig_cs)
-
-#### Normalize reads by cells in cell score bin 
-
-```{r}
-# ——————————————————————————
-# 0) assume these exist:
-#    count_matrix  # peak×cell dgCMatrix (Hema_mat)
-#    loci          # data.frame with CHR, BP, SNP
-#    cell_subset   # tibble with rownames=Cell_ID,
-#                  #   TotalReads, cs, (and later cs_bin_all)
-#
-
-# count_matrix <- count_matrix 
-cell_subset  <- Hickey_subset2  # does not include TotalReads 
-cell_subset$Cell_ID <- gsub("_", "#", Hickey_subset2$Cell_ID)
-
-# ——————————————————————————
-# 1) build your GRanges for SNPs & peaks 
-snp_gr <- loci %>%
- dplyr::select(CHR,BP,SNP) %>%
-  dplyr::mutate(CHR = paste0("chr",CHR)) %>%
-  makeGRangesFromDataFrame(., 
-    seqnames.field     = "CHR",
-    start.field        = "BP",
-    end.field          = "BP",
-    keep.extra.columns = TRUE
-  )
-
-peak_df <- tibble(raw = rownames(count_matrix)) %>%
-  separate(raw, into = c("CHR","start","end"), sep="[:_\\-]", convert=TRUE)
-
-peak_gr <- makeGRangesFromDataFrame(peak_df,
-    seqnames.field     = "CHR",
-    start.field        = "start",
-    end.field          = "end",
-    keep.extra.columns = TRUE
-)
-
-# ——————————————————————————
-# 2) find overlaps & pull out only those peaks with a snp
-hits <- findOverlaps(snp_gr, peak_gr)
-matched <- tibble(
-  SNP      = snp_gr$SNP[queryHits(hits)],
-  Peak_raw = rownames(count_matrix)[subjectHits(hits)]
-)
-
-# ————————————————
-# 3) pull out counts for only those peaks per cell, melt long
-dt_counts <- as.matrix(count_matrix[matched$Peak_raw, ]) %>%
-  as.data.frame() %>%
-  tibble::rownames_to_column("Peak_raw") %>%
-  pivot_longer(-Peak_raw, names_to="Cell_ID", values_to="reads") %>%
-  right_join(matched, by="Peak_raw", relationship = "many-to-many")
-
-
-# get TotalReads for each cell 
-# (1) get a named vector of total reads per cell
-total_reads_vec <- colSums(count_matrix)
-
-# (2) make that into a two‐column tibble
-total_reads_df <- tibble(
-  Cell_ID    = names(total_reads_vec),
-  TotalReads = as.integer(total_reads_vec)
-)
-
-# (3) left‐join onto your existing cell_subset
-cell_subset <- cell_subset %>%
-  left_join(total_reads_df, by = "Cell_ID")
-
-# ——————————————————————————
-# B) join cell‐bins back to the peak‐read rows (get read counts for peaks in cell subset)
-dt_subset_counts <- dt_counts %>%
-  inner_join(cell_subset %>% dplyr::select(Cell_ID, cs_bin, TotalReads),
-             by="Cell_ID")
-
-# ——————————————————————————
-# C) summarize raw and then normalize
-summary_bins <- dt_subset_counts %>%
-  group_by(SNP, cs_bin) %>%
-  summarise(
-    total_reads = sum(reads, na.rm=TRUE),
-    n_cells     = n_distinct(Cell_ID),
-    n_peaks     = n_distinct(Peak_raw),
-    .groups     = "drop"
-  )
-
-# 1) compute per‐bin library size (sum of TotalReads)
-bin_lib <- cell_subset %>%
-  group_by(cs_bin) %>%
-  summarise(
-    bin_lib_size = sum(TotalReads, na.rm=TRUE),
-    .groups      = "drop"
-  )
-
-# 2) join & add CPM
-result_norm <- summary_bins %>%
-  left_join(bin_lib, by="cs_bin") %>%
-  dplyr::mutate(
-    cpm = total_reads / bin_lib_size * 1e6
-  )
-```
-
-filter for those that have at least 5 reads (cpm) in 2 bins
-
-```{r}
-snps_with_signal_some_bins <- result_norm %>%
-  group_by(SNP) %>%
-  summarise(n_bins_with_signal = sum(cpm >= 5), .groups = "drop") %>%
-  dplyr::filter(n_bins_with_signal >= 2) # (31)
-
-filtered_result <- result_norm %>%
-  semi_join(snps_with_signal_some_bins, by = "SNP")
-```
-
-```{r}
-# ——————————————————————————
-# D) correlation on the normalized value
-# safe p‐value helper
-safe_pval <- function(x,y){
-  ok <- is.finite(x)&is.finite(y)
-  if(sum(ok)<2||sd(x[ok])==0||sd(y[ok])==0) return(NA_real_)
-  tryCatch(cor.test(x[ok], y[ok])$p.value, error=function(e)NA_real_)
-}
-
-corr_df <- filtered_result %>%
-  group_by(SNP) %>%
-  #plyr::filter(n_distinct(cs_bin) >= 2) %>%
-  dplyr::summarise(
-    n_bins = n(),
-    cor    = cor(cs_bin, cpm, method="pearson"),
-    pval   = safe_pval(cs_bin, cpm),
-    .groups="drop"
-  )
-corr_df$fdr <- p.adjust(corr_df$pval, method = "fdr")
-
-# examine top hits
-corr_df %>% arrange(desc(abs(cor))) %>% head(10)
-
-# saveRDS(corr_df, file="/dartfs/rc/lab/S/Szhao/liyang/SCSviaTM/analysis/part1/scads_20250528_hg19_r2_k15_gc/corr_df_colonepi.rds")
-
-# ——————————————————————————
-# E) merge back to your plotting table and call your function
-result2 <- result_norm %>%
-  left_join(corr_df, by="SNP") %>%
-  left_join(loci, by="SNP")
-```
 

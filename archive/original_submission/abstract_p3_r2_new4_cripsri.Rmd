@@ -1,0 +1,506 @@
+---
+title: 'SCADS Figure 6: CRISPRi analyses'
+author: "LY"
+date: "2026-03-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(Seurat)
+library(ggplot2)
+```
+
+## Setting up 
+
+Load data 
+
+```{r eval=F}
+# Path to Cell Ranger outputs
+nt_a_path <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/220132-092225/outs/per_sample_outs/NT_A/count/sample_filtered_feature_bc_matrix/"
+nt_b_path <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/220132-092225/outs/per_sample_outs/NT_B/count/sample_filtered_feature_bc_matrix/"
+
+# Load both
+nt_a <- Read10X(nt_a_path)
+nt_b <- Read10X(nt_b_path)
+```
+
+## Examine gene expression 
+
+```{r eval=F}
+# Gene expression only
+nt_a_rna <- CreateSeuratObject(counts = nt_a[["Gene Expression"]], project = "NT_A")
+nt_b_rna <- CreateSeuratObject(counts = nt_b[["Gene Expression"]], project = "NT_B")
+
+# Add metadata for origin
+nt_a_rna$batch <- "NT_A"
+nt_b_rna$batch <- "NT_B"
+# Merge data
+combined <- merge(nt_a_rna, y = nt_b_rna, add.cell.ids = c("NT_A", "NT_B"))
+combined
+# Compute QC metrics
+combined[["percent.mt"]] <- PercentageFeatureSet(combined, pattern = "^MT-")
+```
+
+
+```{r eval=F}
+# View distributions first:
+# VlnPlot(combined, features = c("nFeature_RNA", "nCount_RNA", "percent.mt"), ncol = 3)
+plot_data <- FetchData(combined, vars = c("nFeature_RNA", "nCount_RNA", "percent.mt", "ident"))
+ggplot(plot_data, aes(x = ident, y = nFeature_RNA, fill = ident)) +
+    geom_violin() +
+    geom_jitter(width = 0.2, size = 0.1) + 
+    labs(title = "nFeature_RNA by Identity", x = "Cluster", y = "Number of detected genes per cell") +
+    theme_minimal()
+ggplot(plot_data, aes(x = ident, y = nCount_RNA, fill = ident)) +
+    geom_violin() +
+    geom_jitter(width = 0.2, size = 0.1) + 
+    labs(title = "nCount_RNA by Identity", x = "Cluster", y = "Total UMI counts per cell") +
+    theme_minimal()
+ggplot(plot_data, aes(x = ident, y = percent.mt, fill = ident)) +
+    geom_violin() +
+    geom_jitter(width = 0.2, size = 0.1) + 
+    labs(title = "percent.mt by Identity", x = "Cluster", y = "Mitochondrial percent") +
+    theme_minimal()
+```
+
+```{r eval=F}
+plot1 <- FeatureScatter(combined, feature1 = "nCount_RNA", feature2 = "percent.mt")
+plot2 <- FeatureScatter(combined, feature1 = "nCount_RNA", feature2 = "nFeature_RNA")
+plot1 + plot2
+```
+
+
+```{r eval=F}
+# Compute quantiles to inspect
+quantile(combined$nFeature_RNA, probs = c(0.01, 0.05, 0.95, 0.99))
+quantile(combined$nCount_RNA, probs = c(0.01, 0.05, 0.95, 0.99))
+quantile(combined$percent.mt,  probs = c(0.90, 0.95, 0.99))
+
+# Filter cells
+combined <- subset(
+  combined,
+  subset = nFeature_RNA > 200 &  # lower cutoff
+            nFeature_RNA < 8000 & # upper cutoff
+            nCount_RNA > 500 &    # total UMI cutoff
+            percent.mt < 15       # mitochondrial cutoff
+)
+combined
+```
+
+### Process gRNA counts
+
+```{r eval=F}
+# Extract CRISPR matrices separately
+guide_a <- nt_a[["CRISPR Guide Capture"]]
+guide_b <- nt_b[["CRISPR Guide Capture"]]
+
+# Add prefixes to match the combined Seurat object
+colnames(guide_a) <- paste0("NT_A_", colnames(guide_a))
+colnames(guide_b) <- paste0("NT_B_", colnames(guide_b))
+
+# Merge the guide counts
+guide_counts <- cbind(guide_a, guide_b)
+
+# Now subset to the same cells present in combined
+guide_counts <- guide_counts[, colnames(combined)]
+
+# Create assay and add to Seurat object
+guide_assay <- CreateAssayObject(counts = guide_counts)
+combined[["gRNA"]] <- guide_assay
+
+# Example threshold (>=1 UMIs per gRNA):
+gRNA_totals <- Matrix::colSums(GetAssayData(combined, assay = "gRNA"))
+combined <- combined[, gRNA_totals >= 1]
+```
+
+## Cell Typing 
+
+Following [cell typing analysis](https://szhaolab.github.io/organoid_project/Multiome-scRNA.html) from Nick
+
+```{r eval=F}
+combined <- SCTransform(combined, vars.to.regress = "percent.mt")
+combined <- RunPCA(combined)
+
+comb <- FindNeighbors(combined, dims = 1:30)
+comb <- FindClusters(comb, resolution = 0.47) # Yields 15 clusters
+
+comb <- RunUMAP(comb, dims = 1:30)
+# pdf("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/figures/NT_comb_UMAP.pdf")
+# pdf("/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/NT_comb_UMAP.pdf")
+# DimPlot(comb, reduction = "umap", label = TRUE)
+# DimPlot(comb, reduction = "umap", group.by = "batch")
+# dev.off()
+
+# saveRDS(comb, "/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb.rds")
+```
+
+### 15 clusters 
+
+```{r}
+comb <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb.rds")
+DimPlot(comb, reduction = "umap", label = TRUE)
+DimPlot(comb, reduction = "umap", group.by = "batch")
+```
+
+Adjusted the M cells markers based on excel sheet
+
+```{r}
+stem <- c("LEFTY1", "LGR5", "RGMB", "ASCL2", "SMOC2", "OLFM4")
+enterocyte <- c("FABP1", "IL32", "CEACAM5", "CEACAM7", "CEACAM1")
+goblet <- c("MUC2", "SPINK4", "ZG16", "REG4", "FCGBP", "TFF1", "TFF3")
+tuft <- c("LRMP", "SH2D6", "HCK", "PTGS1", "HPGDS", "AZGP1", "BMX")
+enteroendocrine <- c("CHGA", "NEUROD1", "GCG", "TPH1", "PCSK1N", "SCGN")
+best4 <- c("CA7", "BEST4", "SPIBM", "HES4", "LYPD8")
+cTA <- c("TUBB", "STMN1", "CKS1B", "CENPM", "CENPMW", "HMGB2")
+enterocytes_progen <- c("FABP1", "CA1", "SLC26A3", "CA2", "KRT20")
+im_enterocytes1 <- c("GUCA2A", "AQP8", "CLCA4", "ANPEP", "PRAP1", "CEACAM7")
+im_enterocytes2 <- c("FABP1", "SLC51B", "CEACAM1", "CEACAM7", "CA4", "SLC26A3")
+im_goblet <- c("MUC2", "SPINK4", "RETNLB", "SERPINA1", "CLCA1", "KLK1")
+# m <- c("SOX8", "CD74", "MSLN", "LTB", "TNFAIP2", "SPIB")
+m <- c("CCL20", "SPIB", "CTSE", "ICAM2", "TNFAIP12", "MIA")
+sec_ta <- c("RETNLB", "SERPINA1", "CLCA1", "ITLN1", "SLC12A2", "KLK1")
+ta1 <- c("MIR3648", "CDC20B", "MIR663A", "C9orf38", "REG1A", "REG1B")
+ta2 <- c("LEFTY1", "GOLM1", "LCN2", "APRT", "MLEC", "C1QBP")
+```
+
+### Plot marker genes 
+
+```{r eval=F}
+plot_celltype_dotplots <- function(seurat_obj, outdir = "DotPlot") {
+  # Make sure the output directory exists
+  if (!dir.exists(outdir)) dir.create(outdir, recursive = TRUE)
+  
+  # Define your marker lists
+  marker_lists <- list(
+    stem              = c("LEFTY1", "LGR5", "RGMB", "ASCL2", "SMOC2", "OLFM4"),
+    enterocyte        = c("FABP1", "IL32", "CEACAM5", "CEACAM7", "CEACAM1"),
+    goblet            = c("MUC2", "SPINK4", "ZG16", "REG4", "FCGBP", "TFF1", "TFF3"),
+    tuft              = c("LRMP", "SH2D6", "HCK", "PTGS1", "HPGDS", "AZGP1", "BMX"),
+    enteroendocrine   = c("CHGA", "NEUROD1", "GCG", "TPH1", "PCSK1N", "SCGN"),
+    best4             = c("CA7", "BEST4", "SPIBM", "HES4", "LYPD8"),
+    cyclingTA         = c("TUBB", "STMN1", "CKS1B", "CENPM", "CENPMW", "HMGB2"),
+    enterocytes_progen= c("FABP1", "CA1", "SLC26A3", "CA2", "KRT20"),
+    im_enterocytes1   = c("GUCA2A", "AQP8", "CLCA4", "ANPEP", "PRAP1", "CEACAM7"),
+    im_enterocytes2   = c("FABP1", "SLC51B", "CEACAM1", "CEACAM7", "CA4", "SLC26A3"),
+    im_goblet         = c("MUC2", "SPINK4", "RETNLB", "SERPINA1", "CLCA1", "KLK1"),
+    m_cells           = c("CCL20", "SPIB", "CTSE", "ICAM2", "TNFAIP12", "MIA"),
+    sec_ta            = c("RETNLB", "SERPINA1", "CLCA1", "ITLN1", "SLC12A2", "KLK1"),
+    ta1               = c("MIR3648", "CDC20B", "MIR663A", "C9orf38", "REG1A", "REG1B"),
+    ta2               = c("LEFTY1", "GOLM1", "LCN2", "APRT", "MLEC", "C1QBP")
+  )
+  
+  # Loop through and generate DotPlots
+  for (celltype in names(marker_lists)) {
+    genes <- marker_lists[[celltype]]
+    outfile <- file.path(outdir, paste0(celltype, ".png"))
+    
+    #png(outfile, width = 800, height = 600)
+    print(
+      DotPlot(seurat_obj, features = genes) +
+        RotatedAxis() +
+        ggtitle(celltype) +
+        theme(plot.title = element_text(hjust = 0.5, face = "bold")) # centered & bold
+    )
+    #dev.off()
+  }
+}
+
+```
+
+```{r eval=F}
+plot_celltype_dotplots(comb, outdir = "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/DotPlot")
+```
+
+See plots in `/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/DotPlot`
+
+
+### Apply cell type labels 
+
+Use annotations from Luke 
+
+```{r}
+# Define your mapping
+cluster_annotations <- c(
+  "0"  = "unclear",
+  "1"  = "cyclingTA-1",
+  "2"  = "Stem-2",
+  "3"  = "Colonocyte-1",
+  "4"  = "Colonocyte-2",
+  "5"  = "Colonocyte-3",
+  "6"  = "unclear",
+  "7"  = "cyclingTA-2",
+  "8"  = "unclear",
+  "9"  = "cyclingTA-3?",
+  "10" = "unclear",
+  "11" = "Goblet",
+  "12" = "Stem-1",
+  "13" = "Enteroendocrine",
+  "14" = "Tuft"
+)
+
+# Add to metadata
+comb$celltype_manual <- cluster_annotations[as.character(comb$seurat_clusters)]
+
+# Quick check
+table(comb$seurat_clusters, comb$celltype_manual)
+
+# If you want to set identities to these annotations
+comb <- SetIdent(comb, value = "celltype_manual")
+
+# Plot UMAP with manual labels
+DimPlot(comb, group.by = "celltype_manual", label = TRUE, repel = TRUE) # + NoLegend()
+
+# saveRDS(comb, "/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb_labeled.rds")
+```
+
+#### Use an improved coloring scale 
+
+```{r}
+Idents(comb) <- "seurat_clusters"
+
+# Use another coloring scale 
+# pdf("/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/NT_comb_UMAP2_15clusters.pdf")
+
+DimPlot(
+  object = comb,
+  reduction = "umap",
+  group.by = "seurat_clusters",
+  cols = c("gray", "#009f87", "#b82f26", "#f2ad1d", "#a6782b", "#f9dea4",
+           "gray", "#025447", "gray", "#b3dfda", "gray", "#16415d",
+           "#e64c34", "#d34799", "#9e6fb0"),
+  pt.size = 1.1
+) +
+  theme(
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    legend.position = "none"
+  ) +
+  labs(x = "UMAP Dimension 1", y = "UMAP Dimension 2", title = NULL)
+ 
+# dev.off()
+```
+
+
+## SCEPTRE results
+
+### Genome-wide analysis 
+
+```{r eval=F}
+sceptre_obj <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb/sceptre_obj_rundisc.rds")
+print(sceptre_obj)
+sig_pairs <- sceptre_obj@discovery_result[which(sceptre_obj@discovery_result$significant==TRUE),]
+length(unique(sig_pairs$response_id)) # 114 genes
+# write.table(unique(sig_pairs$response_id), file="/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb/sceptre_obj_rundisc_genes_list.txt", col.names=F, row.names=F, quote=F)
+```
+
+```{r eval=F}
+# types <- c("Colonocyte-1", "Colonocyte-2", "Colonocyte-3", "cyclingTA-1", "cyclingTA-2", "cyclingTA-3?", "Enteroendocrine", "Goblet", "Stem-1" , "Stem-2", "Tuft", "unclear")
+# Idents(comb) <- comb@meta.data$'celltype_manual'
+Idents(comb) <- "celltype_manual"
+
+library(wesanderson)
+pal <- wes_palette("Zissou1", 100, type = "continuous")
+
+# discovery genes
+dgenes <- unique(sig_pairs$response_id)
+print(dgenes)
+folder <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/FeaturePlots/discovery_genes/"
+for (gene in mgenes) {
+	  
+# 		pdf(paste0(folder, "/", gene, "_violinPlot.pdf"), width = 14, height = 4)
+# 			print(VlnPlot(comb, features = c(gene),
+# 				cols = c("#025447", "#f916c4", "#17415d", "#a77701", "#2d9bb9", "#b92b16", "#7f41a6",
+#   					"#039f87", "#FB61D7", "#266c9a", "#f3ad01", "#5bbdd7", "#e74b34", "#a46ec6"),
+# 				group.by = "celltype_manual"))
+# 		dev.off()
+# Seurat ("4.3.0.1") and ggplot2 ("4.0.0") introduce errors 
+
+		pdf(paste0(folder, "/", gene, "_featurePlot.pdf"), width = 4.5, height = 4)
+			print(FeaturePlot(comb, features = c(gene), order = TRUE, pt.size = 0.5, cols = pal, reduction = "umap") +
+				theme(axis.text.x=element_blank(),
+				axis.ticks.x=element_blank(),
+				axis.text.y=element_blank(),
+				axis.ticks.y=element_blank()) +
+				labs(x = "UMAP Dimension 1", y = "UMAP Dimension 2"))
+		dev.off()
+}
+
+# marker genes 
+mgenes <- unique(unlist(marker_lists))
+print(mgenes)
+
+folder <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/FeaturePlots/marker_genes/"
+for (gene in mgenes) {
+  if (!(gene %in% rownames(comb))) {
+    message(paste("Skipping", gene, "- not found in Seurat object"))
+    next
+  }
+  
+  pdf(paste0(folder, "/", gene, "_featurePlot.pdf"), width = 4.5, height = 4)
+  p <- tryCatch({
+    FeaturePlot(comb, features = gene, order = TRUE, pt.size = 0.5,
+      cols = pal, reduction = "umap") +
+      theme(
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank()
+      ) +
+      labs(x = "UMAP Dimension 1", y = "UMAP Dimension 2")
+  }, error = function(e) {
+    message(paste("Error plotting", gene, ":", e$message))
+    NULL
+  })
+  
+  if (!is.null(p)) print(p)
+  dev.off()
+}
+```
+
+See plots in `/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/FeaturePlots/`
+
+
+#### Violin plots by guide 
+
+```{r eval=F}
+library(sceptre)
+# response_id <- "PLEKHG6"
+# grna_target <- "candidate_4"
+# plot_response_grna_target_pair(sceptre_obj, response_id, grna_target)
+
+# 1. Get the significant pairs 
+sceptre_obj <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb/sceptre_obj_rundisc.rds")
+sig_pairs <- sceptre_obj@discovery_result[which(sceptre_obj@discovery_result$significant == TRUE), ]
+message(paste("Found", nrow(sig_pairs), "significant pairs to plot."))
+
+# 2. Define the output folder
+folder <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/ViolinPlots/discovery_genes/"
+dir.create(folder, showWarnings = FALSE, recursive = TRUE)
+
+# 3. Loop through each significant pair and plot
+for (i in seq_len(nrow(sig_pairs))) {
+  
+  # Get the gene and guide for the CURRENT iteration
+  gene <- sig_pairs$response_id[i]
+  guide <- sig_pairs$grna_target[i]
+  
+  # Define the output file path for this specific pair
+  outfile <- file.path(folder, paste0(gene, "_", guide, "_violinPlot.pdf"))
+  
+  message(paste("Plotting pair", i, "of", nrow(sig_pairs), ":", gene, " & ", guide))
+  
+  # Open the PDF device
+  pdf(outfile, width = 4.5, height = 4)
+  
+  print(p <- plot_response_grna_target_pair(sceptre_obj, 
+                                      response_id = gene, 
+                                      grna_target = guide))
+  dev.off()
+}
+
+message("Finished plotting all significant pairs.")
+```
+
+### Cis analysis
+
+We use k = 13 clusters to run SCEPTRE cis analysis 
+
+```{r eval=F}
+# comb <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb.rds")
+
+comb3 <- FindClusters(comb, resolution = 0.29) # 13 clusters 
+# resolution = 0.25 -> 11 clusters - no separation of tuft and stem group
+# resolution = 0.28 -> 11 clusters
+# resolution = 0.3 -> 14 clusters - separation of tuft and stem group
+comb3 <- RunUMAP(comb3, dims = 1:30)
+# pdf("/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/NT_comb_UMAP3.pdf")
+DimPlot(comb3, reduction = "umap", label = TRUE)
+DimPlot(comb3, reduction = "umap", group.by = "batch")
+# dev.off()
+
+# saveRDS(comb3, "/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb3.rds")
+```
+
+Plot feature plots
+
+```{r eval=F}
+sceptre_obj_cis <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb3_cis/sceptre_obj_NT_comb3_rundisc.rds")
+
+sig_pairs_cis <- sceptre_obj_cis@discovery_result[which(sceptre_obj_cis@discovery_result$significant==TRUE),]
+length(unique(sig_pairs_cis$response_id))
+```
+
+```{r eval=F}
+# Idents(comb) <- comb@meta.data$'celltype_manual'
+Idents(comb) <- "celltype_manual"
+
+library(wesanderson)
+pal <- wes_palette("Zissou1", 100, type = "continuous")
+
+# discovery genes - cis analysis 
+dgenes2 <- unique(sig_pairs_cis$response_id)
+print(dgenes2)
+folder <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/FeaturePlots/discovery_genes_cis/"
+for (gene in dgenes2) {
+
+		pdf(paste0(folder, "/", gene, "_featurePlot.pdf"), width = 4.5, height = 4)
+			print(FeaturePlot(comb, features = c(gene), order = TRUE, pt.size = 0.5, cols = pal, reduction = "umap") +
+				theme(axis.text.x=element_blank(),
+				axis.ticks.x=element_blank(),
+				axis.text.y=element_blank(),
+				axis.ticks.y=element_blank()) +
+				labs(x = "UMAP Dimension 1", y = "UMAP Dimension 2"))
+		dev.off()
+	
+}
+```
+
+See plots in `/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/FeaturePlots/`
+
+
+#### Violin plots by guide 
+
+```{r eval=F}
+library(sceptre)
+# response_id <- "PLEKHG6"
+# grna_target <- "candidate_4"
+# plot_response_grna_target_pair(sceptre_obj, response_id, grna_target)
+
+# 1. Get the significant pairs 
+sceptre_obj <- readRDS("/dartfs/rc/lab/S/Szhao/liyang/organoid_stimulus_proj/CRIPSRi/NT_comb3_cis/sceptre_obj_NT_comb3_rundisc.rds")
+sig_pairs <- sceptre_obj@discovery_result[which(sceptre_obj@discovery_result$significant == TRUE), ]
+message(paste("Found", nrow(sig_pairs), "significant pairs to plot."))
+
+# 2. Define the output folder
+folder <- "/dartfs/rc/lab/S/Szhao/organoid_project/data/CRISPRi_250909/figures/NT/ViolinPlots/discovery_genes_cis/"
+dir.create(folder, showWarnings = FALSE, recursive = TRUE)
+
+# 3. Loop through each significant pair and plot
+for (i in seq_len(nrow(sig_pairs))) {
+  
+  # Get the gene and guide for the CURRENT iteration
+  gene <- sig_pairs$response_id[i]
+  guide <- sig_pairs$grna_target[i]
+  
+  # Define the output file path for this specific pair
+  outfile <- file.path(folder, paste0(gene, "_", guide, "_violinPlot.pdf"))
+  
+  message(paste("Plotting pair", i, "of", nrow(sig_pairs), ":", gene, " & ", guide))
+  
+  # Open the PDF device
+  pdf(outfile, width = 4.5, height = 4)
+  
+  print(p <- plot_response_grna_target_pair(sceptre_obj, 
+                                      response_id = gene, 
+                                      grna_target = guide))
+  dev.off()
+}
+
+message("Finished plotting all significant pairs.")
+```
+
+
+

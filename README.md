@@ -13,3 +13,7 @@ SCADS R package: https://github.com/szhaolab/scads (version 0.9.1 was used for t
 - `output/figureN/` — the processed results the pages read.
 - `code/` (top level) — the Snakemake pipeline for the simulations.
 - `archive/original_submission/` — the analysis pages of the first submission, kept for reference; they are not part of the website.
+
+## Citation
+
+Liyang Yu, Luke T Deary, Qiaoxue Liu, Qirui Zhang, Siming Zhao. Connecting polygenic disease risk to cell states and regulatory programs through single-cell chromatin accessibility. *bioRxiv* 2026.04.27.721080; doi: https://doi.org/10.64898/2026.04.27.721080
