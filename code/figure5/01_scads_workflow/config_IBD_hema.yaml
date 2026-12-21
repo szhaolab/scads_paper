@@ -1,0 +1,35 @@
+# config_IBD_hema.yaml -- SCADS run of Figure 5: hematopoiesis scATAC-seq x IBD, K = 25 topics (Snakefile in this folder).
+# Paths in <...> are to be filled in; all references are hg19.
+
+# Directories
+output_dir: "<SCADS run dir>/"
+R_code: "code/figure5/01_scads_workflow/"
+
+# Files
+count_matrix_input_file: "<hematopoiesis scATAC-seq SummarizedExperiment>.rds"   # Granja et al. 2019 (GEO GSE139369)
+gwas_sumstats_input_file: "<ebi-a-GCST004131 table>"   # IBD, de Lange et al. 2017 (GCST004131), IEU OpenGWAS VCF fields
+scATAC_chain_file: "<hg38ToHg19.over.chain>"           # not used (no liftover)
+gwas_chain_file: "<hg38ToHg19.over.chain>"             # not used (no liftover)
+
+# Global parameters
+scATAC_type: "Hema1_33K"
+gwas_trait: "IBD"
+gwas_sumstats_cols: "CHROM,POS,ES,SE,REF,ALT,ID,LP"   # chr, pos, beta, se, a0, a1, rsid, -log10 p
+num_topics: 25
+GWAS_n_samp: 764667        # value used in this run; S-LDSC enrichments, and so the SCADS score, do not depend on N
+scATAC_liftover: FALSE
+gwas_liftover: FALSE
+use_cont_topics: FALSE
+num_threads: 16
+num_sims: 1000
+num_cores: 16
+calc_baseline_method: "gc"
+
+# S-LDSC (1000 Genomes Phase 3 EUR references, baseline-LD v2.2)
+polyfun_path: "<polyfun>/"
+ldsc_path: "<ldsc>/"
+onekg_path: "<1000G_EUR_Phase3_plink>/1000G.EUR.QC."
+baseline_path: "<1000G_Phase3_baselineLD_v2.2_ldscores>/baselineLD."
+frq_path: "<1000G_Phase3_frq>/1000G.EUR.QC."
+hm3_snps: "<hm3_no_MHC.list.txt>"
+weights_path: "<1000G_Phase3_weights_hm3_no_MHC>/weights.hm3_noMHC."

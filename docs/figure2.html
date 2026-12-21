@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Figure 2: SCADS in simulations</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">scads_paper</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Figure 2: SCADS in simulations</h1>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-21
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 1
+</p>
+<p>
+<strong>Knit directory:</strong> <code>scads_paper/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20260323code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20260323)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20260323code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20260323)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    .claude/
+    Ignored:    code/.DS_Store
+
+Untracked files:
+    Untracked:  analysis/figure2.Rmd
+    Untracked:  analysis/figure3.Rmd
+    Untracked:  analysis/figure4.Rmd
+    Untracked:  analysis/figure5.Rmd
+    Untracked:  analysis/figure6.Rmd
+    Untracked:  code/figure2/
+    Untracked:  code/figure3/
+    Untracked:  code/figure4/
+    Untracked:  code/figure5/
+    Untracked:  code/figure6/
+    Untracked:  output/figure2/
+    Untracked:  output/figure3/
+    Untracked:  output/figure4/
+    Untracked:  output/figure5/
+    Untracked:  output/figure6/
+
+Unstaged changes:
+    Modified:   README.md
+    Modified:   analysis/index.Rmd
+
+Staged changes:
+    Renamed1:   analysis/Hema_traits2.Rmd
+    Renamed2:   archive/original_submission/Hema_traits2.Rmd
+    Renamed1:   analysis/abstract_p1_r2b_new6.Rmd
+    Renamed2:   archive/original_submission/abstract_p1_r2b_new6.Rmd
+    Renamed1:   analysis/abstract_p3_r2_new4.Rmd
+    Renamed2:   archive/original_submission/abstract_p3_r2_new4.Rmd
+    Renamed1:   analysis/scads_p2a2_add.Rmd
+    Renamed2:   archive/original_submission/scads_p2a2_add.Rmd
+    Renamed1:   analysis/scads_p3_setup2_final.Rmd
+    Renamed2:   archive/original_submission/scads_p3_setup2_final.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<p>Figure 2 compares the cell scores of SCADS and SCAVENGE with the true
+score of each cell in three simulation settings. The settings share one
+simulated scATAC-seq dataset (7,500 cells, five topics) and differ in
+the simulated GWAS. Each row is one setting and shows UMAPs of the cells
+coloured by the true score (a, d, g), the SCADS score (b, e, h) and the
+SCAVENGE trait relevance score (TRS; c, f, i). The inset of each score
+panel plots the truth against the score for the GWAS shown, with the
+Spearman r; next to it are the Spearman r and the AUC of the score in 20
+further GWAS replicates of the setting (blue) and in the GWAS shown
+(orange). This page lists the inputs and the steps, with scripts in
+<code>code/figure2/</code>, and draws the panels from the processed
+results in <code>output/figure2/</code>.</p>
+<div id="inputs" class="section level1">
+<h1>Inputs</h1>
+<p><strong>Reference scATAC-seq data.</strong> The healthy hematopoiesis
+data of Granja et al. (2019), file
+<code>scATAC-Healthy-Hematopoiesis-191120.rds</code> from <a
+href="https://github.com/GreenleafLab/MPAL-Single-Cell-2019"
+class="uri">https://github.com/GreenleafLab/MPAL-Single-Cell-2019</a>
+(hg19). The simulated peaks are drawn from its peaks.</p>
+<p><strong>Bulk ATAC-seq data.</strong> Sorted monocytes, B cells,
+CD4<sup>+</sup> T cells, CD8<sup>+</sup> T cells and NK cells of donor
+4983 of Corces et al. (2016), GEO <a
+href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74912">GSE74912</a>.
+Their read counts decide which peaks are open in each of the five
+simulated topics.</p>
+<p><strong>Genotypes.</strong> UK Biobank genotypes of 45,000
+individuals (<a href="https://www.ukbiobank.ac.uk"
+class="uri">https://www.ukbiobank.ac.uk</a>, access by application),
+used to simulate the phenotypes and run the GWAS; UK Biobank LD matrices
+are the LD reference of the fine-mapping for SCAVENGE.</p>
+<p><strong>S-LDSC reference files.</strong> 1000 Genomes Phase 3
+European genotypes, allele frequencies, the baseline-LD v2.2 model and
+HapMap3 regression weights (hg19), from <a
+href="https://zenodo.org/records/10515792"
+class="uri">https://zenodo.org/records/10515792</a>.</p>
+<p><strong>Software.</strong> scads 0.9.1 (<a
+href="https://github.com/szhaolab/scads"
+class="uri">https://github.com/szhaolab/scads</a>), polyfun and LDSC (<a
+href="https://github.com/omerwe/polyfun"
+class="uri">https://github.com/omerwe/polyfun</a>), PLINK 2, susieR (<a
+href="https://github.com/stephenslab/susieR"
+class="uri">https://github.com/stephenslab/susieR</a>) and SCAVENGE (<a
+href="https://github.com/sankaranlab/SCAVENGE"
+class="uri">https://github.com/sankaranlab/SCAVENGE</a>).</p>
+</div>
+<div id="running-scads" class="section level1">
+<h1>Running SCADS</h1>
+<p>Scripts are in <code>code/figure2/</code>; its <code>README.md</code>
+gives the order of the steps. They ran on a Slurm cluster and keep the
+cluster paths.</p>
+<p><strong>1. Simulated data.</strong> <code>code/Snakefile</code>
+simulates the scATAC-seq data and one GWAS per setting (configurations
+<code>code/figure2/config_setting1.yaml</code> to
+<code>config_setting3.yaml</code>). The scATAC-seq simulation takes
+260,000 peak positions from the reference peaks; each peak is open in
+the topics where a randomly drawn bulk ATAC-seq peak has counts above a
+threshold, and open peaks are 7.25 times more accessible than closed
+ones. Each cell has Dirichlet(0.2) topic proportions, and its counts
+(20,000 reads on average) are drawn from the topic model. The simulation
+uses a fixed seed, so the three settings share one dataset. The
+phenotype of the 45,000 individuals has heritability 0.5: each SNP is
+causal with probability pi_b, or pi_k if it lies in a peak of a causal
+topic. The GWAS is run with PLINK 2. Setting 3 has two causal topics;
+<code>code/figure2/README.md</code> gives its phenotype step.</p>
+<pre class="bash"><code>snakemake -s code/Snakefile --configfile code/figure2/config_setting1.yaml -j 24</code></pre>
+<pre class="r"><code>st &lt;- read.delim(&quot;output/figure2/fig2_settings.tsv&quot;, stringsAsFactors = FALSE)
+knitr::kable(st, col.names = c(&quot;Setting&quot;, &quot;Panels&quot;, &quot;Causal topics&quot;, &quot;pi_b&quot;, &quot;pi_k&quot;, &quot;Fold (pi_k / pi_b)&quot;, &quot;h2&quot;,
+                               &quot;Causal variants (GWAS shown)&quot;, &quot;Phenotype seed&quot;),
+             format.args = list(big.mark = &quot;,&quot;), row.names = FALSE)</code></pre>
+<table>
+<colgroup>
+<col width="7%" />
+<col width="6%" />
+<col width="12%" />
+<col width="7%" />
+<col width="6%" />
+<col width="17%" />
+<col width="3%" />
+<col width="26%" />
+<col width="13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">Setting</th>
+<th align="left">Panels</th>
+<th align="left">Causal topics</th>
+<th align="right">pi_b</th>
+<th align="right">pi_k</th>
+<th align="right">Fold (pi_k / pi_b)</th>
+<th align="right">h2</th>
+<th align="right">Causal variants (GWAS shown)</th>
+<th align="right">Phenotype seed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="left">a-c</td>
+<td align="left">k3</td>
+<td align="right">0.00100</td>
+<td align="right">0.0200</td>
+<td align="right">20</td>
+<td align="right">0.5</td>
+<td align="right">9,423</td>
+<td align="right">12</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="left">d-f</td>
+<td align="left">k3</td>
+<td align="right">0.00025</td>
+<td align="right">0.0050</td>
+<td align="right">20</td>
+<td align="right">0.5</td>
+<td align="right">2,352</td>
+<td align="right">48</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="left">g-i</td>
+<td align="left">k1, k3</td>
+<td align="right">0.00025</td>
+<td align="right">0.0025</td>
+<td align="right">10</td>
+<td align="right">0.5</td>
+<td align="right">2,209</td>
+<td align="right">48</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Topic model and S-LDSC of each topic.</strong> For each
+setting, <code>scads()</code> is run on the simulated counts (lifted to
+hg19) and the GWAS. It fits the topic model (fastTopics, 5 topics),
+defines one open-region set per topic by differential accessibility
+against a GC-content background, computes the LD scores of each topic
+annotation and runs S-LDSC with the baseline-LD v2.2 model.</p>
+<pre class="r"><code>library(scads)
+res &lt;- scads(count_matrix, nTopics = 5, n_s = 1000, baseline_method = &quot;gc&quot;,
+             sumstats_dir = run_dir, gwas_trait = &quot;SIM_causal_k3&quot;,   # &quot;SIM_causal_k1k3&quot; in Setting 3
+             gwas_nsamps = 45000, outdir = run_dir,
+             polyfun_code_dir = polyfun, ldsc_code_dir = ldsc, onekg_path = onekg_prefix,
+             baseline_dir = baselineLD_prefix, frqfile_pref = frq_prefix, hm3_snps = hm3_list,
+             weights_pref = weights_prefix)</code></pre>
+<p><strong>3. GWAS replicates.</strong> Each setting has 20 further
+GWAS: a new phenotype seed on the same scATAC-seq data, the GWAS and
+S-LDSC of each topic with the topic annotations of step 2 (the topic
+model is not refitted; <code>01_gwas_replicate.sh</code>).
+<code>01_submit_replicates.sh</code> submits these and steps 4-7 for all
+runs.</p>
+<pre class="bash"><code>bash code/figure2/01_gwas_replicate.sh sim  fig2a_c 1003         # phenotype, seed 1003 of Setting 1
+bash code/figure2/01_gwas_replicate.sh gwas fig2a_c 1003 &lt;chr&gt;   # PLINK 2, chromosomes 1-22
+bash code/figure2/01_gwas_replicate.sh post fig2a_c 1003         # summary statistics, S-LDSC of each topic</code></pre>
+<p><strong>4. True cell scores.</strong> The truth is computed from the
+simulated quantities in the same form as the SCADS score, <span
+class="math inline">\(t_i = \sum_k L_{ik} a_k e_k / \sum_k L_{ik}
+a_k\)</span>: <span class="math inline">\(L_{ik}\)</span> is the
+simulated proportion of topic <span class="math inline">\(k\)</span> in
+cell <span class="math inline">\(i\)</span>, <span
+class="math inline">\(a_k\)</span> the expected number of SNPs in the
+open chromatin of topic <span class="math inline">\(k\)</span> and <span
+class="math inline">\(e_k\)</span> the realised per-SNP heritability
+enrichment of the simulated causal effects in that open chromatin. The
+same script reads the S-LDSC topic enrichments and rebuilds their
+covariance from the block jackknife
+(<code>02_generator_truth.R</code>).</p>
+<pre class="bash"><code>Rscript code/figure2/02_generator_truth.R fig2a_c original   # or a replicate seed</code></pre>
+<p><strong>5. SCADS cell scores.</strong> With scads 0.9.1, the score of
+cell <span class="math inline">\(i\)</span> is <span
+class="math inline">\(\sum_k W_{ik} e_k\)</span>, with <span
+class="math inline">\(W\)</span> the topic loadings weighted by the
+number of peaks of each topic and normalised by cell, and <span
+class="math inline">\(e_k\)</span> the topic enrichments; cells are
+tested one-sided and called at FDR &lt; 0.05. By default the enrichments
+are those of S-LDSC. If the S-LDSC estimates rank the top 10% of cells
+unreliably (rank FDR &gt; 0.1), SCADS uses the enrichments estimated
+from fine-mapped variants instead, when their rank FDR is lower
+(<code>select_enrichment()</code>; fine-mapping from step 6)
+(<code>03_scads_scores.R</code>).</p>
+<pre class="r"><code>fm  &lt;- finemap_enrichment(finemapped_variants,                    # SuSiE PIPs (step 6)
+                          read_topic_beds(run_dir, nTopics = 5),
+                          read_finemap_reference(ldscore_dir = ldscore_dir))
+sel &lt;- select_enrichment(list(enrichment = E, Sigma = Sigma, small = small),   # S-LDSC (step 4)
+                         list(enrichment = fm$enrichment, Sigma = fm$Sigma),
+                         W = W, small = small, gate = 0.1, n_draws = 5000, seed = 1)
+score &lt;- sel$cells$cs; fdr &lt;- sel$cells$fdr_cell</code></pre>
+<p><strong>6. SCAVENGE.</strong> For each GWAS, the loci with a variant
+at p ≤ 10<sup>-6</sup> are fine-mapped with SuSiE (L = 1) and UK Biobank
+LD, and SCAVENGE scores the cells from the variants with PIP &gt; 0.001
+(<code>04_scavenge_one.sh</code> and <code>scavenge/</code>).</p>
+<pre class="bash"><code>bash code/figure2/04_scavenge_one.sh fig2a_c_1003 &lt;gwas_dir&gt; &lt;SE_7KCx260KP_5T.rds&gt; &lt;out_dir&gt; \
+  code/figure2/scavenge &lt;ld_block_dir&gt; &lt;scratch_dir&gt; 1</code></pre>
+<p><strong>7. Processed results.</strong> <code>06_collect.R</code>
+writes the files in <code>output/figure2/</code>: per cell, the UMAP
+coordinates, truth, SCADS score and FDR, and SCAVENGE TRS of the GWAS
+shown (<code>fig2_cells.rds</code>); per GWAS, the Spearman r and the
+AUC of both scores against the truth (<code>fig2_runs.tsv</code>); and
+the settings (<code>fig2_settings.tsv</code>). The AUC treats the score
+as a classifier of the 5% of cells with the highest true score. The UMAP
+of the simulated cells was computed once with Seurat and Signac (13,000
+most variable peaks, TF-IDF, LSI, UMAP on 30 LSI dimensions;
+<code>05_umap.R</code>). Rerunning <code>05_umap.R</code> with our
+current software gives the same groups of cells in a different
+arrangement; the panels use the original coordinates, stored in
+<code>fig2_cells.rds</code>.</p>
+<pre class="r"><code>runs &lt;- read.delim(&quot;output/figure2/fig2_runs.tsv&quot;, colClasses = c(run = &quot;character&quot;))
+sm &lt;- do.call(rbind, lapply(split(runs, runs$setting), function(x) {
+  r &lt;- x[!x$shown, ]; o &lt;- x[x$shown, ]
+  data.frame(setting = x$setting[1],
+             scads = sprintf(&quot;%.2f (%.2f)&quot;, o$scads_r, median(r$scads_r)),
+             scavenge = sprintf(&quot;%.2f (%.2f)&quot;, o$scavenge_r, median(r$scavenge_r)),
+             scads_auc = sprintf(&quot;%.3f (%.3f)&quot;, o$scads_auc, median(r$scads_auc)),
+             scavenge_auc = sprintf(&quot;%.2f (%.2f)&quot;, o$scavenge_auc, median(r$scavenge_auc)),
+             fine_mapped = sum(r$scads_version == &quot;fine-mapped&quot;))
+}))
+knitr::kable(sm, row.names = FALSE,
+             col.names = c(&quot;Setting&quot;, &quot;SCADS r&quot;, &quot;SCAVENGE r&quot;, &quot;SCADS AUC&quot;, &quot;SCAVENGE AUC&quot;,
+                           &quot;Replicates with fine-mapped enrichments&quot;))</code></pre>
+<table>
+<colgroup>
+<col width="8%" />
+<col width="12%" />
+<col width="12%" />
+<col width="14%" />
+<col width="13%" />
+<col width="40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">Setting</th>
+<th align="left">SCADS r</th>
+<th align="left">SCAVENGE r</th>
+<th align="left">SCADS AUC</th>
+<th align="left">SCAVENGE AUC</th>
+<th align="right">Replicates with fine-mapped enrichments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="left">0.83 (0.89)</td>
+<td align="left">0.17 (0.28)</td>
+<td align="left">0.998 (0.998)</td>
+<td align="left">0.73 (0.77)</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="left">0.78 (0.87)</td>
+<td align="left">0.26 (0.36)</td>
+<td align="left">0.996 (0.999)</td>
+<td align="left">0.71 (0.83)</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="left">0.90 (0.91)</td>
+<td align="left">0.33 (0.34)</td>
+<td align="left">0.999 (0.996)</td>
+<td align="left">0.81 (0.78)</td>
+<td align="right">8</td>
+</tr>
+</tbody>
+</table>
+<p>Values for the GWAS shown, with the median over the 20 replicates in
+brackets. In the three GWAS shown, SCADS uses the S-LDSC enrichments and
+calls 7,500 of the 7,500 cells significant.</p>
+</div>
+<div id="panels" class="section level1">
+<h1>Panels</h1>
+<pre class="r"><code>source(&quot;code/figure2/fig2_panels.R&quot;)   # plotting functions
+cells &lt;- readRDS(&quot;output/figure2/fig2_cells.rds&quot;)
+runs  &lt;- read.delim(&quot;output/figure2/fig2_runs.tsv&quot;, colClasses = c(run = &quot;character&quot;))</code></pre>
+<p>Colours run from white to purple over the range of each panel; for
+the truth and the SCADS score, a range narrower than 5 is widened to 5
+around its middle, so that similar values look similar. Cells with SCADS
+FDR ≥ 0.05 would be grey (NS). In the strips, each column has its own
+0-1 axis.</p>
+<div id="setting-1-a-c" class="section level2">
+<h2>Setting 1 (a-c)</h2>
+<pre class="r"><code>setting_row(cells, runs, 1, c(&quot;a.&quot;, &quot;b.&quot;, &quot;c.&quot;))</code></pre>
+<p><img src="figure/figure2.Rmd/panel-a-c-1.png" alt="" width="1590" style="display: block; margin: auto;" /></p>
+</div>
+<div id="setting-2-d-f" class="section level2">
+<h2>Setting 2 (d-f)</h2>
+<pre class="r"><code>setting_row(cells, runs, 2, c(&quot;d.&quot;, &quot;e.&quot;, &quot;f.&quot;))</code></pre>
+<p><img src="figure/figure2.Rmd/panel-d-f-1.png" alt="" width="1590" style="display: block; margin: auto;" /></p>
+</div>
+<div id="setting-3-g-i" class="section level2">
+<h2>Setting 3 (g-i)</h2>
+<pre class="r"><code>setting_row(cells, runs, 3, c(&quot;g.&quot;, &quot;h.&quot;, &quot;i.&quot;))</code></pre>
+<p><img src="figure/figure2.Rmd/panel-g-i-1.png" alt="" width="1590" style="display: block; margin: auto;" /></p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.3.2 (2023-10-31)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS Sonoma 14.6.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] patchwork_1.3.2 cowplot_1.2.0   ggplot2_3.5.2   workflowr_1.7.1
+
+loaded via a namespace (and not attached):
+ [1] sass_0.4.10        generics_0.1.4     lattice_0.21-9     stringi_1.8.7     
+ [5] digest_0.6.39      magrittr_2.0.3     evaluate_1.0.5     grid_4.3.2        
+ [9] RColorBrewer_1.1-3 fastmap_1.2.0      Matrix_1.6-1.1     rprojroot_2.0.4   
+[13] jsonlite_2.0.0     processx_3.8.5     whisker_0.4.1      ps_1.8.1          
+[17] promises_1.5.0     httr_1.4.8         mgcv_1.9-0         scales_1.4.0      
+[21] jquerylib_0.1.4    cli_3.6.5          rlang_1.1.6        splines_4.3.2     
+[25] withr_3.0.2        cachem_1.1.0       yaml_2.3.12        otel_0.2.0        
+[29] tools_4.3.2        dplyr_1.1.4        httpuv_1.6.15      vctrs_0.6.5       
+[33] R6_2.6.1           lifecycle_1.0.5    git2r_0.36.2       stringr_1.6.0     
+[37] fs_1.6.6           pkgconfig_2.0.3    callr_3.7.6        pillar_1.11.1     
+[41] bslib_0.10.0       later_1.4.8        gtable_0.3.6       glue_1.8.0        
+[45] Rcpp_1.1.0         xfun_0.52          tibble_3.3.1       tidyselect_1.2.1  
+[49] rstudioapi_0.17.1  knitr_1.51         farver_2.1.2       nlme_3.1-163      
+[53] htmltools_0.5.9    rmarkdown_2.29     labeling_0.4.3     compiler_4.3.2    
+[57] getPass_0.2-4     </code></pre>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

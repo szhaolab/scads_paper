@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Figure 5: IBD relevance in CD8+ central memory T cells</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">scads_paper</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Figure 5: IBD relevance in CD8+ central
+memory T cells</h1>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-21
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 2
+</p>
+<p>
+<strong>Knit directory:</strong> <code>scads_paper/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongobjectspresent">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>Environment:</strong> objects present
+</a>
+</p>
+</div>
+<div id="strongEnvironmentstrongobjectspresent"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+The global environment had objects present when the code in the R
+Markdown file was run. These objects can affect the analysis in your R
+Markdown file in unknown ways. For reproduciblity it’s best to always
+run the code in an empty environment. Use <code>wflow_publish</code> or
+<code>wflow_build</code> to ensure that the code is always run in an
+empty environment.
+</p>
+<p>
+The following objects were defined in the global environment when these
+results were created:
+</p>
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th style="text-align:left;">
+Name
+</th>
+<th style="text-align:left;">
+Class
+</th>
+<th style="text-align:left;">
+Size
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+auc
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+1.6 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+blue
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cells
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+9.6 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+dend
+</td>
+<td style="text-align:left;">
+dendrogram
+</td>
+<td style="text-align:left;">
+12.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+dend_segments
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+100.1 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+fig4_bars
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+236 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+fig4_dendrogram
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+2.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+fig4_heatmap
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+292 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+fig4_matrix
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+17.1 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+fig4_summary
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+151 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+g
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+green
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_cell
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_nocall
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_ns
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+120 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hema
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+4.9 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+het
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+11 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+het_m
+</td>
+<td style="text-align:left;">
+matrix;array
+</td>
+<td style="text-align:left;">
+4 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+inset_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+106.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+lab
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+704 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+mean_m
+</td>
+<td style="text-align:left;">
+matrix;array
+</td>
+<td style="text-align:left;">
+4 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+methods
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+648 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+MIN_SIG_CELLS
+</td>
+<td style="text-align:left;">
+numeric
+</td>
+<td style="text-align:left;">
+56 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+mono_box
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+1.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+orange
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+purple
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+304 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+range_m
+</td>
+<td style="text-align:left;">
+matrix;array
+</td>
+<td style="text-align:left;">
+4 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rank_bar
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+156.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+ref
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+560 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+1.9 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc_auc
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+22.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc_curve
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+30.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc_draw
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+60.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+runs
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+7.6 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+s
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+15.8 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+score_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+45.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+setting_row
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+39 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sim
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+135.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sim_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+98.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sm
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2.4 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+st
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+strip_column
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+111.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+strip_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+38 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+swarm
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+98.5 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+ticks3
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+78.8 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+top_share
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+10.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+tr
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+4.8 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+traits
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+560 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+truth_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+5.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+umap_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+176.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+umap_score
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+51.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+widen
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+9.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+with_legend
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+29.6 Kb
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20260323code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20260323)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20260323code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20260323)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    .claude/
+    Ignored:    code/.DS_Store
+
+Untracked files:
+    Untracked:  analysis/figure2.Rmd
+    Untracked:  analysis/figure3.Rmd
+    Untracked:  analysis/figure4.Rmd
+    Untracked:  analysis/figure5.Rmd
+    Untracked:  analysis/figure6.Rmd
+    Untracked:  code/figure2/
+    Untracked:  code/figure3/
+    Untracked:  code/figure4/
+    Untracked:  code/figure5/
+    Untracked:  code/figure6/
+    Untracked:  output/figure2/
+    Untracked:  output/figure3/
+    Untracked:  output/figure4/
+    Untracked:  output/figure5/
+    Untracked:  output/figure6/
+
+Unstaged changes:
+    Modified:   README.md
+    Modified:   analysis/index.Rmd
+
+Staged changes:
+    Renamed1:   analysis/Hema_traits2.Rmd
+    Renamed2:   archive/original_submission/Hema_traits2.Rmd
+    Renamed1:   analysis/abstract_p1_r2b_new6.Rmd
+    Renamed2:   archive/original_submission/abstract_p1_r2b_new6.Rmd
+    Renamed1:   analysis/abstract_p3_r2_new4.Rmd
+    Renamed2:   archive/original_submission/abstract_p3_r2_new4.Rmd
+    Renamed1:   analysis/scads_p2a2_add.Rmd
+    Renamed2:   archive/original_submission/scads_p2a2_add.Rmd
+    Renamed1:   analysis/scads_p3_setup2_final.Rmd
+    Renamed2:   archive/original_submission/scads_p3_setup2_final.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<p>Figure 5 follows the SCADS score for inflammatory bowel disease (IBD)
+into the CD8+ central memory (CM) T cells of the healthy hematopoiesis
+scATAC-seq data. Panel <strong>a</strong> shows the score on the UMAP of
+all cells, with the CD8+ CM cells enlarged; panel <strong>b</strong>
+orders the CD8+ CM cells by score and shows the loadings of the topics
+that follow it. Fine-mapped IBD variants whose accessibility changes
+steadily across five score bins of these cells are linked to their
+target genes, which are tested for enrichment in TF regulons (panel
+<strong>c</strong>). Panel <strong>d</strong> shows one such variant,
+rs7933433 near <em>ETS1</em>: its fine-mapping and its accessibility in
+four score bins.</p>
+<pre class="r"><code>library(data.table); library(ggplot2); library(patchwork); library(knitr)
+source(&quot;code/figure5/fig5_plots.R&quot;)      # plot definitions of all panels
+d5 &lt;- &quot;output/figure5&quot;                   # processed results read by this page</code></pre>
+<details>
+<summary>
+Plot definitions (<code>code/figure5/fig5_plots.R</code>)
+</summary>
+<pre class="r"><code># fig5_plots.R -- plot definitions for Figure 5 (IBD in CD8+ central memory T cells); sourced by analysis/figure5.Rmd.
+#  a  fig5a_main(): every cell on the UMAP; cells with BH FDR &lt; 0.05 coloured by SCADS score (purple ramp from 3 to the
+#     maximum, lower scores squished), the others dark grey (&quot;NS&quot;); the pink box marks the window of the inset.
+#     fig5a_inset(): the CD8+ CM cells (24_CD8.CM) in the window UMAP1 7 to 15, UMAP2 -2 to 4, coloured over their score range.
+#  b  fig5b(): the 24_CD8.CM cells ordered by score: the score (red bars) and the loadings of the topics whose Pearson
+#     correlation with the score across these cells has |r| &gt;= 0.22 (topic_cor()), ordered by |r|, in viridis colours.
+#  c  fig5c(): DoRothEA regulons at FDR &lt; 0.1; x = fold enrichment (k / n) / (K / N) on an axis that starts at 1 (no
+#     enrichment); colour = FDR; size = number of target genes in the regulon; ETS-family TFs in red.
+#  d  fig5d_tracks(): accessibility around rs7933433 in nb equal-sized score bins of the CD8+ CM cells (the lower part of d;
+#     the PIP track above it is drawn by 07_pip_track.R).
+suppressPackageStartupMessages({ library(ggplot2); library(data.table); library(patchwork); library(viridisLite) })
+
+PURPLE &lt;- c(&quot;white&quot;, &quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;); GREY &lt;- &quot;darkgray&quot;
+PINK &lt;- &quot;#F2CFEE&quot;                                                  # frame of the inset
+WIN &lt;- list(x = c(7, 15), y = c(-2, 4)); CT &lt;- &quot;24_CD8.CM&quot;
+ETS_RE &lt;- &quot;^(ETS[0-9]|ETV[0-9]|ELF[0-9]|ELK[0-9]|FLI1|ERG|GABPA|SPI1|SPIB|EHF)$&quot;
+in_win &lt;- function(d) d$BioClassification == CT &amp; d$UMAP1 &gt;= WIN$x[1] &amp; d$UMAP1 &lt;= WIN$x[2] &amp;
+  d$UMAP2 &gt;= WIN$y[1] &amp; d$UMAP2 &lt;= WIN$y[2]
+theme_umap &lt;- function(base = 11) theme_minimal(base_size = base) +
+  theme(axis.title = element_blank(), axis.text = element_blank(), panel.grid.minor = element_blank())
+
+## a ---------------------------------------------------------------------------------------------------------------------
+fig5a_main &lt;- function(cells, size = 0.2, stroke = 0.5, base = 11, box = TRUE) {
+  d &lt;- data.table(UMAP1 = cells$UMAP1, UMAP2 = cells$UMAP2, sig = ifelse(cells$fdr &lt; 0.05, cells$cs, NA_real_))
+  p &lt;- ggplot(d, aes(UMAP1, UMAP2, colour = sig)) + geom_point(size = size, stroke = stroke, shape = 19) +
+    scale_colour_gradientn(colours = PURPLE, limits = c(3, max(d$sig, na.rm = TRUE)), oob = scales::squish,
+                           na.value = GREY, name = &quot;SCADS\nscore&quot;) +
+    geom_point(data = data.frame(UMAP1 = NA_real_, UMAP2 = NA_real_, k = &quot;NS&quot;), aes(UMAP1, UMAP2, fill = k),
+               inherit.aes = FALSE, shape = 22, size = 3, colour = NA, na.rm = TRUE) +     # legend key for NS cells
+    scale_fill_manual(values = c(NS = GREY), name = NULL) +
+    guides(colour = guide_colourbar(order = 1), fill = guide_legend(order = 2)) + theme_umap(base)
+  if (box) p &lt;- p + annotate(&quot;rect&quot;, xmin = WIN$x[1], xmax = WIN$x[2], ymin = WIN$y[1], ymax = WIN$y[2],
+                             fill = NA, colour = PINK, linewidth = 0.6)
+  p
+}
+
+fig5a_inset &lt;- function(cells, size = 1.5, stroke = 0.5, base = 11) {
+  d &lt;- cells[in_win(cells)]
+  ggplot(d, aes(UMAP1, UMAP2, colour = cs)) + geom_point(size = size, stroke = stroke, shape = 19) +
+    scale_colour_gradientn(colours = PURPLE, limits = range(d$cs), name = &quot;SCADS\nscore&quot;) + theme_umap(base)
+}
+
+## b ---------------------------------------------------------------------------------------------------------------------
+topic_cor &lt;- function(cells, L) {                         # L: loadings of the 24_CD8.CM cells, in their order in `cells`
+  s &lt;- cells[BioClassification == CT]$cs
+  r &lt;- apply(L, 2, function(l) cor(s, l)); data.table(topic = names(r), r = unname(r))[order(-abs(r))]
+}
+
+fig5b &lt;- function(cells, L, topics = topic_cor(cells, L)[abs(r) &gt;= 0.22, topic], base = 11,
+                  heights = c(2, rep(1, length(topics))), score_lab = &quot;SCADS\nscore&quot;) {
+  s &lt;- cells[BioClassification == CT]$cs; o &lt;- order(s)
+  d &lt;- data.table(i = seq_along(o), score = s[o], L[o, topics, drop = FALSE])
+  col &lt;- viridis(length(topics))
+  th &lt;- theme_classic(base_size = base) +
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
+          axis.title.y = element_text(angle = 0, vjust = 0.5, hjust = 0, margin = margin(r = 6)),
+          axis.text.y = element_text(colour = &quot;black&quot;), plot.margin = margin(1, 4, 1, 2))
+  bars &lt;- function(v, fill, alpha, lab) ggplot(d, aes(i, .data[[v]])) + geom_col(fill = fill, alpha = alpha, width = 1) +
+    scale_x_continuous(expand = c(0, 0)) + labs(x = NULL, y = lab) + th +
+    scale_y_continuous(expand = c(0, 0), limits = c(0, max(d[[v]])),
+                       breaks = scales::breaks_extended(n = if (v == &quot;score&quot;) 4 else 3),
+                       labels = scales::label_number(drop0trailing = TRUE))
+  pl &lt;- c(list(bars(&quot;score&quot;, &quot;red&quot;, 0.7, score_lab)),
+          lapply(seq_along(topics), function(j) bars(topics[j], col[j], 0.8, sub(&quot;^k&quot;, &quot;Topic &quot;, topics[j]))))
+  pl[[length(pl)]] &lt;- pl[[length(pl)]] + theme(axis.line.x = element_line())
+  wrap_plots(pl, ncol = 1, heights = heights)
+}
+
+## c ---------------------------------------------------------------------------------------------------------------------
+# d: enrichment table (05_target_genes_regulons.R) with term, k, GeneRatio (&quot;k/n&quot;), BgRatio (&quot;K/N&quot;) and FDR.
+fig5c &lt;- function(d, fdr_cut = 0.1, base = 14, size_breaks = c(2, 4, 6, 8), ylab = &quot;TF Regulon&quot;) {
+  d &lt;- as.data.table(d)[FDR &lt; fdr_cut]
+  ratio &lt;- function(x) { p &lt;- tstrsplit(x, &quot;/&quot;); as.numeric(p[[1]]) / as.numeric(p[[2]]) }
+  d[, fold := ratio(GeneRatio) / ratio(BgRatio)]
+  d[, lab := factor(term, levels = term[order(fold)])]; lv &lt;- levels(d$lab)
+  ggplot(d, aes(x = fold, y = lab)) + geom_point(aes(colour = FDR, size = k)) +
+    scale_y_discrete(limits = lv) +
+    scale_color_gradient(low = &quot;darkred&quot;, high = &quot;lightblue&quot;, name = &quot;FDR&quot;, limits = c(0, fdr_cut)) +
+    scale_size_continuous(name = &quot;Overlap Genes&quot;, breaks = size_breaks, limits = c(1, 8)) +
+    scale_x_continuous(limits = c(1, NA), expand = expansion(mult = c(0.02, 0.05)),
+                       breaks = function(l) sort(unique(c(1, setdiff(pretty(l), 0))))) +
+    labs(x = &quot;Fold enrichment&quot;, y = ylab) + theme_bw(base_size = base) +
+    theme(axis.title = element_text(size = base + 1), axis.text = element_text(size = base - 1),
+          axis.text.y = element_text(colour = ifelse(grepl(ETS_RE, lv), &quot;#c0392b&quot;, &quot;grey10&quot;)),
+          legend.title = element_text(size = base - 1), legend.text = element_text(size = base - 2))
+}
+
+## d ---------------------------------------------------------------------------------------------------------------------
+# cells: the CD8+ CM cells (cell, score, lib = reads in peaks); ins: Tn5 insertion sites (cell, pos) within 5 kb of the
+# variant; peak: c(start, end) of the peak containing the variant. Cells are split by score rank into nb equal-sized bins.
+# Track: insertions within 75 bp of each position (20 bp steps), per 100 bp and per million reads of the bin, on one
+# scale; dotted red line = the variant. ATAC (CPM): insertions in the peak per million reads of the bin.
+fig5d_tracks &lt;- function(cells, ins, peak, snp_bp = 128194450, W = c(snp_bp - 2000, snp_bp + 2500), nb = 4, base = 7) {
+  d &lt;- copy(as.data.table(cells))[, bin := cut(frank(score, ties.method = &quot;first&quot;), nb, labels = FALSE)]
+  tl &lt;- d[, .(lib = sum(lib), lo = min(score), hi = max(score)), by = bin][order(bin)]
+  i2 &lt;- merge(as.data.table(ins), d[, .(cell, bin)], by = &quot;cell&quot;)
+  cen &lt;- seq(W[1], W[2], by = 20); bw &lt;- 150
+  cov &lt;- rbindlist(lapply(seq_len(nb), function(t) { ps &lt;- i2[bin == t, pos]
+    data.table(bin = t, pos = cen, cpm = sapply(cen, function(cc) sum(abs(ps - cc) &lt;= bw / 2)) / tl$lib[t] * 1e6 / (bw / 100)) }))
+  pk &lt;- i2[pos &gt;= peak[1] &amp; pos &lt;= peak[2], .N, by = bin]
+  tl[, `:=`(peak_cpm = pk$N[match(bin, pk$bin)] / lib * 1e6, lab = sprintf(&quot;Bin %d (%.1f–%.1f)&quot;, bin, lo, hi))]
+  lv &lt;- tl$lab; cov[, lab := factor(tl$lab[bin], levels = lv)]
+  ymax &lt;- max(cov$cpm) * 1.05; xr &lt;- W / 1e6; xv &lt;- xr[2] + 0.17 * diff(xr)
+  vals &lt;- data.table(lab = factor(lv, levels = lv), x = xv, y = ymax / 2, txt = sprintf(&quot;%.0f&quot;, tl$peak_cpm))
+  head &lt;- data.table(lab = factor(lv[1], levels = lv), x = xv, y = ymax * 1.18, txt = &quot;ATAC (CPM)&quot;)
+  ggplot(cov, aes(pos / 1e6, cpm)) +
+    geom_area(aes(fill = lab), colour = NA) +
+    geom_vline(xintercept = snp_bp / 1e6, colour = &quot;#c0392b&quot;, linewidth = 0.25, linetype = &quot;12&quot;) +
+    geom_text(data = vals, aes(x, y, label = txt), size = base / .pt) +
+    geom_text(data = head, aes(x, y, label = txt), vjust = 0, size = base / .pt) +
+    facet_grid(lab ~ ., switch = &quot;y&quot;) +
+    scale_fill_manual(values = grDevices::colorRampPalette(c(&quot;#C8B5FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;))(nb), guide = &quot;none&quot;) +
+    scale_x_continuous(breaks = c(128.193, 128.194, 128.195, 128.196), labels = c(&quot;128.193&quot;, &quot;&quot;, &quot;128.195&quot;, &quot;&quot;), expand = c(0, 0)) +
+    scale_y_continuous(expand = c(0, 0)) +
+    coord_cartesian(xlim = xr, ylim = c(0, ymax), clip = &quot;off&quot;) +
+    labs(x = NULL, y = NULL, title = &quot;SCADS score&quot;) +
+    theme_classic(base_size = base) +
+    theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), axis.line.y = element_blank(),
+          axis.text.x = element_text(colour = &quot;black&quot;, size = base), axis.line.x = element_line(linewidth = 0.35),
+          axis.ticks.x = element_line(linewidth = 0.35), strip.placement = &quot;outside&quot;, strip.background = element_blank(),
+          strip.text.y.left = element_text(angle = 0, hjust = 0, size = base, margin = margin(r = 6)),
+          plot.title = element_text(size = base, face = &quot;plain&quot;, hjust = 0, margin = margin(b = 2)),
+          plot.title.position = &quot;plot&quot;, panel.spacing = unit(3, &quot;pt&quot;), plot.margin = margin(4, 48, 3, 3))
+}</code></pre>
+</details>
+<div id="inputs" class="section level2">
+<h2>Inputs</h2>
+<ul>
+<li><strong>scATAC-seq:</strong> healthy human hematopoiesis (Granja et
+al. 2019, GEO GSE139369): counts of 452,004 peaks in 33,819 cells of
+bone marrow, CD34+ and peripheral blood samples, with the authors’ UMAP
+coordinates and cell-type labels (CD8+ CM T cells:
+<code>24_CD8.CM</code>), and the per-sample fragment files for panel
+d. All coordinates are hg19.</li>
+<li><strong>IBD GWAS:</strong> de Lange et al. 2017 (GWAS Catalog
+GCST004131; 25,042 cases and 34,915 controls of European ancestry),
+summary statistics from IEU OpenGWAS
+(<code>ebi-a-GCST004131</code>).</li>
+<li><strong>LD references:</strong> 1000 Genomes Phase 3 Europeans with
+the baseline-LD v2.2 model for S-LDSC; UK Biobank LD matrices (b37,
+distributed with PolyFun) with the baseline-MAF-LD model for
+fine-mapping.</li>
+<li><strong>TF regulons:</strong> DoRothEA TF-target pairs of confidence
+levels A to C, from OmniPath (429 TFs, 32,286 pairs;
+<code>output/figure5/dorothea_ABC.tsv</code>).</li>
+<li><strong>Variant-to-gene links</strong> for the fine-mapped variants
+(<code>output/figure5/fig5c_v2g_links.tsv</code>): ENCODE-rE2G
+enhancer-gene predictions in 11 CD8+ T-cell biosamples (score ≥ 0.6),
+cS2G (score ≥ 0.5), CD8+ T-cell eQTLs (TenK10K, OneK1K, DICE, sc-eQTLGen
+and the eQTL Catalogue) and the nearest genes.</li>
+</ul>
+</div>
+<div id="running-scads-and-the-variant-analyses" class="section level2">
+<h2>Running SCADS and the variant analyses</h2>
+<p>These steps ran on a computing cluster. The scripts are in
+<code>code/figure5/</code>, whose <code>README.md</code> lists the
+order, the commands and the packages; each step writes the small tables
+in <code>output/figure5/</code> that the panels below are drawn from.
+The code in this section is shown, not run.</p>
+<p><strong>1. SCADS.</strong> <code>01_scads_workflow/</code> is a
+Snakemake workflow that runs <code>scads::scads()</code> on the
+hematopoiesis counts and the IBD summary statistics: a topic model with
+K = 25 topics (fastTopics), the peaks specific to each topic, and S-LDSC
+on each topic’s peaks with the baseline-LD v2.2 model.</p>
+<pre class="bash"><code>snakemake -s code/figure5/01_scads_workflow/Snakefile --configfile code/figure5/01_scads_workflow/config_IBD_hema.yaml -j 1</code></pre>
+<p><strong>2. Cell scores</strong> (<code>02_cell_scores.R</code>). Each
+cell’s score combines its topic loadings with the raw S-LDSC enrichments
+of the 25 topics; the test of the score is one-sided and uses the
+block-jackknife covariance of the enrichment estimates. Cells with
+Benjamini-Hochberg (BH) FDR &lt; 0.05 are significant.</p>
+<pre class="r"><code>jk &lt;- ldsc_jackknife_cov(ldsc_res_dir = RUN, trait = &quot;IBD&quot;, nTopics = 25, baseline_prefix = BASELINE_PREFIX,
+                         frq_prefix = FRQ_PREFIX)
+cs_res &lt;- get_cs(topic_res = out1, ldsc_res_dir = RUN, trait = &quot;IBD&quot;, nTopics = 25, Sigma = jk$Sigma,
+                 alternative = &quot;greater&quot;, baseline_prefix = BASELINE_PREFIX, frq_prefix = FRQ_PREFIX, fdr_draws = 0)
+fdr &lt;- p.adjust(cs_res$p_cell, &quot;BH&quot;)</code></pre>
+<p><strong>3. Fine-mapping</strong> (<code>03_finemapping/</code>,
+Snakemake). PolyFun estimates per-SNP priors from the baseline-MAF-LD
+annotations and the peaks of the 19 topics whose S-LDSC enrichment for
+IBD has p &lt; 0.05; SuSiE (L = 5) then fine-maps the 134 regions with a
+genome-wide significant SNP (p &lt; 5 × 10<sup>-8</sup>; European LD
+blocks, <code>output/figure5/IBD_finemapping_loci.txt</code>) with UK
+Biobank LD and N = 59,957. A SNP in more than one region keeps its
+largest posterior inclusion probability (PIP).</p>
+<pre class="bash"><code>snakemake -s code/figure5/03_finemapping/polyfun_susie_pipeline.smk \
+  --configfile code/figure5/03_finemapping/config_IBD_hema_ukbLD.yaml --jobs 80 --latency-wait 60</code></pre>
+<p><strong>4. Accessibility across score bins</strong>
+(<code>04_variant_bins.R</code>). The 1,685 CD8+ CM cells in the window
+of panel a’s inset are split by SCADS score into five equal-sized bins.
+Every fine-mapped variant with PIP &gt; 0.3 that lies in a peak with at
+least 10 reads in these cells is tested: in each bin, CPM is the number
+of reads of the variant’s peak per million reads in peaks of the bin,
+and r is the Pearson correlation of the five CPMs with the bin order 1
+to 5. Variants with CPM ≥ 5 in at least two bins and |r| &gt; 0.8 are
+kept.</p>
+<pre class="r"><code>bins &lt;- ntile(score, 5)                                     # five equal-sized score bins
+binlib &lt;- tapply(lib, bins, sum)                            # lib: reads in peaks of each cell
+cpm &lt;- as.numeric(tapply(y, bins, sum) / binlib * 1e6)      # y: reads of the variant&#39;s peak in each cell
+r &lt;- cor(1:5, cpm)
+selected &lt;- sum(cpm &gt;= 5) &gt;= 2 &amp; abs(r) &gt; 0.8</code></pre>
+<p><strong>5. Target genes and regulon enrichment</strong>
+(<code>05_target_genes_regulons.R</code>). Each selected variant takes
+the protein-coding genes linked to it by CD8+ T-cell ENCODE-rE2G, cS2G
+or CD8+ T-cell eQTLs (a variant without such a link would take its
+nearest protein-coding gene). The target genes are tested for enrichment
+in each DoRothEA regulon with a hypergeometric test against all genes of
+the collection (<code>clusterProfiler::enricher</code>), for regulons of
+5 to 3,000 genes, with BH FDR over all of these regulons.</p>
+<pre class="r"><code>e &lt;- enricher(G, TERM2GENE = dorothea, minGSSize = 5, maxGSSize = 3000, pvalueCutoff = 1, qvalueCutoff = 1)
+x &lt;- as.data.table(e@result)
+x[, FDR := p.adjust(pvalue, &quot;BH&quot;, n = n_eligible)]          # n_eligible: regulons of 5-3,000 genes</code></pre>
+<p><strong>6. Panel d.</strong> <code>06_rs7933433_insertions.R</code>
+reads the Tn5 insertion sites (both ends of each fragment) within 5 kb
+of rs7933433 for the 1,685 cells from the fragment files;
+<code>07_pip_track.R</code> draws the PIP track with locuszoomr (code
+under panel d).</p>
+</div>
+<div id="panels" class="section level2">
+<h2>Panels</h2>
+<pre class="r"><code>ab &lt;- readRDS(file.path(d5, &quot;fig5ab_cells.rds&quot;))                  # 02_cell_scores.R
+cells &lt;- ab$cells; L &lt;- ab$L_cd8cm
+vb &lt;- fread(file.path(d5, &quot;fig5c_variant_bins.tsv&quot;))              # 04_variant_bins.R
+tg &lt;- fread(file.path(d5, &quot;fig5c_target_genes.tsv&quot;))              # 05_target_genes_regulons.R
+en &lt;- fread(file.path(d5, &quot;fig5c_dorothea_enrichment.tsv&quot;))       # 05_target_genes_regulons.R
+cd8 &lt;- fread(file.path(d5, &quot;fig5d_cd8cm_cells.tsv&quot;))              # 04_variant_bins.R
+ins &lt;- fread(file.path(d5, &quot;fig5d_rs7933433_insertions.tsv&quot;))     # 06_rs7933433_insertions.R
+pk &lt;- as.integer(strsplit(vb[SNP == &quot;rs7933433&quot;]$peak, &quot;_&quot;)[[1]][2:3])   # the peak containing rs7933433
+n_dor &lt;- as.integer(tstrsplit(en$GeneRatio[1], &quot;/&quot;)[[2]])          # target genes in DoRothEA</code></pre>
+<div id="a" class="section level3">
+<h3>a</h3>
+<p>32,920 of the 33,819 cells are significant (FDR &lt; 0.05) and
+coloured by score; the others are grey (NS). The pink box marks the
+window (UMAP1 7 to 15, UMAP2 −2 to 4) whose 1,685 CD8+ CM cells are
+enlarged in the inset, coloured over their own score range.</p>
+<pre class="r"><code>pm &lt;- fig5a_main(cells, size = 0.12, stroke = 0.35) +
+  guides(colour = guide_colourbar(order = 1, barheight = unit(1.3, &quot;in&quot;), barwidth = unit(0.15, &quot;in&quot;))) +
+  theme(legend.justification = c(0, 0.1))
+pi &lt;- fig5a_inset(cells, size = 0.5, stroke = 0.25, base = 9) +
+  guides(colour = guide_colourbar(barheight = unit(0.75, &quot;in&quot;), barwidth = unit(0.12, &quot;in&quot;))) +
+  theme(plot.background = element_rect(colour = PINK, linewidth = 1.2, fill = &quot;white&quot;), plot.margin = margin(3, 3, 3, 3))
+pm + inset_element(pi, left = 0.47, bottom = 0.64, right = 1, top = 1, align_to = &quot;full&quot;)</code></pre>
+<p><img src="figure/figure5.Rmd/fig5a-1.png" alt="" width="1050" style="display: block; margin: auto;" /></p>
+</div>
+<div id="b" class="section level3">
+<h3>b</h3>
+<p>All 1,686 cells labelled CD8+ CM (<code>24_CD8.CM</code>; the inset
+of panel a shows those in the window), ordered by score. Below the score
+are the loadings of the topics whose correlation with the score across
+these cells has |r| ≥ 0.22:</p>
+<pre class="r"><code>kable(head(topic_cor(cells, L), 5)[, .(Topic = sub(&quot;^k&quot;, &quot;&quot;, topic), `Pearson r with the score` = round(r, 2))],
+      caption = &quot;The five topics most correlated with the score across the CD8+ CM cells.&quot;)</code></pre>
+<table>
+<caption>The five topics most correlated with the score across the CD8+
+CM cells.</caption>
+<thead>
+<tr class="header">
+<th align="left">Topic</th>
+<th align="right">Pearson r with the score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">8</td>
+<td align="right">0.72</td>
+</tr>
+<tr class="even">
+<td align="left">12</td>
+<td align="right">-0.59</td>
+</tr>
+<tr class="odd">
+<td align="left">5</td>
+<td align="right">-0.56</td>
+</tr>
+<tr class="even">
+<td align="left">24</td>
+<td align="right">-0.15</td>
+</tr>
+<tr class="odd">
+<td align="left">11</td>
+<td align="right">-0.14</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>fig5b(cells, L)</code></pre>
+<p><img src="figure/figure5.Rmd/fig5b-1.png" alt="" width="900" style="display: block; margin: auto;" /></p>
+</div>
+<div id="c" class="section level3">
+<h3>c</h3>
+<p>Of the 77 fine-mapped variants (PIP &gt; 0.3) in a peak with at least
+10 reads, 38 pass the CPM filter and 15 have |r| &gt; 0.8 (12 rising and
+3 falling with the score). Their target genes:</p>
+<pre class="r"><code>kable(tg[, .(Variant = SNP, Chr = CHR, `Position (hg19)` = format(BP, big.mark = &quot;,&quot;), PIP = round(PIP, 2),
+             r = round(r, 2), `Target genes (sources)` = sources)],
+      caption = sprintf(&quot;The %d selected variants and their %d target genes.&quot;, nrow(tg),
+                        uniqueN(unlist(strsplit(tg$genes, &quot;;&quot;)))))</code></pre>
+<table>
+<caption>The 15 selected variants and their 29 target genes.</caption>
+<colgroup>
+<col width="6%" />
+<col width="2%" />
+<col width="8%" />
+<col width="2%" />
+<col width="3%" />
+<col width="77%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Variant</th>
+<th align="right">Chr</th>
+<th align="left">Position (hg19)</th>
+<th align="right">PIP</th>
+<th align="right">r</th>
+<th align="left">Target genes (sources)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">rs17056705</td>
+<td align="right">5</td>
+<td align="left">158,769,253</td>
+<td align="right">0.70</td>
+<td align="right">0.99</td>
+<td align="left">IL12B (rE2G, cS2G)</td>
+</tr>
+<tr class="even">
+<td align="left">rs194746</td>
+<td align="right">14</td>
+<td align="left">69,282,887</td>
+<td align="right">0.47</td>
+<td align="right">0.97</td>
+<td align="left">RAD51B (rE2G); ZFP36L1 (rE2G, cS2G)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs28510097</td>
+<td align="right">8</td>
+<td align="left">126,541,090</td>
+<td align="right">0.37</td>
+<td align="right">0.94</td>
+<td align="left">TRIB1 (rE2G)</td>
+</tr>
+<tr class="even">
+<td align="left">rs4303859</td>
+<td align="right">3</td>
+<td align="left">188,040,834</td>
+<td align="right">0.51</td>
+<td align="right">0.92</td>
+<td align="left">LPP (rE2G)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs72850698</td>
+<td align="right">2</td>
+<td align="left">145,417,530</td>
+<td align="right">0.58</td>
+<td align="right">0.91</td>
+<td align="left">ZEB2 (cS2G)</td>
+</tr>
+<tr class="even">
+<td align="left">rs1551398</td>
+<td align="right">8</td>
+<td align="left">126,540,051</td>
+<td align="right">0.53</td>
+<td align="right">0.91</td>
+<td align="left">TRIB1 (cS2G)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs7524424</td>
+<td align="right">1</td>
+<td align="left">8,173,369</td>
+<td align="right">0.39</td>
+<td align="right">0.90</td>
+<td align="left">ERRFI1 (cS2G); TNFRSF9 (eQTL)</td>
+</tr>
+<tr class="even">
+<td align="left">rs259958</td>
+<td align="right">20</td>
+<td align="left">57,828,583</td>
+<td align="right">0.40</td>
+<td align="right">0.90</td>
+<td align="left">EDN3 (rE2G, cS2G, eQTL); GNAS (eQTL); ZNF831 (rE2G,
+eQTL)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs7933433</td>
+<td align="right">11</td>
+<td align="left">128,194,450</td>
+<td align="right">0.38</td>
+<td align="right">0.89</td>
+<td align="left">ETS1 (rE2G, cS2G)</td>
+</tr>
+<tr class="even">
+<td align="left">rs67289879</td>
+<td align="right">6</td>
+<td align="left">42,007,403</td>
+<td align="right">0.51</td>
+<td align="right">0.88</td>
+<td align="left">C6orf132 (rE2G); CCND3 (rE2G, cS2G); TAF8 (rE2G,
+cS2G)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs7240004</td>
+<td align="right">18</td>
+<td align="left">46,395,022</td>
+<td align="right">0.89</td>
+<td align="right">0.86</td>
+<td align="left">SMAD7 (rE2G, cS2G)</td>
+</tr>
+<tr class="even">
+<td align="left">rs3024505</td>
+<td align="right">1</td>
+<td align="left">206,939,904</td>
+<td align="right">0.94</td>
+<td align="right">0.82</td>
+<td align="left">IL10 (rE2G); IL19 (rE2G)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs77980086</td>
+<td align="right">3</td>
+<td align="left">47,563,770</td>
+<td align="right">0.45</td>
+<td align="right">-0.88</td>
+<td align="left">CSPG5 (rE2G, cS2G)</td>
+</tr>
+<tr class="even">
+<td align="left">rs12097268</td>
+<td align="right">1</td>
+<td align="left">2,477,358</td>
+<td align="right">0.38</td>
+<td align="right">-0.93</td>
+<td align="left">CFAP74 (rE2G); HES5 (rE2G); MMEL1 (rE2G); MORN1 (rE2G);
+PANK4 (rE2G); PEX10 (rE2G); PLCH2 (rE2G); PRXL2B (rE2G); TNFRSF14 (rE2G,
+cS2G, eQTL)</td>
+</tr>
+<tr class="odd">
+<td align="left">rs3746703</td>
+<td align="right">20</td>
+<td align="left">57,556,488</td>
+<td align="right">0.53</td>
+<td align="right">-0.96</td>
+<td align="left">NELFCD (rE2G, cS2G)</td>
+</tr>
+</tbody>
+</table>
+<p>20 of the target genes are in DoRothEA. Regulons with FDR &lt; 0.1
+are shown; x is the fold enrichment (k / n) / (K / N), with k of the n
+target genes in DoRothEA in the regulon and K of all N DoRothEA genes;
+ETS-family regulons are in red.</p>
+<pre class="r"><code>fig5c(en)</code></pre>
+<p><img src="figure/figure5.Rmd/fig5c-1.png" alt="" width="900" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ratio &lt;- function(x) { p &lt;- tstrsplit(x, &quot;/&quot;); as.numeric(p[[1]]) / as.numeric(p[[2]]) }
+kable(en[FDR &lt; 0.1][, .(Regulon = term, k, `k / n` = GeneRatio, `K / N` = BgRatio,
+                        `Fold enrichment` = round(ratio(GeneRatio) / ratio(BgRatio), 1),
+                        p = formatC(pvalue, format = &quot;g&quot;, digits = 2), FDR = formatC(FDR, format = &quot;g&quot;, digits = 2),
+                        `Target genes` = gsub(&quot;/&quot;, &quot;, &quot;, genes))],
+      caption = &quot;Regulons with FDR &lt; 0.1.&quot;)</code></pre>
+<table>
+<caption>Regulons with FDR &lt; 0.1.</caption>
+<colgroup>
+<col width="8%" />
+<col width="3%" />
+<col width="6%" />
+<col width="9%" />
+<col width="16%" />
+<col width="8%" />
+<col width="8%" />
+<col width="41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Regulon</th>
+<th align="right">k</th>
+<th align="left">k / n</th>
+<th align="left">K / N</th>
+<th align="right">Fold enrichment</th>
+<th align="left">p</th>
+<th align="left">FDR</th>
+<th align="left">Target genes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">JUN</td>
+<td align="right">6</td>
+<td align="left">6/20</td>
+<td align="left">195/9228</td>
+<td align="right">14.2</td>
+<td align="left">2.5e-06</td>
+<td align="left">0.00074</td>
+<td align="left">IL12B, RAD51B, ZFP36L1, LPP, ETS1, SMAD7</td>
+</tr>
+<tr class="even">
+<td align="left">KLF6</td>
+<td align="right">3</td>
+<td align="left">3/20</td>
+<td align="left">51/9228</td>
+<td align="right">27.1</td>
+<td align="left">0.00017</td>
+<td align="left">0.025</td>
+<td align="left">ZFP36L1, ERRFI1, ETS1</td>
+</tr>
+<tr class="odd">
+<td align="left">RUNX1</td>
+<td align="right">5</td>
+<td align="left">5/20</td>
+<td align="left">378/9228</td>
+<td align="right">6.1</td>
+<td align="left">0.001</td>
+<td align="left">0.093</td>
+<td align="left">RAD51B, LPP, ZEB2, ETS1, CCND3</td>
+</tr>
+<tr class="even">
+<td align="left">FLI1</td>
+<td align="right">3</td>
+<td align="left">3/20</td>
+<td align="left">108/9228</td>
+<td align="right">12.8</td>
+<td align="left">0.0015</td>
+<td align="left">0.093</td>
+<td align="left">ZEB2, ETS1, CCND3</td>
+</tr>
+<tr class="odd">
+<td align="left">TAL1</td>
+<td align="right">5</td>
+<td align="left">5/20</td>
+<td align="left">423/9228</td>
+<td align="right">5.5</td>
+<td align="left">0.0017</td>
+<td align="left">0.093</td>
+<td align="left">RAD51B, LPP, ZEB2, ETS1, CCND3</td>
+</tr>
+<tr class="even">
+<td align="left">E2F7</td>
+<td align="right">2</td>
+<td align="left">2/20</td>
+<td align="left">30/9228</td>
+<td align="right">30.8</td>
+<td align="left">0.0019</td>
+<td align="left">0.093</td>
+<td align="left">ZFP36L1, ETS1</td>
+</tr>
+<tr class="odd">
+<td align="left">MITF</td>
+<td align="right">6</td>
+<td align="left">6/20</td>
+<td align="left">667/9228</td>
+<td align="right">4.2</td>
+<td align="left">0.0022</td>
+<td align="left">0.096</td>
+<td align="left">RAD51B, TRIB1, LPP, ZEB2, ETS1, TAF8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="d" class="section level3">
+<h3>d</h3>
+<p><strong>Upper part.</strong> PIPs of the fine-mapped variants at
+chr11:128.19-128.38 Mb, with rs7933433 (PIP 0.38) as the red diamond and
+the <em>ETS1</em> gene model below. Drawn on the cluster by
+<code>07_pip_track.R</code> (locuszoomr), shown here from its PNG:</p>
+<pre class="r"><code>fm &lt;- fread(FM)[, .(rsid = snp, chrom = chr, pos, other_allele = a1, effect_allele = a2, PIP = as.numeric(susie_pip))]
+fm &lt;- fm[order(-PIP)][!duplicated(rsid)][, p := 10^(-PIP)]      # locus_plot() plots -log10 p, here the PIP
+loc &lt;- locus(data = as.data.frame(fm), index_snp = &quot;rs7933433&quot;, flank = 3e6, ens_db = &quot;EnsDb.Hsapiens.v75&quot;)
+loc$xrange &lt;- c(128190000, 128380000)
+locus_plot(loc, filter_gene_name = &quot;ETS1&quot;, heights = c(3, 1.7), text_pos = &quot;left&quot;, ylab = &quot;PIP&quot;, ylim = c(0, 0.4),
+           yaxp = c(0, 0.4, 2), labels = &quot;index&quot;, label_x = 3, label_y = 0, cex.axis = 1, cex.lab = 1.1, cex.text = 0.9)</code></pre>
+<pre class="r"><code>grid::grid.raster(png::readPNG(file.path(d5, &quot;fig5d_pip_track.png&quot;)))</code></pre>
+<p><img src="figure/figure5.Rmd/fig5d-pip-1.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<p><strong>Lower part.</strong> Accessibility at rs7933433 in the 1,685
+CD8+ CM cells, split by score into four equal-sized bins (score range in
+brackets). Each track counts the Tn5 insertions within 75 bp of each
+position, per 100 bp and per million reads in peaks of the bin, on a
+common scale; the dotted red line marks rs7933433. ATAC (CPM):
+insertions in the peak containing rs7933433
+(chr11:128,194,432-128,194,932) per million reads in peaks of the bin.
+Across the five bins of step 4 this peak has r = 0.89.</p>
+<pre class="r"><code>fig5d_tracks(cd8, ins, pk)</code></pre>
+<p><img src="figure/figure5.Rmd/fig5d-tracks-1.png" alt="" width="60%" style="display: block; margin: auto;" /></p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.3.2 (2023-10-31)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS Sonoma 14.6.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] viridisLite_0.4.3 knitr_1.51        data.table_1.17.8 patchwork_1.3.2  
+[5] cowplot_1.2.0     ggplot2_3.5.2     workflowr_1.7.1  
+
+loaded via a namespace (and not attached):
+ [1] sass_0.4.10        generics_0.1.4     lattice_0.21-9     stringi_1.8.7     
+ [5] digest_0.6.39      magrittr_2.0.3     evaluate_1.0.5     grid_4.3.2        
+ [9] RColorBrewer_1.1-3 fastmap_1.2.0      R.oo_1.27.1        Matrix_1.6-1.1    
+[13] rprojroot_2.0.4    jsonlite_2.0.0     R.utils_2.13.0     processx_3.8.5    
+[17] whisker_0.4.1      ps_1.8.1           promises_1.5.0     httr_1.4.8        
+[21] mgcv_1.9-0         scales_1.4.0       jquerylib_0.1.4    cli_3.6.5         
+[25] rlang_1.1.6        R.methodsS3_1.8.2  splines_4.3.2      withr_3.0.2       
+[29] cachem_1.1.0       yaml_2.3.12        otel_0.2.0         tools_4.3.2       
+[33] dplyr_1.1.4        httpuv_1.6.15      png_0.1-8          vctrs_0.6.5       
+[37] R6_2.6.1           lifecycle_1.0.5    git2r_0.36.2       stringr_1.6.0     
+[41] fs_1.6.6           pkgconfig_2.0.3    callr_3.7.6        pillar_1.11.1     
+[45] bslib_0.10.0       later_1.4.8        gtable_0.3.6       glue_1.8.0        
+[49] Rcpp_1.1.0         xfun_0.52          tibble_3.3.1       tidyselect_1.2.1  
+[53] rstudioapi_0.17.1  farver_2.1.2       nlme_3.1-163       htmltools_0.5.9   
+[57] rmarkdown_2.29     labeling_0.4.3     compiler_4.3.2     getPass_0.2-4     </code></pre>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

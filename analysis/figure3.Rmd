@@ -1,0 +1,274 @@
+---
+title: "Figure 3: Benchmarking with the monocyte count trait"
+output: workflowr::wflow_html
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 150, fig.retina = 1)
+```
+
+Figure 3 asks SCADS, SCAVENGE and g-chromVAR to find the cells relevant to
+monocyte count, which should be the monocytes. Panels a-c use simulated
+scATAC-seq data of 500 monocytes and 500 B cells: each method calls its 500
+top-ranked cells monocytes, and the percentage under the red circle is the share
+of monocytes it recovers. Panels d-h use scATAC-seq data of 33,819 cells from
+human hematopoiesis (23 cell types, two of them CD14+ monocytes): UMAPs colored
+by each method's score, with the cells ranked by that score in the bar below
+(monocytes in green), and ROC curves for classifying the monocytes, with the
+area under each curve in brackets.
+
+# Inputs
+
+| Data | Source | Panels |
+|---|---|---|
+| Hematopoiesis scATAC-seq, 452,004 peaks x 35,038 cells (hg19) | Granja et al. 2019, *Nat Biotechnol*; GEO [GSE139369](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139369); processed object [scATAC-Healthy-Hematopoiesis-191120.rds](https://jeffgranja.s3.amazonaws.com/MPAL-10x/Supplementary_Data/Healthy-Data/scATAC-Healthy-Hematopoiesis-191120.rds) from [MPAL-Single-Cell-2019](https://github.com/GreenleafLab/MPAL-Single-Cell-2019). The three unknown clusters are removed, leaving 33,819 cells in 23 cell types; UMAP coordinates and cell-type labels as published. | d-h |
+| Bulk ATAC-seq of sorted blood cells (hg19) | Corces et al. 2016, *Nat Genet*; GEO [GSE74912](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74912) (`GSE74912_ATACseq_All_Counts.txt.gz`). The monocyte sample `X4983.7B` and the B-cell sample `Donor4983.Bcell.13A.150120` (same donor) seed the simulation. | a-c |
+| Monocyte count GWAS | UK Biobank, N = 408,112 (Vuckovic et al. 2020, *Cell*); GWAS Catalog [GCST90002393](https://www.ebi.ac.uk/gwas/studies/GCST90002393), harmonised summary statistics. Input of SCADS. | a-h |
+| Fine-mapped monocyte count variants | UK Biobank fine-mapping, posterior probability > 0.001 (Ulirsch et al. 2019, *Nat Genet*), as distributed with SCAVENGE: [`mono.PP001.bed`](https://github.com/sankaranlab/SCAVENGE/blob/main/inst/extdata/mono.PP001.bed). Input of g-chromVAR and SCAVENGE. | a-h |
+| S-LDSC reference (hg19) | 1000 Genomes Phase 3 EUR, baseline-LD v2.2, HapMap3 regression weights: [Zenodo 10515792](https://zenodo.org/records/10515792). | a-h |
+
+The simulation follows SCAVENGE (Yu et al. 2022, *Nat Biotechnol*): in a cell
+of a given type, each of the two alleles of a peak is open with probability
+equal to the peak's share of that cell type's bulk reads, scaled to 30,000
+fragments per cell, with 30% of the fragments spread uniformly over all peaks
+as noise.
+
+# Running SCADS
+
+The scripts are in [`code/figure3/`](https://github.com/szhaolab/scads_paper/tree/main/code/figure3),
+numbered in the order they run; its `README.md` lists the steps and the files
+each one writes. Steps 1 and 2 prepare the two datasets (the simulated cells and
+their UMAP; the hematopoiesis count matrix and cell labels). Step 3 runs SCADS
+with the monocyte count GWAS, with 2 topics on the simulated data and 25 topics
+on the hematopoiesis data:
+
+```{r run-scads, eval = FALSE}
+# code/figure3/03_run_scads.R (out_dir holds the cleaned GCST90002393 file, Mono_count_sumstats.txt.gz)
+res <- scads(counts, nTopics = 25,                    # 2 for the simulated monocytes and B cells
+             n_s = 1000, baseline_method = "average",
+             sumstats_dir = out_dir, gwas_nsamps = 408112, gwas_trait = "Mono_count", outdir = out_dir,
+             polyfun_code_dir = polyfun_dir, ldsc_code_dir = ldsc_dir,
+             onekg_path   = file.path(ldscore_dir, "1000G_EUR_Phase3_plink", "1000G.EUR.QC."),
+             baseline_dir = file.path(ldscore_dir, "1000G_Phase3_baselineLD_v2.2_ldscores", "baselineLD."),
+             frqfile_pref = file.path(ldscore_dir, "1000G_Phase3_frq", "1000G.EUR.QC."),
+             hm3_snps     = file.path(ldscore_dir, "hm3_no_MHC.list.txt"),
+             weights_pref = file.path(ldscore_dir, "1000G_Phase3_weights_hm3_no_MHC", "weights.hm3_noMHC."),
+             genome = "hg19")
+```
+
+The figure uses one such run per dataset. Topic fitting is stochastic, so a new
+run gives a similar but not identical topic model.
+
+Step 4 runs g-chromVAR and SCAVENGE on the same count matrices with the
+fine-mapped variants, as in the SCAVENGE tutorial: 200 background peak sets;
+seed cells = the top 5% by g-chromVAR z-score; a mutual kNN graph (k = 15) on 30
+LSI components; a random walk with restart (gamma = 0.05) from the seeds; TRS =
+the network propagation score capped at its 95th percentile, min-max scaled and
+multiplied by a scale factor from the top 1% of z-scores.
+
+```{r scavenge, eval = FALSE}
+# code/figure3/04_gchromvar_scavenge.R (se: SummarizedExperiment of the peak x cell counts)
+trait_import <- importBedScore(rowRanges(se), system.file("extdata", "mono.PP001.bed", package = "SCAVENGE"),
+                               colidx = 5)
+se     <- addGCBias(se, genome = BSgenome.Hsapiens.UCSC.hg19)
+se_dev <- computeWeightedDeviations(se, weights = trait_import,
+                                    background_peaks = getBackgroundPeaks(se, niterations = 200))
+z_score <- as.numeric(t(assays(se_dev)[["z"]]))                              # g-chromVAR z-score
+mutualknn <- getmutualknn(do_lsi(tfidf(assay(se), mat_binary = TRUE, TF = TRUE, log_TF = TRUE), dims = 30), num_k = 15)
+np_score  <- randomWalk_sparse(intM = mutualknn, gamma = 0.05,
+                               queryCells = rownames(mutualknn)[seedindex(z_score, percent_cut = 0.05)])
+reached <- np_score != 0                                                       # cells the walk reaches
+TRS <- max_min_scale(capOutlierQuantile(np_score[reached], q_ceiling = 0.95)) *
+  cal_scalefactor(z_score, percent_cut = 0.01)                                 # SCAVENGE TRS
+```
+
+Step 5 computes the SCADS cell scores from the fitted topic model and the
+per-topic S-LDSC output. The score of cell *i* is
+$s_i = \sum_k w_{ik} \hat e_k$, the average of the topic enrichments weighted by
+the cell's topic loadings times the topic sizes (the weights sum to 1); its
+standard error is $\sqrt{w_i^\top \Sigma\, w_i}$, with $\Sigma$ the
+block-jackknife covariance of the enrichment estimates. In both runs every topic
+is positively enriched and covers enough of the genome, so no topic is floored.
+
+```{r cell-scores, eval = FALSE}
+# code/figure3/05_cell_scores.R (scads 0.9.1)
+out1 <- readRDS(file.path(run_dir, "scads_25Topics_results.rds"))$out1        # fitted topic model
+jk <- ldsc_jackknife_cov(ldsc_res_dir = run_dir, trait = "Mono_count", nTopics = 25,
+                         baseline_prefix = baseline_prefix, frq_prefix = frq_prefix)
+cs <- get_cs(topic_res = out1, ldsc_res_dir = run_dir, trait = "Mono_count", nTopics = 25, Sigma = jk$Sigma,
+             baseline_prefix = baseline_prefix, frq_prefix = frq_prefix, fdr_draws = 0)
+W <- cs$cs_dat$W                                                               # cell-topic weights
+scads_score <- cs$cs
+scads_se    <- sqrt(rowSums((W %*% cs$Sigma_used) * W))                        # SE of the score
+```
+
+Step 6 collects the per-cell results into the two tables in `output/figure3/`
+that the panels below are drawn from.
+
+# Panels
+
+```{r data}
+library(data.table)
+library(ggplot2)
+library(patchwork)
+
+sim  <- fread("output/figure3/sim_cells.tsv")        # 1,000 simulated cells
+hema <- fread("output/figure3/hema_cells.tsv.gz")    # 33,819 hematopoiesis cells
+hema[, monocyte := cell_type %in% c("11_CD14.Mono.1", "12_CD14.Mono.2")]
+sim[, monocyte := cell_type == "Monocyte"]
+
+# Cells that SCAVENGE's random walk does not reach have no TRS: gray on the UMAP, ranked lowest
+hema[, TRS_rank := fifelse(is.na(TRS), 0, TRS)]
+# The rank bar under e and the SCADS curve in h rank the cells by the score standardised by its standard error
+hema[, scads_z := (scads_score - mean(scads_score)) / scads_se]
+
+head(hema)
+```
+
+The plotting functions: UMAPs colored by a score, the bars of cells ranked by
+a score, and the ROC curve.
+
+```{r functions}
+purple <- c("#DCD0FF", "#A884FF", "#6A45B1", "#421766")
+green  <- "#2B7B48"; grey_cell <- "#D3D3D3"
+
+umap_score <- function(d, col, title, low = "white", size = 0.5) {
+  ggplot(d, aes(UMAP1, UMAP2, colour = .data[[col]])) +
+    geom_point(size = size, alpha = 0.7) +
+    scale_colour_gradientn(colours = c(low, purple), values = scales::rescale(c(0, 0.25, 0.5, 0.75, 1))) +
+    labs(x = NULL, y = NULL, colour = title) +
+    theme_minimal(base_size = 12) +
+    theme(axis.text = element_blank(), legend.title = element_text(hjust = 0.5))
+}
+
+# Cells ranked from the lowest (left) to the highest score (right); among tied cells, the first in the table is placed
+# rightmost. With more cells than columns, each column is a bin of ranks colored by its share of monocytes
+# (gray = none, green = all).
+rank_bar <- function(d, col, is_pos, n_bins = min(1000, nrow(d)), title = NULL, key = NULL) {
+  o   <- order(d[[col]], -seq_len(nrow(d)))
+  bin <- ceiling(seq_along(o) * n_bins / length(o))
+  f   <- tapply(is_pos[o], bin, mean)
+  rgb_mix <- grDevices::colorRamp(c(grey_cell, green))(as.numeric(f))
+  b <- data.frame(x = seq_along(f), fill = grDevices::rgb(rgb_mix, maxColorValue = 255))
+  p <- ggplot(b, aes(x, 0.5, fill = fill)) + geom_tile(height = 1, width = 1) + scale_fill_identity() +
+    scale_x_continuous(expand = c(0, 0)) + scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    coord_cartesian(clip = "off") + labs(title = title) + theme_void(base_size = 12) +
+    theme(plot.title = element_text(hjust = 0.5, size = 12, margin = margin(b = 4)))
+  if (!is.null(key))   # key on the left: grey = other cells, green = monocytes
+    p <- p + annotate("text", x = -0.06 * n_bins, y = c(0.75, 0.25), label = key, hjust = 1, size = 4) +
+      annotate("segment", x = -0.03 * n_bins, xend = -0.03 * n_bins, y = c(0.6, 0.1), yend = c(0.9, 0.4),
+               colour = c("grey60", green), linewidth = 1) +
+      theme(plot.margin = margin(l = 85))
+  p
+}
+
+# Share of monocytes among the n top-ranked cells, n = number of monocytes (the percentages in a-c)
+top_share <- function(score, is_pos) mean(is_pos[order(score, decreasing = TRUE)[seq_len(sum(is_pos))]])
+
+# ROC curve, one point per distinct score (ties together), and its area (trapezoids)
+roc_curve <- function(score, is_pos) {
+  o <- order(score, decreasing = TRUE); s <- score[o]; p <- is_pos[o]
+  last <- c(diff(s) != 0, TRUE)
+  data.frame(fpr = c(0, cumsum(!p)[last] / sum(!p)), tpr = c(0, cumsum(p)[last] / sum(p)))
+}
+roc_auc <- function(r) sum(diff(r$fpr) * (head(r$tpr, -1) + tail(r$tpr, -1)) / 2)
+```
+
+## Panels a-c: simulated monocytes and B cells
+
+```{r panel-abc, fig.width = 13, fig.height = 4.8}
+sim_panel <- function(col, title, bar_title, key = NULL) {
+  m  <- sim[monocyte == TRUE]
+  cx <- mean(range(m$UMAP1)); rx <- diff(range(m$UMAP1)) / 2 * 1.3
+  cy <- mean(range(m$UMAP2)); ry <- diff(range(m$UMAP2)) / 2 * 1.2
+  th <- seq(0, 2 * pi, length.out = 200)
+  pct <- sprintf("%.3g%%", 100 * top_share(sim[[col]], sim$monocyte))
+  umap <- umap_score(sim, col, title, low = "grey") +
+    annotate("path", x = cx + rx * cos(th), y = cy + ry * sin(th), colour = "#F0614B", linewidth = 0.8) +
+    annotate("text", x = cx, y = cy - ry * 1.35, label = pct, size = 5)
+  umap / rank_bar(sim, col, sim$monocyte, title = bar_title, key = key) + plot_layout(heights = c(1, 0.13))
+}
+sim_panel("scads_score", "SCADS\nscore", "Cells ranked by SCADS score", key = c("B cell", "Monocyte")) |
+  sim_panel("TRS", "TRS", "Cells ranked by SCAVENGE TRS score") |
+  sim_panel("gchromvar_z", "g-chromVAR\nz score",
+            expression("Cells ranked by g-chromVAR" ~ italic(z) ~ "score"))
+```
+
+## Panel d: hematopoiesis cell types
+
+```{r panel-d, fig.width = 10, fig.height = 4.8}
+mono_box <- hema[monocyte == TRUE, .(x0 = quantile(UMAP1, 0.002), x1 = quantile(UMAP1, 0.998),
+                                    y0 = quantile(UMAP2, 0.002), y1 = quantile(UMAP2, 0.998))]
+ggplot(hema, aes(UMAP1, UMAP2, colour = cell_type)) +
+  geom_point(size = 0.5, alpha = 0.7) +
+  annotate("rect", xmin = mono_box$x0, xmax = mono_box$x1, ymin = mono_box$y0, ymax = mono_box$y1,
+           fill = NA, colour = "#163E64", linewidth = 0.8) +
+  guides(colour = guide_legend(ncol = 2, override.aes = list(size = 5, alpha = 0.7))) +
+  labs(x = NULL, y = NULL, colour = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text = element_blank(), legend.position = "left")
+```
+
+Monocytes are `11_CD14.Mono.1` and `12_CD14.Mono.2` (`r format(sum(hema$monocyte), big.mark = ",")` cells,
+boxed on the UMAP).
+
+## Panel e: SCADS score
+
+The UMAP is colored by the SCADS score $s_i$. The bar below ranks the cells by
+the score standardized by its standard error, $(s_i - \bar s)/\mathrm{SE}(s_i)$,
+the ranking also used for the SCADS curve in h.
+
+```{r panel-e, fig.width = 6, fig.height = 5}
+umap_score(hema, "scads_score", "SCADS\nscore") /
+  rank_bar(hema, "scads_z", hema$monocyte, key = c("Other", "Monocyte")) +
+  plot_layout(heights = c(1, 0.1))
+```
+
+## Panels f and g: SCAVENGE TRS and g-chromVAR z-score
+
+Gray cells in f are the `r sum(is.na(hema$TRS))` cells that SCAVENGE's random
+walk does not reach; they have no TRS and are ranked lowest.
+
+```{r panel-fg, fig.width = 12, fig.height = 5}
+(umap_score(hema, "TRS", "TRS") / rank_bar(hema, "TRS_rank", hema$monocyte) + plot_layout(heights = c(1, 0.1))) |
+  (umap_score(hema, "gchromvar_z", "g-chromVAR\nz score") /
+     rank_bar(hema, "gchromvar_z", hema$monocyte) + plot_layout(heights = c(1, 0.1)))
+```
+
+## Panel h: ROC curves for the monocytes
+
+```{r panel-h, fig.width = 5, fig.height = 4.6}
+methods <- c("SCADS score" = "scads_z", "SCAVENGE TRS" = "TRS_rank", "g-chromVAR" = "gchromvar_z")
+roc <- rbindlist(lapply(names(methods), function(m)
+  data.table(method = m, roc_curve(hema[[methods[[m]]]], hema$monocyte))))
+auc <- roc[, .(auc = roc_auc(.SD)), by = method]
+lab <- setNames(sprintf("%s (%.2f)", auc$method, auc$auc), auc$method)
+roc[, method := factor(method, levels = names(methods))]
+# draw each curve through 1,000 of its points (up to one per cell), so the dotted and dashed patterns stay regular
+roc_draw <- roc[, .SD[unique(round(seq(1, .N, length.out = min(.N, 1000))))], by = method]
+
+ggplot(roc_draw, aes(fpr, tpr, colour = method, linetype = method)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dotted", colour = "grey50") +
+  geom_path(linewidth = 0.9) +
+  scale_colour_manual(values = c("#6A45B1", "#EC4A9A", "steelblue"), labels = lab) +
+  scale_linetype_manual(values = c("dotted", "dashed", "solid"), labels = lab) +
+  scale_x_continuous(breaks = seq(0, 1, 0.2), labels = scales::label_number(accuracy = 0.1)) +
+  scale_y_continuous(breaks = seq(0, 1, 0.2), labels = scales::label_number(accuracy = 0.1)) +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  labs(x = "False Positive Rate", y = "True Positive Rate", colour = NULL, linetype = NULL) +
+  theme_classic(base_size = 12) +
+  theme(panel.border = element_rect(fill = NA), legend.position = c(0.62, 0.17),
+        legend.key.width = unit(1.6, "cm"), legend.background = element_blank())
+```
+
+```{r auc-table}
+knitr::kable(data.frame(method = auc$method, AUROC = round(auc$auc, 3),
+                        `monocytes among top-ranked cells` = sprintf("%.1f%%", 100 * sapply(methods, function(s)
+                          top_share(hema[[s]], hema$monocyte))), check.names = FALSE),
+             caption = sprintf(paste("Classifying the %s monocytes among %s cells: area under the ROC curve, and",
+                                     "the share of monocytes among the %s top-ranked cells."),
+                               format(sum(hema$monocyte), big.mark = ","), format(nrow(hema), big.mark = ","),
+                               format(sum(hema$monocyte), big.mark = ",")))
+```

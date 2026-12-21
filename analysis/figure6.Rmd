@@ -1,0 +1,180 @@
+---
+title: "Figure 6: IBD relevance in colon epithelial cells"
+output:
+  workflowr::wflow_html:
+    toc: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 150)
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(knitr) })
+source("code/figure6/fig6_plot.R")
+D <- "output/figure6"
+```
+
+Figure 6 applies SCADS to inflammatory bowel disease (IBD) in single-cell chromatin accessibility (scATAC-seq) of the
+human colon epithelium. SCADS scores rise along the differentiation trajectory from stem cells to mature enterocytes
+(panels a, b). At a fine-mapped IBD locus near *RNF186*, the two putative causal variants rs1317209 and rs7553638 lie in
+peaks whose accessibility falls as the SCADS score rises (panel c). Repressing the element that contains rs7553638 by
+CRISPR interference in a colon organoid lowers *RNF186* expression (panels d-f).
+
+## Inputs
+
+* **scATAC-seq:** 44,580 colon epithelial cells of Hickey et al. 2023 (*Nature*), from Dryad
+  ([doi:10.5061/dryad.0zpc8672f](https://doi.org/10.5061/dryad.0zpc8672f)): the peak-by-cell count matrix (hg38 peaks,
+  lifted to hg19 for SCADS) and the 10x fragment files. The UMAP coordinates and cell-type labels are those of the
+  paper's Supplementary Data (sheet "4D - Colon Epi UMAP").
+* **IBD GWAS:** de Lange et al. 2017, GWAS Catalog
+  [GCST004131](https://www.ebi.ac.uk/gwas/studies/GCST004131) (25,042 cases, 34,915 controls; hg19).
+* **LD for fine-mapping:** UK Biobank LD matrices (b37) distributed with [PolyFun](https://github.com/omerwe/polyfun).
+  S-LDSC uses the 1000 Genomes EUR Phase 3 reference with the baseline-LD v2.2 model.
+* **CRISPRi Perturb-seq:** single-cell RNA-seq with guide capture of a human colon organoid line transduced with guides
+  that target candidate IBD and colorectal cancer variant elements, and non-targeting control guides (this study).
+
+## Running SCADS and the variant analyses
+
+The scripts are in `code/figure6/` (see its `README.md` for the order of the steps and the exact inputs); each writes
+small tables to `output/figure6/`, from which the panels below are drawn.
+
+**SCADS run.** The topic model (K = 15) and the per-topic S-LDSC are fitted by `scads()` on the hg19 count matrix
+(499,517 peaks) and the IBD summary statistics:
+
+```{r scads-run, eval = FALSE}
+library(scads)    # version 0.9.1
+res <- scads(count_matrix, nTopics = 15, n_s = 1000, n_c = 16, baseline_method = "gc",
+             sumstats_dir = run_dir, gwas_nsamps = 764667, gwas_trait = "IBD", outdir = run_dir,
+             polyfun_code_dir = polyfun_dir, ldsc_code_dir = ldsc_dir,
+             onekg_path = "1000G_EUR_Phase3_plink/1000G.EUR.QC.",
+             baseline_dir = "1000G_Phase3_baselineLD_v2.2_ldscores/baselineLD.",
+             frqfile_pref = "1000G_Phase3_frq/1000G.EUR.QC.", hm3_snps = "hm3_no_MHC.list.txt",
+             weights_pref = "1000G_Phase3_weights_hm3_no_MHC/weights.hm3_noMHC.")
+saveRDS(res, file.path(run_dir, "scads_15Topics_results.rds"))
+```
+
+**Cell scores** (`01_cell_scores.R`). Each cell's score is the average of the topic enrichments weighted by its topic
+loadings; its variance uses the block-jackknife covariance of the S-LDSC enrichment estimates. The test is one-sided and
+cells with BH FDR < 0.05 (over all 44,580 cells) are significant:
+
+```{r cell-scores, eval = FALSE}
+jk <- ldsc_jackknife_cov(ldsc_res_dir = run_dir, trait = "IBD", nTopics = 15,
+                         baseline_prefix = baseline_prefix, frq_prefix = frq_prefix)
+cs <- get_cs(topic_res = res$out1, ldsc_res_dir = run_dir, trait = "IBD", nTopics = 15, Sigma = jk$Sigma,
+             alternative = "greater", baseline_prefix = baseline_prefix, frq_prefix = frq_prefix, fdr_draws = 0)
+fdr <- p.adjust(cs$p_cell, "BH")
+```
+
+**Epithelial subset and trajectory** (`02_umap_subset.R`, `03_trajectory.R`). The 8 cell types of the enterocyte
+differentiation inside the main UMAP body (37,184 cells) form the subset of panels a and b. Monocle 3 learns the
+principal graph on the published UMAP, rooted at the stem cells; panel a shows its backbone along the enterocyte lineage.
+
+```{r trajectory, eval = FALSE}
+cds <- cluster_cells(cds, reduction_method = "UMAP")
+cds <- learn_graph(cds, use_partition = FALSE)
+cds <- order_cells(cds, reduction_method = "UMAP", root_cells = stem_cells)
+```
+
+**Fine-mapping** (`04_pip_track.R`). PolyFun + SuSiE (up to 5 causal variants per locus; UK Biobank LD; GWAS N = 59,957)
+fine-maps the 134 genome-wide significant IBD loci, with the peak sets of the 10 topics with IBD enrichment P < 0.05 as
+functional annotations (with the baseline-MAF-LD model). The PIP track is the locus that contains rs1317209 and
+rs7553638.
+
+**Accessibility by score** (`05_coverage.R`). The significant cells of the subset are split by score into three
+equal-sized bins. Tn5 insertions over chr1:20.13-20.20 Mb are read from the fragment files (hg38) and lifted to hg19.
+Each variant's accessibility is also tested cell by cell: a negative binomial regression of the cell's reads in the
+variant's peak on its standardised score, with log library size as offset, for every fine-mapped variant with PIP > 0.3
+in a peak with at least 10 reads (BH FDR over these variants):
+
+```{r celltest-code, eval = FALSE}
+fit <- MASS::glm.nb(reads_in_peak ~ scale(score) + offset(log(library_size)))
+```
+
+**Organoid CRISPRi** (`organoid_seurat.R`, `organoid_sceptre.R`, `06_organoid_export.R`). Colon organoids carrying
+dCas9-KRAB were transduced with a guide library against candidate IBD and colorectal cancer variant elements (two guides
+each), promoter positive controls and non-targeting controls, and profiled by single-cell RNA-seq with guide capture.
+sceptre (high MOI, left-sided test, cluster as a covariate) tests each element against every gene; the pair shown in
+panel d is *RNF186* and the element containing rs7553638.
+
+## Panels
+
+### a. Cell types and the differentiation trajectory
+
+```{r fig6a, fig.width = 5, fig.height = 5.6}
+a_cells <- fread(file.path(D, "fig6a_cells.tsv.gz"))
+a_edges <- fread(file.path(D, "fig6a_trajectory.tsv"))
+a_root  <- fread(file.path(D, "fig6a_root.tsv"))
+plot_fig6a(a_cells, a_edges, a_root)
+```
+
+### b. SCADS scores
+
+Significant cells are coloured by their score, with colour stops at the score quartiles of all subset cells;
+non-significant cells (NS) are grey.
+
+```{r fig6b, fig.width = 5, fig.height = 4.6}
+b_cells <- fread(file.path(D, "fig6b_cells.tsv.gz"))
+plot_fig6b(b_cells)
+```
+
+```{r fig6b-table}
+kable(b_cells[, .(cells = .N, significant = sum(significant),
+                  `mean score (significant cells)` = round(mean(scads_score[significant]), 2)), by = CellType][
+        order(`mean score (significant cells)`)],
+      caption = "Epithelial subset by cell type.")
+```
+
+### c. Fine-mapped variants and their accessibility by SCADS score
+
+Top: PIP of the fine-mapped variants (red diamonds: rs1317209 and rs7553638). Bottom: Tn5 insertions per 100 bp per
+million reads in each score bin (300 bp sliding window) over the zoomed-in region; the numbers next to each variant are
+the insertions in its peak per million reads (CPM) of the bin.
+
+```{r fig6c, fig.width = 6, fig.height = 8.4}
+pip   <- fread(file.path(D, "fig6c_pip.tsv"))[BP >= 20130000 & BP <= 20240000]
+genes <- fread(file.path(D, "fig6c_genes.tsv"))
+c_cells <- fread(file.path(D, "fig6c_cells.tsv.gz"))
+ins     <- fread(file.path(D, "fig6c_insertions.tsv.gz"))
+peaks   <- fread(file.path(D, "fig6c_peaks.tsv"))
+pp <- plot_fig6c_pip(pip, genes)
+(pp$top / pp$genes / plot_zoom_wedge() / plot_fig6c_tracks(c_cells, ins, peaks)) +
+  plot_layout(heights = c(3, 0.9, 0.9, 7))
+```
+
+```{r fig6c-tables}
+kable(peak_cpm(c_cells, ins, peaks)[, .(variant = snp, bin, cells, insertions_in_peak, CPM = round(cpm, 1))],
+      caption = "Insertions in each variant's peak per score bin (the numbers on the tracks).")
+tests <- fread(file.path(D, "fig6c_celltest.tsv"))
+kable(tests[SNP %in% peaks$snp, .(variant = SNP, PIP = round(PIP, 3), reads, `beta per SD` = round(beta, 3),
+                                   z = round(z, 1), FDR = formatC(fdr, format = "g", digits = 2))],
+      caption = sprintf("Cell-level test (%d variants tested).", nrow(tests)))
+```
+
+### d. CRISPRi of the element containing rs7553638
+
+Normalised *RNF186* expression in cells carrying a guide to the element (Treatment) and in the control cells (all cells
+without a guide to the element, sceptre's control group for a high multiplicity of infection). The label gives the log2 fold
+change reported in the paper and the P-value bin of the sceptre discovery result for the pair.
+
+```{r fig6d, fig.width = 3.4, fig.height = 4}
+d_cells  <- fread(file.path(D, "fig6d_cells.tsv.gz"))
+d_result <- fread(file.path(D, "fig6d_result.tsv"))
+plot_fig6d(d_cells, d_result, lfc = -0.52)
+```
+
+```{r fig6d-table}
+kable(d_result[, .(response = response_id, element = grna_target, `cells with a guide (RNF186 > 0)` = n_nonzero_trt,
+                   `control cells (RNF186 > 0)` = n_nonzero_cntrl,
+                   P = formatC(p_value, format = "g", digits = 2), control_group)],
+      caption = "sceptre discovery result for RNF186 and the element containing rs7553638.")
+```
+
+### e, f. Organoid cell types and RNF186 expression
+
+Cell types of the organoid scRNA-seq, and *RNF186* expression over the same UMAP. The colour bar of f runs from 1 to
+100: the expression values are cut into 100 bins, as Seurat's `FeaturePlot()` does with a 100-colour palette.
+
+```{r fig6ef, fig.width = 10, fig.height = 5}
+ef <- fread(file.path(D, "fig6ef_cells.tsv.gz"))
+plot_fig6e(ef) | plot_fig6f(ef)
+```

@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Figure 4: Eight autoimmune traits</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">scads_paper</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Figure 4: Eight autoimmune traits</h1>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-21
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 2
+</p>
+<p>
+<strong>Knit directory:</strong> <code>scads_paper/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongobjectspresent">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>Environment:</strong> objects present
+</a>
+</p>
+</div>
+<div id="strongEnvironmentstrongobjectspresent"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+The global environment had objects present when the code in the R
+Markdown file was run. These objects can affect the analysis in your R
+Markdown file in unknown ways. For reproduciblity it’s best to always
+run the code in an empty environment. Use <code>wflow_publish</code> or
+<code>wflow_build</code> to ensure that the code is always run in an
+empty environment.
+</p>
+<p>
+The following objects were defined in the global environment when these
+results were created:
+</p>
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th style="text-align:left;">
+Name
+</th>
+<th style="text-align:left;">
+Class
+</th>
+<th style="text-align:left;">
+Size
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+auc
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+1.6 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+blue
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cells
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+1.2 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+green
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_cell
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_nocall
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_ns
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+120 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hema
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+4.9 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+inset_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+106.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+lab
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+704 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+methods
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+648 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+mono_box
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+1.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+orange
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+purple
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+304 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rank_bar
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+156.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+1.9 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc_auc
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+22.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc_curve
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+30.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+roc_draw
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+60.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+runs
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+7.6 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+score_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+45.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+setting_row
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+39 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sim
+</td>
+<td style="text-align:left;">
+data.table;data.frame
+</td>
+<td style="text-align:left;">
+135.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sim_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+98.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sm
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2.4 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+st
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+strip_column
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+111.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+strip_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+38 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+swarm
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+98.5 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+ticks3
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+78.8 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+top_share
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+10.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+truth_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+5.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+umap_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+176.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+umap_score
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+51.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+widen
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+9.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+with_legend
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+29.6 Kb
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20260323code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20260323)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20260323code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20260323)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    .claude/
+    Ignored:    code/.DS_Store
+
+Untracked files:
+    Untracked:  analysis/figure2.Rmd
+    Untracked:  analysis/figure3.Rmd
+    Untracked:  analysis/figure4.Rmd
+    Untracked:  analysis/figure5.Rmd
+    Untracked:  analysis/figure6.Rmd
+    Untracked:  code/figure2/
+    Untracked:  code/figure3/
+    Untracked:  code/figure4/
+    Untracked:  code/figure5/
+    Untracked:  code/figure6/
+    Untracked:  output/figure2/
+    Untracked:  output/figure3/
+    Untracked:  output/figure4/
+    Untracked:  output/figure5/
+    Untracked:  output/figure6/
+
+Unstaged changes:
+    Modified:   README.md
+    Modified:   analysis/index.Rmd
+
+Staged changes:
+    Renamed1:   analysis/Hema_traits2.Rmd
+    Renamed2:   archive/original_submission/Hema_traits2.Rmd
+    Renamed1:   analysis/abstract_p1_r2b_new6.Rmd
+    Renamed2:   archive/original_submission/abstract_p1_r2b_new6.Rmd
+    Renamed1:   analysis/abstract_p3_r2_new4.Rmd
+    Renamed2:   archive/original_submission/abstract_p3_r2_new4.Rmd
+    Renamed1:   analysis/scads_p2a2_add.Rmd
+    Renamed2:   archive/original_submission/scads_p2a2_add.Rmd
+    Renamed1:   analysis/scads_p3_setup2_final.Rmd
+    Renamed2:   archive/original_submission/scads_p3_setup2_final.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<p>SCADS was applied to the hematopoiesis scATAC-seq data for eight
+autoimmune traits. Figure 4 shows (a) the mean SCADS score of each cell
+type and trait, with a dendrogram of the traits, (b) the range of the
+scores within each cell type, with stars where the heterogeneity test is
+significant (FDR &lt; 0.05), and (c) the scores of all cells. This page
+lists the inputs and the SCADS steps, with scripts in
+<code>code/figure4/</code>, and draws the three panels from the
+processed results in <code>output/figure4/</code>.</p>
+<div id="inputs" class="section level1">
+<h1>Inputs</h1>
+<p><strong>scATAC-seq.</strong> The healthy hematopoiesis data of Granja
+et al. (2019), file <code>scATAC-Healthy-Hematopoiesis-191120.rds</code>
+from <a href="https://github.com/GreenleafLab/MPAL-Single-Cell-2019"
+class="uri">https://github.com/GreenleafLab/MPAL-Single-Cell-2019</a>:
+33,819 cells with 23 cell-type labels (<code>BioClassification</code>)
+and 452,004 peaks with at least one read (hg19).
+<code>code/figure4/00_cell_labels.R</code> takes the cell labels from
+this file.</p>
+<p><strong>GWAS summary statistics.</strong> One European-ancestry GWAS
+per trait (<code>code/figure4/traits.tsv</code>):</p>
+<table>
+<colgroup>
+<col width="5%" />
+<col width="23%" />
+<col width="26%" />
+<col width="43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Trait</th>
+<th align="left">Name</th>
+<th align="left">Study</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">SLE</td>
+<td align="left">Systemic lupus erythematosus</td>
+<td align="left">Khunsriraksakul et al. 2023</td>
+<td align="left"><a
+href="https://www.nature.com/articles/s41467-023-36306-5"
+class="uri">https://www.nature.com/articles/s41467-023-36306-5</a></td>
+</tr>
+<tr class="even">
+<td align="left">HTD</td>
+<td align="left">Hypothyroidism</td>
+<td align="left">Figuerêdo et al. 2024</td>
+<td align="left"><a
+href="https://www.ebi.ac.uk/gwas/studies/GCST90319320"
+class="uri">https://www.ebi.ac.uk/gwas/studies/GCST90319320</a></td>
+</tr>
+<tr class="odd">
+<td align="left">IBD</td>
+<td align="left">Inflammatory bowel disease</td>
+<td align="left">de Lange et al. 2017</td>
+<td align="left"><a href="https://www.ebi.ac.uk/gwas/studies/GCST004131"
+class="uri">https://www.ebi.ac.uk/gwas/studies/GCST004131</a></td>
+</tr>
+<tr class="even">
+<td align="left">RA</td>
+<td align="left">Rheumatoid arthritis</td>
+<td align="left">Ishigaki et al. 2022 (European)</td>
+<td align="left"><a
+href="https://www.ebi.ac.uk/gwas/studies/GCST90132223"
+class="uri">https://www.ebi.ac.uk/gwas/studies/GCST90132223</a></td>
+</tr>
+<tr class="odd">
+<td align="left">PBC</td>
+<td align="left">Primary biliary cholangitis</td>
+<td align="left">Cordell et al. 2021</td>
+<td align="left"><a
+href="https://www.ebi.ac.uk/gwas/studies/GCST90061440"
+class="uri">https://www.ebi.ac.uk/gwas/studies/GCST90061440</a></td>
+</tr>
+<tr class="even">
+<td align="left">T1D</td>
+<td align="left">Type 1 diabetes</td>
+<td align="left">Chiou et al. 2021</td>
+<td align="left"><a
+href="https://www.ebi.ac.uk/gwas/studies/GCST90014023"
+class="uri">https://www.ebi.ac.uk/gwas/studies/GCST90014023</a></td>
+</tr>
+<tr class="odd">
+<td align="left">eczema</td>
+<td align="left">Atopic dermatitis (eczema)</td>
+<td align="left">Oliva et al. 2025</td>
+<td align="left"><a
+href="https://www.nature.com/articles/s41467-025-58310-7"
+class="uri">https://www.nature.com/articles/s41467-025-58310-7</a></td>
+</tr>
+<tr class="even">
+<td align="left">asthma</td>
+<td align="left">Asthma</td>
+<td align="left">Han et al. 2020</td>
+<td align="left"><a href="https://www.ebi.ac.uk/gwas/studies/GCST010042"
+class="uri">https://www.ebi.ac.uk/gwas/studies/GCST010042</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="running-scads" class="section level1">
+<h1>Running SCADS</h1>
+<p>Scripts are in <code>code/figure4/</code> (see its
+<code>README.md</code> for the order and the inputs); all use the scads
+package (<a href="https://github.com/szhaolab/scads"
+class="uri">https://github.com/szhaolab/scads</a>, release 0.9.1).</p>
+<p><strong>1. Topic model, shared by all eight traits.</strong>
+<code>scads()</code> is run once, on the count matrix with the IBD GWAS.
+It fits the topic model (fastTopics, 25 topics), defines one open-region
+set per topic by differential accessibility against a GC-content
+background, computes the LD scores of each topic annotation and runs
+S-LDSC for IBD. This is the run of the IBD analysis in Figure 5
+(<code>01_run_scads_ibd.R</code>).</p>
+<pre class="r"><code>res &lt;- scads(count_matrix, nTopics = 25, n_s = 1000, baseline_method = &quot;gc&quot;,
+             sumstats_dir = sumstats_dir, gwas_trait = &quot;IBD&quot;, gwas_nsamps = 764667, outdir = ibd_run,
+             polyfun_code_dir = polyfun, ldsc_code_dir = ldsc, onekg_path = onekg_prefix,
+             baseline_dir = baselineLD_prefix, frqfile_pref = frq_prefix, hm3_snps = hm3_list,
+             weights_pref = weights_prefix)</code></pre>
+<p><strong>2. S-LDSC per topic and trait.</strong> The topic annotations
+and their LD scores do not depend on the trait, so for the other seven
+traits only the S-LDSC regression is run, for each of the 25 topics,
+with the baseline-LD v2.2 model and the settings of <code>scads()</code>
+(<code>02_sldsc_task.sh</code>, submitted as an array by
+<code>02_sldsc_array.sbatch</code>).</p>
+<pre class="bash"><code>python3 polyfun/ldsc.py --h2 &lt;trait&gt;_munged_sumstats.parquet \
+  --ref-ld-chr k&lt;k&gt;_output/annotations/&lt;trait&gt;/&lt;trait&gt;.,1000G_Phase3_baselineLD_v2.2_ldscores/baselineLD. \
+  --frqfile-chr 1000G_Phase3_frq/1000G.EUR.QC. \
+  --w-ld-chr 1000G_Phase3_weights_hm3_no_MHC/weights.hm3_noMHC. \
+  --overlap-annot --print-coefficients --print-delete-vals --out k&lt;k&gt;_output/results/&lt;trait&gt;</code></pre>
+<p><strong>3. Cell scores and tests.</strong> For each trait,
+<code>03_score_cells.R</code> rebuilds the covariance of the 25 topic
+enrichments from the S-LDSC block jackknife, computes the cell scores
+with the one-sided cell-level test, controls the FDR over all cells,
+tests each cell type for heterogeneity and computes the rank FDR of the
+significant cells.</p>
+<pre class="r"><code>jk &lt;- ldsc_jackknife_cov(ldsc_res_dir = run_dir, trait = trait, nTopics = 25,
+                         baseline_prefix = baselineLD_prefix, frq_prefix = frq_prefix)
+cs_res &lt;- get_cs(topic_res = topic_res, ldsc_res_dir = run_dir, trait = trait, nTopics = 25,
+                 Sigma = jk$Sigma, alternative = &quot;greater&quot;,
+                 baseline_prefix = baselineLD_prefix, frq_prefix = frq_prefix, fdr_draws = 0)
+fdr &lt;- p.adjust(cs_res$p_cell, method = &quot;BH&quot;)
+het &lt;- cell_type_heterogeneity(topic_res = topic_res, enrichment = as.numeric(jk$enrichment),
+                               Sigma = jk$Sigma, groups = cell_type)        # cell types with &gt;= 20 cells
+small &lt;- cs_res$topic_qc$small &amp; cs_res$topic_qc$floored
+rf &lt;- rank_fdr(cs_res$cs_dat$W, cs_res$ldsc_res_table$Enrichment, jk$Sigma, small = small,
+               n_draws = 5000, seed = 1)</code></pre>
+<p><strong>4. Processed results.</strong>
+<code>04_export_figure4.R</code> collects the eight traits into the
+files in <code>output/figure4/</code>: the score and FDR of every cell
+(<code>fig4_cells.rds</code>), the heterogeneity tests
+(<code>fig4_heterogeneity.tsv</code>), the S-LDSC enrichment of each
+topic (<code>fig4_topic_enrichment.tsv</code>) and a summary per trait
+(<code>fig4_traits.tsv</code>):</p>
+<table>
+<colgroup>
+<col width="5%" />
+<col width="5%" />
+<col width="26%" />
+<col width="15%" />
+<col width="31%" />
+<col width="15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Trait</th>
+<th align="right">Cells</th>
+<th align="right">Significant cells (FDR &lt; 0.05)</th>
+<th align="right">Cell types tested</th>
+<th align="right">Heterogeneous cell types (FDR &lt; 0.05)</th>
+<th align="right">Rank FDR, top 10%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">SLE</td>
+<td align="right">33,819</td>
+<td align="right">33,673</td>
+<td align="right">23</td>
+<td align="right">9</td>
+<td align="right">0.0350</td>
+</tr>
+<tr class="even">
+<td align="left">HTD</td>
+<td align="right">33,819</td>
+<td align="right">33,752</td>
+<td align="right">23</td>
+<td align="right">19</td>
+<td align="right">0.0545</td>
+</tr>
+<tr class="odd">
+<td align="left">IBD</td>
+<td align="right">33,819</td>
+<td align="right">32,920</td>
+<td align="right">23</td>
+<td align="right">6</td>
+<td align="right">0.0858</td>
+</tr>
+<tr class="even">
+<td align="left">RA</td>
+<td align="right">33,819</td>
+<td align="right">32,994</td>
+<td align="right">23</td>
+<td align="right">11</td>
+<td align="right">0.0345</td>
+</tr>
+<tr class="odd">
+<td align="left">PBC</td>
+<td align="right">33,819</td>
+<td align="right">25,572</td>
+<td align="right">23</td>
+<td align="right">12</td>
+<td align="right">0.0273</td>
+</tr>
+<tr class="even">
+<td align="left">T1D</td>
+<td align="right">33,819</td>
+<td align="right">25,911</td>
+<td align="right">23</td>
+<td align="right">17</td>
+<td align="right">0.0274</td>
+</tr>
+<tr class="odd">
+<td align="left">eczema</td>
+<td align="right">33,819</td>
+<td align="right">33,652</td>
+<td align="right">23</td>
+<td align="right">15</td>
+<td align="right">0.0335</td>
+</tr>
+<tr class="even">
+<td align="left">asthma</td>
+<td align="right">33,819</td>
+<td align="right">33,816</td>
+<td align="right">23</td>
+<td align="right">15</td>
+<td align="right">0.0301</td>
+</tr>
+</tbody>
+</table>
+<p>The rank FDR at the top 10% of significant cells is below 0.1 for
+every trait, so SCADS keeps the S-LDSC enrichments (it switches to
+enrichments from fine-mapped variants only when this rank FDR is above
+0.1).</p>
+</div>
+<div id="panels" class="section level1">
+<h1>Panels</h1>
+<pre class="r"><code>source(&quot;code/figure4/fig4_panels.R&quot;)
+cells &lt;- readRDS(&quot;output/figure4/fig4_cells.rds&quot;)
+het   &lt;- read.delim(&quot;output/figure4/fig4_heterogeneity.tsv&quot;, stringsAsFactors = FALSE)
+s     &lt;- fig4_summary(cells, het)    # per cell type and trait, over the significant cells
+
+# trait dendrogram of panel a (branches flipped to stay close to `ref`); its leaf order is used for all panels
+ref    &lt;- c(&quot;RA&quot;, &quot;SLE&quot;, &quot;HTD&quot;, &quot;IBD&quot;, &quot;PBC&quot;, &quot;T1D&quot;, &quot;eczema&quot;, &quot;asthma&quot;)
+dend   &lt;- fig4_dendrogram(fig4_matrix(s, &quot;mean&quot;, ref), ref_order = ref)
+traits &lt;- labels(dend)
+traits</code></pre>
+<pre><code>[1] &quot;SLE&quot;    &quot;HTD&quot;    &quot;IBD&quot;    &quot;RA&quot;     &quot;PBC&quot;    &quot;T1D&quot;    &quot;eczema&quot; &quot;asthma&quot;</code></pre>
+<div id="a.-mean-scads-score" class="section level2">
+<h2>a. Mean SCADS score</h2>
+<p>Mean of the scores of the significant cells (FDR &lt; 0.05) of each
+cell type; grey where fewer than 20 cells are significant
+(11_CD14.Mono.1 for T1D, 13 of 2,287 cells). Traits are clustered by
+these means.</p>
+<pre class="r"><code>mean_m &lt;- fig4_matrix(s, &quot;mean&quot;, traits)
+fig4_heatmap(mean_m, &quot;Mean&quot;, dend = dend)</code></pre>
+<p><img src="figure/figure4.Rmd/panel-a-1.png" alt="" width="540" style="display: block; margin: auto;" /></p>
+</div>
+<div id="b.-range-of-scads-scores" class="section level2">
+<h2>b. Range of SCADS scores</h2>
+<p>Range (95th minus 5th percentile) of the scores of the significant
+cells, grey as in a. Stars mark the cell types with significant
+heterogeneity (FDR &lt; 0.05).</p>
+<pre class="r"><code>range_m &lt;- fig4_matrix(s, &quot;range&quot;, traits)
+het_m   &lt;- fig4_matrix(s, &quot;het_fdr&quot;, traits)
+fig4_heatmap(range_m, &quot;Range&quot;, star = !is.na(het_m) &amp; het_m &lt; 0.05)</code></pre>
+<p><img src="figure/figure4.Rmd/panel-b-1.png" alt="" width="540" style="display: block; margin: auto;" /></p>
+</div>
+<div id="c.-scads-scores-of-all-cells" class="section level2">
+<h2>c. SCADS scores of all cells</h2>
+<p>One bar per cell, with the height of its score; cells with FDR ≥ 0.05
+have height 0. Cells are ordered by cell type and, within a cell type,
+by their score for asthma.</p>
+<pre class="r"><code>fig4_bars(cells, traits)</code></pre>
+<p><img src="figure/figure4.Rmd/panel-c-1.png" alt="" width="1050" style="display: block; margin: auto;" /></p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.3.2 (2023-10-31)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS Sonoma 14.6.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] data.table_1.17.8 patchwork_1.3.2   cowplot_1.2.0     ggplot2_3.5.2    
+[5] workflowr_1.7.1  
+
+loaded via a namespace (and not attached):
+ [1] sass_0.4.10        generics_0.1.4     lattice_0.21-9     stringi_1.8.7     
+ [5] digest_0.6.39      magrittr_2.0.3     evaluate_1.0.5     grid_4.3.2        
+ [9] RColorBrewer_1.1-3 fastmap_1.2.0      R.oo_1.27.1        Matrix_1.6-1.1    
+[13] rprojroot_2.0.4    jsonlite_2.0.0     R.utils_2.13.0     processx_3.8.5    
+[17] whisker_0.4.1      ps_1.8.1           promises_1.5.0     httr_1.4.8        
+[21] mgcv_1.9-0         viridisLite_0.4.3  scales_1.4.0       jquerylib_0.1.4   
+[25] cli_3.6.5          rlang_1.1.6        R.methodsS3_1.8.2  splines_4.3.2     
+[29] withr_3.0.2        cachem_1.1.0       yaml_2.3.12        otel_0.2.0        
+[33] tools_4.3.2        dplyr_1.1.4        httpuv_1.6.15      vctrs_0.6.5       
+[37] R6_2.6.1           lifecycle_1.0.5    git2r_0.36.2       stringr_1.6.0     
+[41] fs_1.6.6           pkgconfig_2.0.3    callr_3.7.6        pillar_1.11.1     
+[45] bslib_0.10.0       later_1.4.8        gtable_0.3.6       glue_1.8.0        
+[49] Rcpp_1.1.0         xfun_0.52          tibble_3.3.1       tidyselect_1.2.1  
+[53] rstudioapi_0.17.1  knitr_1.51         farver_2.1.2       nlme_3.1-163      
+[57] htmltools_0.5.9    rmarkdown_2.29     labeling_0.4.3     compiler_4.3.2    
+[61] getPass_0.2-4     </code></pre>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

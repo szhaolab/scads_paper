@@ -1,0 +1,4 @@
+setting	panels	causal_topics	pi_b	pi_k	fold	h2	causal_variants	phenotype_seed
+1	a-c	k3	0.001	0.02	20	0.5	9423	12
+2	d-f	k3	0.00025	0.005	20	0.5	2352	48
+3	g-i	k1, k3	0.00025	0.0025	10	0.5	2209	48

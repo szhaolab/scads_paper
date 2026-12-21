@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Figure 3: Benchmarking with the monocyte count trait</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">scads_paper</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Figure 3: Benchmarking with the monocyte
+count trait</h1>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-21
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 2
+</p>
+<p>
+<strong>Knit directory:</strong> <code>scads_paper/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongobjectspresent">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>Environment:</strong> objects present
+</a>
+</p>
+</div>
+<div id="strongEnvironmentstrongobjectspresent"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+The global environment had objects present when the code in the R
+Markdown file was run. These objects can affect the analysis in your R
+Markdown file in unknown ways. For reproduciblity it’s best to always
+run the code in an empty environment. Use <code>wflow_publish</code> or
+<code>wflow_build</code> to ensure that the code is always run in an
+empty environment.
+</p>
+<p>
+The following objects were defined in the global environment when these
+results were created:
+</p>
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th style="text-align:left;">
+Name
+</th>
+<th style="text-align:left;">
+Class
+</th>
+<th style="text-align:left;">
+Size
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+blue
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cells
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+1.2 Mb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_nocall
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grey_ns
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+120 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+inset_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+106.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+orange
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+112 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+purple
+</td>
+<td style="text-align:left;">
+character
+</td>
+<td style="text-align:left;">
+376 bytes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+runs
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+7.6 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+score_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+45.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+setting_row
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+39 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sm
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2.4 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+st
+</td>
+<td style="text-align:left;">
+data.frame
+</td>
+<td style="text-align:left;">
+2.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+strip_column
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+111.9 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+strip_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+38 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+swarm
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+98.5 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+ticks3
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+78.8 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+truth_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+5.3 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+umap_panel
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+176.7 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+widen
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+9.2 Kb
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+with_legend
+</td>
+<td style="text-align:left;">
+function
+</td>
+<td style="text-align:left;">
+29.6 Kb
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20260323code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20260323)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20260323code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20260323)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomszhaolabscadspapertree10b297f8eb6e3de619632da45eb4170324e0ec8etargetblank10b297fa"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/szhaolab/scads_paper/tree/10b297f8eb6e3de619632da45eb4170324e0ec8e" target="_blank">10b297f</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    .claude/
+    Ignored:    code/.DS_Store
+
+Untracked files:
+    Untracked:  analysis/figure2.Rmd
+    Untracked:  analysis/figure3.Rmd
+    Untracked:  analysis/figure4.Rmd
+    Untracked:  analysis/figure5.Rmd
+    Untracked:  analysis/figure6.Rmd
+    Untracked:  code/figure2/
+    Untracked:  code/figure3/
+    Untracked:  code/figure4/
+    Untracked:  code/figure5/
+    Untracked:  code/figure6/
+    Untracked:  output/figure2/
+    Untracked:  output/figure3/
+    Untracked:  output/figure4/
+    Untracked:  output/figure5/
+    Untracked:  output/figure6/
+
+Unstaged changes:
+    Modified:   README.md
+    Modified:   analysis/index.Rmd
+
+Staged changes:
+    Renamed1:   analysis/Hema_traits2.Rmd
+    Renamed2:   archive/original_submission/Hema_traits2.Rmd
+    Renamed1:   analysis/abstract_p1_r2b_new6.Rmd
+    Renamed2:   archive/original_submission/abstract_p1_r2b_new6.Rmd
+    Renamed1:   analysis/abstract_p3_r2_new4.Rmd
+    Renamed2:   archive/original_submission/abstract_p3_r2_new4.Rmd
+    Renamed1:   analysis/scads_p2a2_add.Rmd
+    Renamed2:   archive/original_submission/scads_p2a2_add.Rmd
+    Renamed1:   analysis/scads_p3_setup2_final.Rmd
+    Renamed2:   archive/original_submission/scads_p3_setup2_final.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<p>Figure 3 asks SCADS, SCAVENGE and g-chromVAR to find the cells
+relevant to monocyte count, which should be the monocytes. Panels a-c
+use simulated scATAC-seq data of 500 monocytes and 500 B cells: each
+method calls its 500 top-ranked cells monocytes, and the percentage
+under the red circle is the share of monocytes it recovers. Panels d-h
+use scATAC-seq data of 33,819 cells from human hematopoiesis (23 cell
+types, two of them CD14+ monocytes): UMAPs colored by each method’s
+score, with the cells ranked by that score in the bar below (monocytes
+in green), and ROC curves for classifying the monocytes, with the area
+under each curve in brackets.</p>
+<div id="inputs" class="section level1">
+<h1>Inputs</h1>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Source</th>
+<th>Panels</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hematopoiesis scATAC-seq, 452,004 peaks x 35,038 cells (hg19)</td>
+<td>Granja et al. 2019, <em>Nat Biotechnol</em>; GEO <a
+href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139369">GSE139369</a>;
+processed object <a
+href="https://jeffgranja.s3.amazonaws.com/MPAL-10x/Supplementary_Data/Healthy-Data/scATAC-Healthy-Hematopoiesis-191120.rds">scATAC-Healthy-Hematopoiesis-191120.rds</a>
+from <a
+href="https://github.com/GreenleafLab/MPAL-Single-Cell-2019">MPAL-Single-Cell-2019</a>.
+The three unknown clusters are removed, leaving 33,819 cells in 23 cell
+types; UMAP coordinates and cell-type labels as published.</td>
+<td>d-h</td>
+</tr>
+<tr class="even">
+<td>Bulk ATAC-seq of sorted blood cells (hg19)</td>
+<td>Corces et al. 2016, <em>Nat Genet</em>; GEO <a
+href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74912">GSE74912</a>
+(<code>GSE74912_ATACseq_All_Counts.txt.gz</code>). The monocyte sample
+<code>X4983.7B</code> and the B-cell sample
+<code>Donor4983.Bcell.13A.150120</code> (same donor) seed the
+simulation.</td>
+<td>a-c</td>
+</tr>
+<tr class="odd">
+<td>Monocyte count GWAS</td>
+<td>UK Biobank, N = 408,112 (Vuckovic et al. 2020, <em>Cell</em>); GWAS
+Catalog <a
+href="https://www.ebi.ac.uk/gwas/studies/GCST90002393">GCST90002393</a>,
+harmonised summary statistics. Input of SCADS.</td>
+<td>a-h</td>
+</tr>
+<tr class="even">
+<td>Fine-mapped monocyte count variants</td>
+<td>UK Biobank fine-mapping, posterior probability &gt; 0.001 (Ulirsch
+et al. 2019, <em>Nat Genet</em>), as distributed with SCAVENGE: <a
+href="https://github.com/sankaranlab/SCAVENGE/blob/main/inst/extdata/mono.PP001.bed"><code>mono.PP001.bed</code></a>.
+Input of g-chromVAR and SCAVENGE.</td>
+<td>a-h</td>
+</tr>
+<tr class="odd">
+<td>S-LDSC reference (hg19)</td>
+<td>1000 Genomes Phase 3 EUR, baseline-LD v2.2, HapMap3 regression
+weights: <a href="https://zenodo.org/records/10515792">Zenodo
+10515792</a>.</td>
+<td>a-h</td>
+</tr>
+</tbody>
+</table>
+<p>The simulation follows SCAVENGE (Yu et al. 2022, <em>Nat
+Biotechnol</em>): in a cell of a given type, each of the two alleles of
+a peak is open with probability equal to the peak’s share of that cell
+type’s bulk reads, scaled to 30,000 fragments per cell, with 30% of the
+fragments spread uniformly over all peaks as noise.</p>
+</div>
+<div id="running-scads" class="section level1">
+<h1>Running SCADS</h1>
+<p>The scripts are in <a
+href="https://github.com/szhaolab/scads_paper/tree/main/code/figure3"><code>code/figure3/</code></a>,
+numbered in the order they run; its <code>README.md</code> lists the
+steps and the files each one writes. Steps 1 and 2 prepare the two
+datasets (the simulated cells and their UMAP; the hematopoiesis count
+matrix and cell labels). Step 3 runs SCADS with the monocyte count GWAS,
+with 2 topics on the simulated data and 25 topics on the hematopoiesis
+data:</p>
+<pre class="r"><code># code/figure3/03_run_scads.R (out_dir holds the cleaned GCST90002393 file, Mono_count_sumstats.txt.gz)
+res &lt;- scads(counts, nTopics = 25,                    # 2 for the simulated monocytes and B cells
+             n_s = 1000, baseline_method = &quot;average&quot;,
+             sumstats_dir = out_dir, gwas_nsamps = 408112, gwas_trait = &quot;Mono_count&quot;, outdir = out_dir,
+             polyfun_code_dir = polyfun_dir, ldsc_code_dir = ldsc_dir,
+             onekg_path   = file.path(ldscore_dir, &quot;1000G_EUR_Phase3_plink&quot;, &quot;1000G.EUR.QC.&quot;),
+             baseline_dir = file.path(ldscore_dir, &quot;1000G_Phase3_baselineLD_v2.2_ldscores&quot;, &quot;baselineLD.&quot;),
+             frqfile_pref = file.path(ldscore_dir, &quot;1000G_Phase3_frq&quot;, &quot;1000G.EUR.QC.&quot;),
+             hm3_snps     = file.path(ldscore_dir, &quot;hm3_no_MHC.list.txt&quot;),
+             weights_pref = file.path(ldscore_dir, &quot;1000G_Phase3_weights_hm3_no_MHC&quot;, &quot;weights.hm3_noMHC.&quot;),
+             genome = &quot;hg19&quot;)</code></pre>
+<p>The figure uses one such run per dataset. Topic fitting is
+stochastic, so a new run gives a similar but not identical topic
+model.</p>
+<p>Step 4 runs g-chromVAR and SCAVENGE on the same count matrices with
+the fine-mapped variants, as in the SCAVENGE tutorial: 200 background
+peak sets; seed cells = the top 5% by g-chromVAR z-score; a mutual kNN
+graph (k = 15) on 30 LSI components; a random walk with restart (gamma =
+0.05) from the seeds; TRS = the network propagation score capped at its
+95th percentile, min-max scaled and multiplied by a scale factor from
+the top 1% of z-scores.</p>
+<pre class="r"><code># code/figure3/04_gchromvar_scavenge.R (se: SummarizedExperiment of the peak x cell counts)
+trait_import &lt;- importBedScore(rowRanges(se), system.file(&quot;extdata&quot;, &quot;mono.PP001.bed&quot;, package = &quot;SCAVENGE&quot;),
+                               colidx = 5)
+se     &lt;- addGCBias(se, genome = BSgenome.Hsapiens.UCSC.hg19)
+se_dev &lt;- computeWeightedDeviations(se, weights = trait_import,
+                                    background_peaks = getBackgroundPeaks(se, niterations = 200))
+z_score &lt;- as.numeric(t(assays(se_dev)[[&quot;z&quot;]]))                              # g-chromVAR z-score
+mutualknn &lt;- getmutualknn(do_lsi(tfidf(assay(se), mat_binary = TRUE, TF = TRUE, log_TF = TRUE), dims = 30), num_k = 15)
+np_score  &lt;- randomWalk_sparse(intM = mutualknn, gamma = 0.05,
+                               queryCells = rownames(mutualknn)[seedindex(z_score, percent_cut = 0.05)])
+reached &lt;- np_score != 0                                                       # cells the walk reaches
+TRS &lt;- max_min_scale(capOutlierQuantile(np_score[reached], q_ceiling = 0.95)) *
+  cal_scalefactor(z_score, percent_cut = 0.01)                                 # SCAVENGE TRS</code></pre>
+<p>Step 5 computes the SCADS cell scores from the fitted topic model and
+the per-topic S-LDSC output. The score of cell <em>i</em> is <span
+class="math inline">\(s_i = \sum_k w_{ik} \hat e_k\)</span>, the average
+of the topic enrichments weighted by the cell’s topic loadings times the
+topic sizes (the weights sum to 1); its standard error is <span
+class="math inline">\(\sqrt{w_i^\top \Sigma\, w_i}\)</span>, with <span
+class="math inline">\(\Sigma\)</span> the block-jackknife covariance of
+the enrichment estimates. In both runs every topic is positively
+enriched and covers enough of the genome, so no topic is floored.</p>
+<pre class="r"><code># code/figure3/05_cell_scores.R (scads 0.9.1)
+out1 &lt;- readRDS(file.path(run_dir, &quot;scads_25Topics_results.rds&quot;))$out1        # fitted topic model
+jk &lt;- ldsc_jackknife_cov(ldsc_res_dir = run_dir, trait = &quot;Mono_count&quot;, nTopics = 25,
+                         baseline_prefix = baseline_prefix, frq_prefix = frq_prefix)
+cs &lt;- get_cs(topic_res = out1, ldsc_res_dir = run_dir, trait = &quot;Mono_count&quot;, nTopics = 25, Sigma = jk$Sigma,
+             baseline_prefix = baseline_prefix, frq_prefix = frq_prefix, fdr_draws = 0)
+W &lt;- cs$cs_dat$W                                                               # cell-topic weights
+scads_score &lt;- cs$cs
+scads_se    &lt;- sqrt(rowSums((W %*% cs$Sigma_used) * W))                        # SE of the score</code></pre>
+<p>Step 6 collects the per-cell results into the two tables in
+<code>output/figure3/</code> that the panels below are drawn from.</p>
+</div>
+<div id="panels" class="section level1">
+<h1>Panels</h1>
+<pre class="r"><code>library(data.table)
+library(ggplot2)
+library(patchwork)
+
+sim  &lt;- fread(&quot;output/figure3/sim_cells.tsv&quot;)        # 1,000 simulated cells
+hema &lt;- fread(&quot;output/figure3/hema_cells.tsv.gz&quot;)    # 33,819 hematopoiesis cells
+hema[, monocyte := cell_type %in% c(&quot;11_CD14.Mono.1&quot;, &quot;12_CD14.Mono.2&quot;)]
+sim[, monocyte := cell_type == &quot;Monocyte&quot;]
+
+# Cells that SCAVENGE&#39;s random walk does not reach have no TRS: gray on the UMAP, ranked lowest
+hema[, TRS_rank := fifelse(is.na(TRS), 0, TRS)]
+# The rank bar under e and the SCADS curve in h rank the cells by the score standardised by its standard error
+hema[, scads_z := (scads_score - mean(scads_score)) / scads_se]
+
+head(hema)</code></pre>
+<pre><code>           cell      cell_type     UMAP1     UMAP2 scads_score scads_se
+         &lt;char&gt;         &lt;char&gt;     &lt;num&gt;     &lt;num&gt;       &lt;num&gt;    &lt;num&gt;
+1:    BMM_R1_10       06_CLP.1 -1.721260 11.233014    13.71962 3.336408
+2:  BMM_R1_1000       06_CLP.1 -4.444919  6.155460    17.06457 2.680079
+3:  BMM_R1_1001      24_CD8.CM 10.988438  2.571037    18.31700 3.743072
+4: BMM_R1_10017 12_CD14.Mono.2 -2.240683 -9.039610    33.43678 3.422782
+5:  BMM_R1_1003       19_CD8.N  6.564837 -7.261131    11.40183 3.914455
+6:  BMM_R1_1004      20_CD4.N1  8.782723 -6.315517    11.08472 3.793990
+           TRS gchromvar_z monocyte    TRS_rank    scads_z
+         &lt;num&gt;       &lt;num&gt;   &lt;lgcl&gt;       &lt;num&gt;      &lt;num&gt;
+1: 0.052363692  1.15827352    FALSE 0.052363692 -2.1055647
+2: 0.006745153  0.04495476    FALSE 0.006745153 -1.3731216
+3: 0.010311363 -0.73878882    FALSE 0.010311363 -0.6485693
+4: 1.485114317  1.75694047     TRUE 1.485114317  3.7081353
+5: 0.005439473 -2.52938673    FALSE 0.005439473 -2.3867472
+6: 0.005957716 -1.30199236    FALSE 0.005957716 -2.5461127</code></pre>
+<p>The plotting functions: UMAPs colored by a score, the bars of cells
+ranked by a score, and the ROC curve.</p>
+<pre class="r"><code>purple &lt;- c(&quot;#DCD0FF&quot;, &quot;#A884FF&quot;, &quot;#6A45B1&quot;, &quot;#421766&quot;)
+green  &lt;- &quot;#2B7B48&quot;; grey_cell &lt;- &quot;#D3D3D3&quot;
+
+umap_score &lt;- function(d, col, title, low = &quot;white&quot;, size = 0.5) {
+  ggplot(d, aes(UMAP1, UMAP2, colour = .data[[col]])) +
+    geom_point(size = size, alpha = 0.7) +
+    scale_colour_gradientn(colours = c(low, purple), values = scales::rescale(c(0, 0.25, 0.5, 0.75, 1))) +
+    labs(x = NULL, y = NULL, colour = title) +
+    theme_minimal(base_size = 12) +
+    theme(axis.text = element_blank(), legend.title = element_text(hjust = 0.5))
+}
+
+# Cells ranked from the lowest (left) to the highest score (right); among tied cells, the first in the table is placed
+# rightmost. With more cells than columns, each column is a bin of ranks colored by its share of monocytes
+# (gray = none, green = all).
+rank_bar &lt;- function(d, col, is_pos, n_bins = min(1000, nrow(d)), title = NULL, key = NULL) {
+  o   &lt;- order(d[[col]], -seq_len(nrow(d)))
+  bin &lt;- ceiling(seq_along(o) * n_bins / length(o))
+  f   &lt;- tapply(is_pos[o], bin, mean)
+  rgb_mix &lt;- grDevices::colorRamp(c(grey_cell, green))(as.numeric(f))
+  b &lt;- data.frame(x = seq_along(f), fill = grDevices::rgb(rgb_mix, maxColorValue = 255))
+  p &lt;- ggplot(b, aes(x, 0.5, fill = fill)) + geom_tile(height = 1, width = 1) + scale_fill_identity() +
+    scale_x_continuous(expand = c(0, 0)) + scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    coord_cartesian(clip = &quot;off&quot;) + labs(title = title) + theme_void(base_size = 12) +
+    theme(plot.title = element_text(hjust = 0.5, size = 12, margin = margin(b = 4)))
+  if (!is.null(key))   # key on the left: grey = other cells, green = monocytes
+    p &lt;- p + annotate(&quot;text&quot;, x = -0.06 * n_bins, y = c(0.75, 0.25), label = key, hjust = 1, size = 4) +
+      annotate(&quot;segment&quot;, x = -0.03 * n_bins, xend = -0.03 * n_bins, y = c(0.6, 0.1), yend = c(0.9, 0.4),
+               colour = c(&quot;grey60&quot;, green), linewidth = 1) +
+      theme(plot.margin = margin(l = 85))
+  p
+}
+
+# Share of monocytes among the n top-ranked cells, n = number of monocytes (the percentages in a-c)
+top_share &lt;- function(score, is_pos) mean(is_pos[order(score, decreasing = TRUE)[seq_len(sum(is_pos))]])
+
+# ROC curve, one point per distinct score (ties together), and its area (trapezoids)
+roc_curve &lt;- function(score, is_pos) {
+  o &lt;- order(score, decreasing = TRUE); s &lt;- score[o]; p &lt;- is_pos[o]
+  last &lt;- c(diff(s) != 0, TRUE)
+  data.frame(fpr = c(0, cumsum(!p)[last] / sum(!p)), tpr = c(0, cumsum(p)[last] / sum(p)))
+}
+roc_auc &lt;- function(r) sum(diff(r$fpr) * (head(r$tpr, -1) + tail(r$tpr, -1)) / 2)</code></pre>
+<div id="panels-a-c-simulated-monocytes-and-b-cells"
+class="section level2">
+<h2>Panels a-c: simulated monocytes and B cells</h2>
+<pre class="r"><code>sim_panel &lt;- function(col, title, bar_title, key = NULL) {
+  m  &lt;- sim[monocyte == TRUE]
+  cx &lt;- mean(range(m$UMAP1)); rx &lt;- diff(range(m$UMAP1)) / 2 * 1.3
+  cy &lt;- mean(range(m$UMAP2)); ry &lt;- diff(range(m$UMAP2)) / 2 * 1.2
+  th &lt;- seq(0, 2 * pi, length.out = 200)
+  pct &lt;- sprintf(&quot;%.3g%%&quot;, 100 * top_share(sim[[col]], sim$monocyte))
+  umap &lt;- umap_score(sim, col, title, low = &quot;grey&quot;) +
+    annotate(&quot;path&quot;, x = cx + rx * cos(th), y = cy + ry * sin(th), colour = &quot;#F0614B&quot;, linewidth = 0.8) +
+    annotate(&quot;text&quot;, x = cx, y = cy - ry * 1.35, label = pct, size = 5)
+  umap / rank_bar(sim, col, sim$monocyte, title = bar_title, key = key) + plot_layout(heights = c(1, 0.13))
+}
+sim_panel(&quot;scads_score&quot;, &quot;SCADS\nscore&quot;, &quot;Cells ranked by SCADS score&quot;, key = c(&quot;B cell&quot;, &quot;Monocyte&quot;)) |
+  sim_panel(&quot;TRS&quot;, &quot;TRS&quot;, &quot;Cells ranked by SCAVENGE TRS score&quot;) |
+  sim_panel(&quot;gchromvar_z&quot;, &quot;g-chromVAR\nz score&quot;,
+            expression(&quot;Cells ranked by g-chromVAR&quot; ~ italic(z) ~ &quot;score&quot;))</code></pre>
+<p><img src="figure/figure3.Rmd/panel-abc-1.png" alt="" style="display: block; margin: auto;" /></p>
+</div>
+<div id="panel-d-hematopoiesis-cell-types" class="section level2">
+<h2>Panel d: hematopoiesis cell types</h2>
+<pre class="r"><code>mono_box &lt;- hema[monocyte == TRUE, .(x0 = quantile(UMAP1, 0.002), x1 = quantile(UMAP1, 0.998),
+                                    y0 = quantile(UMAP2, 0.002), y1 = quantile(UMAP2, 0.998))]
+ggplot(hema, aes(UMAP1, UMAP2, colour = cell_type)) +
+  geom_point(size = 0.5, alpha = 0.7) +
+  annotate(&quot;rect&quot;, xmin = mono_box$x0, xmax = mono_box$x1, ymin = mono_box$y0, ymax = mono_box$y1,
+           fill = NA, colour = &quot;#163E64&quot;, linewidth = 0.8) +
+  guides(colour = guide_legend(ncol = 2, override.aes = list(size = 5, alpha = 0.7))) +
+  labs(x = NULL, y = NULL, colour = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text = element_blank(), legend.position = &quot;left&quot;)</code></pre>
+<p><img src="figure/figure3.Rmd/panel-d-1.png" alt="" style="display: block; margin: auto;" /></p>
+<p>Monocytes are <code>11_CD14.Mono.1</code> and
+<code>12_CD14.Mono.2</code> (6,165 cells, boxed on the UMAP).</p>
+</div>
+<div id="panel-e-scads-score" class="section level2">
+<h2>Panel e: SCADS score</h2>
+<p>The UMAP is colored by the SCADS score <span
+class="math inline">\(s_i\)</span>. The bar below ranks the cells by the
+score standardized by its standard error, <span
+class="math inline">\((s_i - \bar s)/\mathrm{SE}(s_i)\)</span>, the
+ranking also used for the SCADS curve in h.</p>
+<pre class="r"><code>umap_score(hema, &quot;scads_score&quot;, &quot;SCADS\nscore&quot;) /
+  rank_bar(hema, &quot;scads_z&quot;, hema$monocyte, key = c(&quot;Other&quot;, &quot;Monocyte&quot;)) +
+  plot_layout(heights = c(1, 0.1))</code></pre>
+<p><img src="figure/figure3.Rmd/panel-e-1.png" alt="" style="display: block; margin: auto;" /></p>
+</div>
+<div id="panels-f-and-g-scavenge-trs-and-g-chromvar-z-score"
+class="section level2">
+<h2>Panels f and g: SCAVENGE TRS and g-chromVAR z-score</h2>
+<p>Gray cells in f are the 208 cells that SCAVENGE’s random walk does
+not reach; they have no TRS and are ranked lowest.</p>
+<pre class="r"><code>(umap_score(hema, &quot;TRS&quot;, &quot;TRS&quot;) / rank_bar(hema, &quot;TRS_rank&quot;, hema$monocyte) + plot_layout(heights = c(1, 0.1))) |
+  (umap_score(hema, &quot;gchromvar_z&quot;, &quot;g-chromVAR\nz score&quot;) /
+     rank_bar(hema, &quot;gchromvar_z&quot;, hema$monocyte) + plot_layout(heights = c(1, 0.1)))</code></pre>
+<p><img src="figure/figure3.Rmd/panel-fg-1.png" alt="" style="display: block; margin: auto;" /></p>
+</div>
+<div id="panel-h-roc-curves-for-the-monocytes" class="section level2">
+<h2>Panel h: ROC curves for the monocytes</h2>
+<pre class="r"><code>methods &lt;- c(&quot;SCADS score&quot; = &quot;scads_z&quot;, &quot;SCAVENGE TRS&quot; = &quot;TRS_rank&quot;, &quot;g-chromVAR&quot; = &quot;gchromvar_z&quot;)
+roc &lt;- rbindlist(lapply(names(methods), function(m)
+  data.table(method = m, roc_curve(hema[[methods[[m]]]], hema$monocyte))))
+auc &lt;- roc[, .(auc = roc_auc(.SD)), by = method]
+lab &lt;- setNames(sprintf(&quot;%s (%.2f)&quot;, auc$method, auc$auc), auc$method)
+roc[, method := factor(method, levels = names(methods))]
+# draw each curve through 1,000 of its points (up to one per cell), so the dotted and dashed patterns stay regular
+roc_draw &lt;- roc[, .SD[unique(round(seq(1, .N, length.out = min(.N, 1000))))], by = method]
+
+ggplot(roc_draw, aes(fpr, tpr, colour = method, linetype = method)) +
+  geom_abline(slope = 1, intercept = 0, linetype = &quot;dotted&quot;, colour = &quot;grey50&quot;) +
+  geom_path(linewidth = 0.9) +
+  scale_colour_manual(values = c(&quot;#6A45B1&quot;, &quot;#EC4A9A&quot;, &quot;steelblue&quot;), labels = lab) +
+  scale_linetype_manual(values = c(&quot;dotted&quot;, &quot;dashed&quot;, &quot;solid&quot;), labels = lab) +
+  scale_x_continuous(breaks = seq(0, 1, 0.2), labels = scales::label_number(accuracy = 0.1)) +
+  scale_y_continuous(breaks = seq(0, 1, 0.2), labels = scales::label_number(accuracy = 0.1)) +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  labs(x = &quot;False Positive Rate&quot;, y = &quot;True Positive Rate&quot;, colour = NULL, linetype = NULL) +
+  theme_classic(base_size = 12) +
+  theme(panel.border = element_rect(fill = NA), legend.position = c(0.62, 0.17),
+        legend.key.width = unit(1.6, &quot;cm&quot;), legend.background = element_blank())</code></pre>
+<p><img src="figure/figure3.Rmd/panel-h-1.png" alt="" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>knitr::kable(data.frame(method = auc$method, AUROC = round(auc$auc, 3),
+                        `monocytes among top-ranked cells` = sprintf(&quot;%.1f%%&quot;, 100 * sapply(methods, function(s)
+                          top_share(hema[[s]], hema$monocyte))), check.names = FALSE),
+             caption = sprintf(paste(&quot;Classifying the %s monocytes among %s cells: area under the ROC curve, and&quot;,
+                                     &quot;the share of monocytes among the %s top-ranked cells.&quot;),
+                               format(sum(hema$monocyte), big.mark = &quot;,&quot;), format(nrow(hema), big.mark = &quot;,&quot;),
+                               format(sum(hema$monocyte), big.mark = &quot;,&quot;)))</code></pre>
+<table>
+<caption>Classifying the 6,165 monocytes among 33,819 cells: area under
+the ROC curve, and the share of monocytes among the 6,165 top-ranked
+cells.</caption>
+<thead>
+<tr class="header">
+<th align="left">method</th>
+<th align="right">AUROC</th>
+<th align="left">monocytes among top-ranked cells</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">SCADS score</td>
+<td align="right">0.983</td>
+<td align="left">85.7%</td>
+</tr>
+<tr class="even">
+<td align="left">SCAVENGE TRS</td>
+<td align="right">0.891</td>
+<td align="left">56.0%</td>
+</tr>
+<tr class="odd">
+<td align="left">g-chromVAR</td>
+<td align="right">0.755</td>
+<td align="left">40.8%</td>
+</tr>
+</tbody>
+</table>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.3.2 (2023-10-31)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS Sonoma 14.6.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] data.table_1.17.8 patchwork_1.3.2   cowplot_1.2.0     ggplot2_3.5.2    
+[5] workflowr_1.7.1  
+
+loaded via a namespace (and not attached):
+ [1] sass_0.4.10        generics_0.1.4     lattice_0.21-9     stringi_1.8.7     
+ [5] digest_0.6.39      magrittr_2.0.3     evaluate_1.0.5     grid_4.3.2        
+ [9] RColorBrewer_1.1-3 fastmap_1.2.0      R.oo_1.27.1        Matrix_1.6-1.1    
+[13] rprojroot_2.0.4    jsonlite_2.0.0     R.utils_2.13.0     processx_3.8.5    
+[17] whisker_0.4.1      ps_1.8.1           promises_1.5.0     httr_1.4.8        
+[21] mgcv_1.9-0         scales_1.4.0       jquerylib_0.1.4    cli_3.6.5         
+[25] rlang_1.1.6        R.methodsS3_1.8.2  splines_4.3.2      withr_3.0.2       
+[29] cachem_1.1.0       yaml_2.3.12        otel_0.2.0         tools_4.3.2       
+[33] dplyr_1.1.4        httpuv_1.6.15      vctrs_0.6.5        R6_2.6.1          
+[37] lifecycle_1.0.5    git2r_0.36.2       stringr_1.6.0      fs_1.6.6          
+[41] pkgconfig_2.0.3    callr_3.7.6        pillar_1.11.1      bslib_0.10.0      
+[45] later_1.4.8        gtable_0.3.6       glue_1.8.0         Rcpp_1.1.0        
+[49] xfun_0.52          tibble_3.3.1       tidyselect_1.2.1   rstudioapi_0.17.1 
+[53] knitr_1.51         farver_2.1.2       nlme_3.1-163       htmltools_0.5.9   
+[57] rmarkdown_2.29     labeling_0.4.3     compiler_4.3.2     getPass_0.2-4     </code></pre>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

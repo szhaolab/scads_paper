@@ -1,0 +1,38 @@
+##############################################################################
+# config_IBD_hema_ukbLD.yaml -- PolyFun + SuSiE fine-mapping of IBD for Figure 5 (polyfun_susie_pipeline.smk)
+# Functional annotations: the baseline-MAF-LD model plus the peaks of the 19 topics of the SCADS run whose S-LDSC
+# enrichment for IBD has p < 0.05 (topics 1-3, 5, 7-11, 13-21, 23; the k<topic>_annotations.bed files written by
+# scads() in 01_scads_workflow/, with the "chr" prefix removed). LD: UK Biobank (b37). SuSiE with L = 5.
+# Paths in <...> are to be filled in.
+# Usage: snakemake -s polyfun_susie_pipeline.smk --configfile config_IBD_hema_ukbLD.yaml --jobs 80 --latency-wait 60
+##############################################################################
+
+genome_build: hg19
+
+output_dir: "<out>/IBD_hema_ukbLD/"
+
+traits:
+  - IBD
+
+trait_params:
+  IBD:
+    sumstats_dir:     "<sumstats dir>/"                 # IBD_sumstats.txt.gz: the IBD summary statistics in the SCADS
+                                                        # format (preprocess_sumstats.R), 9,310,480 SNPs
+    n_sample:         59957                             # GCST004131: 25,042 cases + 34,915 controls
+    bed_dir:          "<out>/IBD_hema_ukbLD/bed_dir/"   # k<topic>_annotations.bed of the 19 topics
+    signif_loci_file: "output/figure5/IBD_finemapping_loci.txt"   # 134 loci (see README)
+
+L_values:
+  - 5
+run_no_prior: true
+
+# hg19 / b37 references
+baseline_model:  baseline_MAF_LD
+baseline_prefix: "<baseline_MAF_LD>/baseline_MAF_LD."                       # Gazal et al. 2017
+onekg_prefix:    "<1000G_EUR_Phase3_plink>/1000G.EUR.QC."
+weights_prefix:  "<1000G_Phase3_weights_hm3_no_MHC>/weights.hm3_noMHC."
+ld_dir:          "<UKB_LDR_0.1_b37>/"                                       # UK Biobank LD matrices distributed with PolyFun
+ld_file_prefix:  "ukb_b37_0.1_chr"
+
+polyfun_dir: "<polyfun>/"                                                    # https://github.com/omerwe/polyfun
+ldsc_dir:    "<ldsc>/"

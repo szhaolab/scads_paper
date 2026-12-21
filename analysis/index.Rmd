@@ -1,5 +1,5 @@
 ---
-title: "SCADS: Single Cell ATAC-seq Data Analysis"
+title: "SCADS: Single Cell ATAC-seq Disease Score"
 site: workflowr::wflow_site
 output:
   workflowr::wflow_html:
@@ -10,26 +10,27 @@ editor_options:
 
 ## Introduction
 
-This website accompanies our paper that developed **SCADS** (**S**ingle **C**ell **A**TAC-seq associated **D**isease **S**core), a method for analyzing single-cell ATAC-seq data. The analyses presented here are provided for the sake of transparency and reproducibility.
+This website accompanies the paper *Connecting polygenic disease risk to cell states and regulatory programs through single-cell chromatin accessibility*, which develops **SCADS** (**S**ingle **C**ell **A**TAC-seq **D**isease **S**core). It shows how the main figures of the paper were produced, for transparency and reproducibility.
 
-## Simulation Code
+The method is implemented in the R package [scads](https://github.com/szhaolab/scads) (version 0.9.1 was used for the paper; see the package website for installation, a demo and tutorials).
 
-The `code/` folder contains the pipeline for simulating data to test the SCADS method. The simulation is managed by a [Snakemake](https://snakemake.readthedocs.io/) workflow and consists of the following steps:
+## Main figures
 
-1. **Simulate scATAC-seq data** (`simulate_scATAC.R`): Generate a synthetic single-cell ATAC-seq count matrix using a topic model (fastTopics), with configurable number of cells, peaks, and topics.
-2. **Simulate GWAS phenotype** (`simulate_phenotype.R`): Simulate a complex trait with specified heritability, causal proportions, and genetic architecture using genotype data.
-3. **Run GWAS**: Run genome-wide association analysis with PLINK2 to obtain summary statistics.
-4. **Preprocess summary statistics** (`postprocess_gwas.R`, `preprocess_sumstats.R`): Clean and format GWAS results for input to SCADS.
+Figure 1 is a schematic overview of the method. Each page below describes the inputs, the SCADS run and the code that draws every panel of the figure; the scripts are in `code/figureN/` and the processed results the pages read are in `output/figureN/`.
 
-An example configuration file (`example_config.yaml`) is provided to help users set up their own simulations.
+* [Figure 2: SCADS in simulations](figure2.html)
+* [Figure 3: Benchmarking with the monocyte count trait](figure3.html)
+* [Figure 4: Eight autoimmune traits](figure4.html)
+* [Figure 5: IBD relevance in CD8+ central memory T cells](figure5.html)
+* [Figure 6: IBD relevance in colon epithelial cells](figure6.html)
 
-## Analysis Results
+## Simulation code
 
-Below are the individual analyses corresponding to the main figures in the paper:
+The `code/` folder also contains the pipeline for simulating data to test SCADS, managed by a [Snakemake](https://snakemake.readthedocs.io/) workflow:
 
-* Figure 2: [Simulation and method setup](scads_p3_setup2_final.html)
-* Figure 3: [Additional benchmarking](scads_p2a2_add.html)
-* Figure 4: [Hematopoietic traits analysis](Hema_traits2.html), [related results](abstract_p1_r2b_new6.html)
-* Figure 5: [Application results (Part 1)](abstract_p1_r2b_new6.html)
-* Figure 6: [Application results (Part 2)](abstract_p3_r2_new4.html)
+1. **Simulate scATAC-seq data** (`simulate_scATAC.R`): a synthetic single-cell ATAC-seq count matrix from a topic model (fastTopics), with configurable numbers of cells, peaks and topics.
+2. **Simulate GWAS phenotype** (`simulate_phenotype.R`): a complex trait with specified heritability, causal proportions and genetic architecture, using genotype data.
+3. **Run GWAS**: genome-wide association analysis with PLINK2 to obtain summary statistics.
+4. **Preprocess summary statistics** (`postprocess_gwas.R`, `preprocess_sumstats.R`): clean and format the GWAS results for SCADS.
 
+An example configuration file (`example_config.yaml`) is provided to set up new simulations.

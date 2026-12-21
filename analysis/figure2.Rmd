@@ -1,0 +1,185 @@
+---
+title: "Figure 2: SCADS in simulations"
+output:
+  workflowr::wflow_html:
+    toc: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+Figure 2 compares the cell scores of SCADS and SCAVENGE with the true score of each cell in three simulation settings.
+The settings share one simulated scATAC-seq dataset (7,500 cells, five topics) and differ in the simulated GWAS. Each
+row is one setting and shows UMAPs of the cells coloured by the true score (a, d, g), the SCADS score (b, e, h) and the
+SCAVENGE trait relevance score (TRS; c, f, i). The inset of each score panel plots the truth against the score for the
+GWAS shown, with the Spearman r; next to it are the Spearman r and the AUC of the score in 20 further GWAS replicates of
+the setting (blue) and in the GWAS shown (orange). This page lists the inputs and the steps, with scripts in
+`code/figure2/`, and draws the panels from the processed results in `output/figure2/`.
+
+# Inputs
+
+**Reference scATAC-seq data.** The healthy hematopoiesis data of Granja et al. (2019), file
+`scATAC-Healthy-Hematopoiesis-191120.rds` from <https://github.com/GreenleafLab/MPAL-Single-Cell-2019> (hg19). The
+simulated peaks are drawn from its peaks.
+
+**Bulk ATAC-seq data.** Sorted monocytes, B cells, CD4^+^ T cells, CD8^+^ T cells and NK cells of donor 4983 of
+Corces et al. (2016), GEO [GSE74912](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74912). Their read
+counts decide which peaks are open in each of the five simulated topics.
+
+**Genotypes.** UK Biobank genotypes of 45,000 individuals (<https://www.ukbiobank.ac.uk>, access by application), used
+to simulate the phenotypes and run the GWAS; UK Biobank LD matrices are the LD reference of the fine-mapping for
+SCAVENGE.
+
+**S-LDSC reference files.** 1000 Genomes Phase 3 European genotypes, allele frequencies, the baseline-LD v2.2 model and
+HapMap3 regression weights (hg19), from <https://zenodo.org/records/10515792>.
+
+**Software.** scads 0.9.1 (<https://github.com/szhaolab/scads>), polyfun and LDSC
+(<https://github.com/omerwe/polyfun>), PLINK 2, susieR (<https://github.com/stephenslab/susieR>) and SCAVENGE
+(<https://github.com/sankaranlab/SCAVENGE>).
+
+# Running SCADS
+
+Scripts are in `code/figure2/`; its `README.md` gives the order of the steps. They ran on a Slurm cluster and keep the
+cluster paths.
+
+**1. Simulated data.** `code/Snakefile` simulates the scATAC-seq data and one GWAS per setting (configurations
+`code/figure2/config_setting1.yaml` to `config_setting3.yaml`). The scATAC-seq simulation takes 260,000 peak positions
+from the reference peaks; each peak is open in the topics where a randomly drawn bulk ATAC-seq peak has counts above a
+threshold, and open peaks are 7.25 times more accessible than closed ones. Each cell has Dirichlet(0.2) topic
+proportions, and its counts (20,000 reads on average) are drawn from the topic model. The simulation uses a fixed
+seed, so the three settings share one dataset.
+The phenotype of the 45,000 individuals has heritability 0.5: each SNP is causal with probability pi_b, or pi_k if it
+lies in a peak of a causal topic. The GWAS is run with PLINK 2. Setting 3 has two causal topics; `code/figure2/README.md`
+gives its phenotype step.
+
+```{bash step1, eval=FALSE}
+snakemake -s code/Snakefile --configfile code/figure2/config_setting1.yaml -j 24
+```
+
+```{r settings}
+st <- read.delim("output/figure2/fig2_settings.tsv", stringsAsFactors = FALSE)
+knitr::kable(st, col.names = c("Setting", "Panels", "Causal topics", "pi_b", "pi_k", "Fold (pi_k / pi_b)", "h2",
+                               "Causal variants (GWAS shown)", "Phenotype seed"),
+             format.args = list(big.mark = ","), row.names = FALSE)
+```
+
+**2. Topic model and S-LDSC of each topic.** For each setting, `scads()` is run on the simulated counts (lifted to hg19)
+and the GWAS. It fits the topic model (fastTopics, 5 topics), defines one open-region set per topic by differential
+accessibility against a GC-content background, computes the LD scores of each topic annotation and runs S-LDSC with the
+baseline-LD v2.2 model.
+
+```{r step2, eval=FALSE}
+library(scads)
+res <- scads(count_matrix, nTopics = 5, n_s = 1000, baseline_method = "gc",
+             sumstats_dir = run_dir, gwas_trait = "SIM_causal_k3",   # "SIM_causal_k1k3" in Setting 3
+             gwas_nsamps = 45000, outdir = run_dir,
+             polyfun_code_dir = polyfun, ldsc_code_dir = ldsc, onekg_path = onekg_prefix,
+             baseline_dir = baselineLD_prefix, frqfile_pref = frq_prefix, hm3_snps = hm3_list,
+             weights_pref = weights_prefix)
+```
+
+**3. GWAS replicates.** Each setting has 20 further GWAS: a new phenotype seed on the same scATAC-seq data, the GWAS
+and S-LDSC of each topic with the topic annotations of step 2 (the topic model is not refitted;
+`01_gwas_replicate.sh`). `01_submit_replicates.sh` submits these and steps 4-7 for all runs.
+
+```{bash step3, eval=FALSE}
+bash code/figure2/01_gwas_replicate.sh sim  fig2a_c 1003         # phenotype, seed 1003 of Setting 1
+bash code/figure2/01_gwas_replicate.sh gwas fig2a_c 1003 <chr>   # PLINK 2, chromosomes 1-22
+bash code/figure2/01_gwas_replicate.sh post fig2a_c 1003         # summary statistics, S-LDSC of each topic
+```
+
+**4. True cell scores.** The truth is computed from the simulated quantities in the same form as the SCADS score,
+$t_i = \sum_k L_{ik} a_k e_k / \sum_k L_{ik} a_k$: $L_{ik}$ is the simulated proportion of topic $k$ in cell $i$,
+$a_k$ the expected number of SNPs in the open chromatin of topic $k$ and $e_k$ the realised per-SNP heritability
+enrichment of the simulated causal effects in that open chromatin. The same script reads the S-LDSC topic enrichments
+and rebuilds their covariance from the block jackknife (`02_generator_truth.R`).
+
+```{bash step4, eval=FALSE}
+Rscript code/figure2/02_generator_truth.R fig2a_c original   # or a replicate seed
+```
+
+**5. SCADS cell scores.** With scads 0.9.1, the score of cell $i$ is $\sum_k W_{ik} e_k$, with $W$ the topic loadings
+weighted by the number of peaks of each topic and normalised by cell, and $e_k$ the topic enrichments; cells are tested
+one-sided and called at FDR < 0.05. By default the enrichments are those of S-LDSC. If the S-LDSC estimates rank the
+top 10% of cells unreliably (rank FDR > 0.1), SCADS uses the enrichments estimated from fine-mapped variants instead,
+when their rank FDR is lower (`select_enrichment()`; fine-mapping from step 6) (`03_scads_scores.R`).
+
+```{r step5, eval=FALSE}
+fm  <- finemap_enrichment(finemapped_variants,                    # SuSiE PIPs (step 6)
+                          read_topic_beds(run_dir, nTopics = 5),
+                          read_finemap_reference(ldscore_dir = ldscore_dir))
+sel <- select_enrichment(list(enrichment = E, Sigma = Sigma, small = small),   # S-LDSC (step 4)
+                         list(enrichment = fm$enrichment, Sigma = fm$Sigma),
+                         W = W, small = small, gate = 0.1, n_draws = 5000, seed = 1)
+score <- sel$cells$cs; fdr <- sel$cells$fdr_cell
+```
+
+**6. SCAVENGE.** For each GWAS, the loci with a variant at p ≤ 10^-6^ are fine-mapped with SuSiE (L = 1) and UK Biobank
+LD, and SCAVENGE scores the cells from the variants with PIP > 0.001 (`04_scavenge_one.sh` and `scavenge/`).
+
+```{bash step6, eval=FALSE}
+bash code/figure2/04_scavenge_one.sh fig2a_c_1003 <gwas_dir> <SE_7KCx260KP_5T.rds> <out_dir> \
+  code/figure2/scavenge <ld_block_dir> <scratch_dir> 1
+```
+
+**7. Processed results.** `06_collect.R` writes the files in `output/figure2/`: per cell, the UMAP coordinates, truth,
+SCADS score and FDR, and SCAVENGE TRS of the GWAS shown (`fig2_cells.rds`); per GWAS, the Spearman r and the AUC of
+both scores against the truth (`fig2_runs.tsv`); and the settings (`fig2_settings.tsv`). The AUC treats the score as a
+classifier of the 5% of cells with the highest true score. The UMAP of the simulated cells was computed once with
+Seurat and Signac (13,000 most variable peaks, TF-IDF, LSI, UMAP on 30 LSI dimensions; `05_umap.R`). Rerunning
+`05_umap.R` with our current software gives the same groups of cells in a different arrangement; the panels use the
+original coordinates, stored in `fig2_cells.rds`.
+
+```{r runs}
+runs <- read.delim("output/figure2/fig2_runs.tsv", colClasses = c(run = "character"))
+sm <- do.call(rbind, lapply(split(runs, runs$setting), function(x) {
+  r <- x[!x$shown, ]; o <- x[x$shown, ]
+  data.frame(setting = x$setting[1],
+             scads = sprintf("%.2f (%.2f)", o$scads_r, median(r$scads_r)),
+             scavenge = sprintf("%.2f (%.2f)", o$scavenge_r, median(r$scavenge_r)),
+             scads_auc = sprintf("%.3f (%.3f)", o$scads_auc, median(r$scads_auc)),
+             scavenge_auc = sprintf("%.2f (%.2f)", o$scavenge_auc, median(r$scavenge_auc)),
+             fine_mapped = sum(r$scads_version == "fine-mapped"))
+}))
+knitr::kable(sm, row.names = FALSE,
+             col.names = c("Setting", "SCADS r", "SCAVENGE r", "SCADS AUC", "SCAVENGE AUC",
+                           "Replicates with fine-mapped enrichments"))
+```
+
+Values for the GWAS shown, with the median over the 20 replicates in brackets. In the three GWAS shown, SCADS uses the
+`r paste(unique(runs$scads_version[runs$shown]), collapse = " or ")` enrichments and calls
+`r paste(format(unique(runs$scads_n_sig[runs$shown]), big.mark = ","), collapse = " or ")` of the 7,500 cells
+significant.
+
+# Panels
+
+```{r data}
+source("code/figure2/fig2_panels.R")   # plotting functions
+cells <- readRDS("output/figure2/fig2_cells.rds")
+runs  <- read.delim("output/figure2/fig2_runs.tsv", colClasses = c(run = "character"))
+```
+
+Colours run from white to purple over the range of each panel; for the truth and the SCADS score, a range narrower
+than 5 is widened to 5 around its middle, so that similar values look similar. Cells with SCADS FDR ≥ 0.05 would be
+grey (NS). In the strips, each column has its own 0-1 axis.
+
+## Setting 1 (a-c)
+
+```{r panel-a-c, fig.width=10.6, fig.height=2.3, dpi=150}
+setting_row(cells, runs, 1, c("a.", "b.", "c."))
+```
+
+## Setting 2 (d-f)
+
+```{r panel-d-f, fig.width=10.6, fig.height=2.3, dpi=150}
+setting_row(cells, runs, 2, c("d.", "e.", "f."))
+```
+
+## Setting 3 (g-i)
+
+```{r panel-g-i, fig.width=10.6, fig.height=2.3, dpi=150}
+setting_row(cells, runs, 3, c("g.", "h.", "i."))
+```

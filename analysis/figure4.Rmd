@@ -1,0 +1,143 @@
+---
+title: "Figure 4: Eight autoimmune traits"
+output:
+  workflowr::wflow_html:
+    toc: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+SCADS was applied to the hematopoiesis scATAC-seq data for eight autoimmune traits. Figure 4 shows (a) the mean
+SCADS score of each cell type and trait, with a dendrogram of the traits, (b) the range of the scores within each cell
+type, with stars where the heterogeneity test is significant (FDR < 0.05), and (c) the scores of all cells. This page
+lists the inputs and the SCADS steps, with scripts in `code/figure4/`, and draws the three panels from the processed
+results in `output/figure4/`.
+
+# Inputs
+
+**scATAC-seq.** The healthy hematopoiesis data of Granja et al. (2019), file `scATAC-Healthy-Hematopoiesis-191120.rds`
+from <https://github.com/GreenleafLab/MPAL-Single-Cell-2019>: 33,819 cells with 23 cell-type labels
+(`BioClassification`) and 452,004 peaks with at least one read (hg19). `code/figure4/00_cell_labels.R` takes the cell
+labels from this file.
+
+**GWAS summary statistics.** One European-ancestry GWAS per trait (`code/figure4/traits.tsv`):
+
+```{r gwas, echo=FALSE}
+tr <- read.delim("output/figure4/fig4_traits.tsv", stringsAsFactors = FALSE)
+knitr::kable(data.frame(Trait = tr$trait, Name = tr$name, Study = tr$study,
+                        Source = sprintf("<%s>", tr$source)),
+             row.names = FALSE)
+```
+
+# Running SCADS
+
+Scripts are in `code/figure4/` (see its `README.md` for the order and the inputs); all use the scads package
+(<https://github.com/szhaolab/scads>, release 0.9.1).
+
+**1. Topic model, shared by all eight traits.** `scads()` is run once, on the count matrix with the IBD GWAS. It fits
+the topic model (fastTopics, 25 topics), defines one open-region set per topic by differential accessibility against a
+GC-content background, computes the LD scores of each topic annotation and runs S-LDSC for IBD. This is the run of the
+IBD analysis in Figure 5 (`01_run_scads_ibd.R`).
+
+```{r step1, eval=FALSE}
+res <- scads(count_matrix, nTopics = 25, n_s = 1000, baseline_method = "gc",
+             sumstats_dir = sumstats_dir, gwas_trait = "IBD", gwas_nsamps = 764667, outdir = ibd_run,
+             polyfun_code_dir = polyfun, ldsc_code_dir = ldsc, onekg_path = onekg_prefix,
+             baseline_dir = baselineLD_prefix, frqfile_pref = frq_prefix, hm3_snps = hm3_list,
+             weights_pref = weights_prefix)
+```
+
+**2. S-LDSC per topic and trait.** The topic annotations and their LD scores do not depend on the trait, so for the
+other seven traits only the S-LDSC regression is run, for each of the 25 topics, with the baseline-LD v2.2 model and
+the settings of `scads()` (`02_sldsc_task.sh`, submitted as an array by `02_sldsc_array.sbatch`).
+
+```{bash step2, eval=FALSE}
+python3 polyfun/ldsc.py --h2 <trait>_munged_sumstats.parquet \
+  --ref-ld-chr k<k>_output/annotations/<trait>/<trait>.,1000G_Phase3_baselineLD_v2.2_ldscores/baselineLD. \
+  --frqfile-chr 1000G_Phase3_frq/1000G.EUR.QC. \
+  --w-ld-chr 1000G_Phase3_weights_hm3_no_MHC/weights.hm3_noMHC. \
+  --overlap-annot --print-coefficients --print-delete-vals --out k<k>_output/results/<trait>
+```
+
+**3. Cell scores and tests.** For each trait, `03_score_cells.R` rebuilds the covariance of the 25 topic enrichments
+from the S-LDSC block jackknife, computes the cell scores with the one-sided cell-level test, controls the FDR over all
+cells, tests each cell type for heterogeneity and computes the rank FDR of the significant cells.
+
+```{r step3, eval=FALSE}
+jk <- ldsc_jackknife_cov(ldsc_res_dir = run_dir, trait = trait, nTopics = 25,
+                         baseline_prefix = baselineLD_prefix, frq_prefix = frq_prefix)
+cs_res <- get_cs(topic_res = topic_res, ldsc_res_dir = run_dir, trait = trait, nTopics = 25,
+                 Sigma = jk$Sigma, alternative = "greater",
+                 baseline_prefix = baselineLD_prefix, frq_prefix = frq_prefix, fdr_draws = 0)
+fdr <- p.adjust(cs_res$p_cell, method = "BH")
+het <- cell_type_heterogeneity(topic_res = topic_res, enrichment = as.numeric(jk$enrichment),
+                               Sigma = jk$Sigma, groups = cell_type)        # cell types with >= 20 cells
+small <- cs_res$topic_qc$small & cs_res$topic_qc$floored
+rf <- rank_fdr(cs_res$cs_dat$W, cs_res$ldsc_res_table$Enrichment, jk$Sigma, small = small,
+               n_draws = 5000, seed = 1)
+```
+
+**4. Processed results.** `04_export_figure4.R` collects the eight traits into the files in `output/figure4/`: the
+score and FDR of every cell (`fig4_cells.rds`), the heterogeneity tests (`fig4_heterogeneity.tsv`), the S-LDSC
+enrichment of each topic (`fig4_topic_enrichment.tsv`) and a summary per trait (`fig4_traits.tsv`):
+
+```{r traits, echo=FALSE}
+knitr::kable(tr[, c("trait", "n_cells", "n_sig", "n_types_tested", "n_types_heterogeneous", "rank_fdr_top10")],
+             col.names = c("Trait", "Cells", "Significant cells (FDR < 0.05)", "Cell types tested",
+                           "Heterogeneous cell types (FDR < 0.05)", "Rank FDR, top 10%"),
+             format.args = list(big.mark = ","), row.names = FALSE)
+```
+
+The rank FDR at the top 10% of significant cells is below 0.1 for every trait, so SCADS keeps the S-LDSC enrichments
+(it switches to enrichments from fine-mapped variants only when this rank FDR is above 0.1).
+
+# Panels
+
+```{r data}
+source("code/figure4/fig4_panels.R")
+cells <- readRDS("output/figure4/fig4_cells.rds")
+het   <- read.delim("output/figure4/fig4_heterogeneity.tsv", stringsAsFactors = FALSE)
+s     <- fig4_summary(cells, het)    # per cell type and trait, over the significant cells
+
+# trait dendrogram of panel a (branches flipped to stay close to `ref`); its leaf order is used for all panels
+ref    <- c("RA", "SLE", "HTD", "IBD", "PBC", "T1D", "eczema", "asthma")
+dend   <- fig4_dendrogram(fig4_matrix(s, "mean", ref), ref_order = ref)
+traits <- labels(dend)
+traits
+```
+
+## a. Mean SCADS score
+
+Mean of the scores of the significant cells (FDR < 0.05) of each cell type; grey where fewer than 20 cells are
+significant
+(`r g <- s[is.na(s$mean), ]; paste(sprintf("%s for %s, %d of %s cells", g$cell_type, g$trait, g$n_sig, format(g$n_cells, big.mark = ",")), collapse = "; ")`).
+Traits are clustered by these means.
+
+```{r panel-a, fig.width=3.6, fig.height=4.2, dpi=150}
+mean_m <- fig4_matrix(s, "mean", traits)
+fig4_heatmap(mean_m, "Mean", dend = dend)
+```
+
+## b. Range of SCADS scores
+
+Range (95th minus 5th percentile) of the scores of the significant cells, grey as in a. Stars mark the cell types
+with significant heterogeneity (FDR < 0.05).
+
+```{r panel-b, fig.width=3.6, fig.height=3.9, dpi=150}
+range_m <- fig4_matrix(s, "range", traits)
+het_m   <- fig4_matrix(s, "het_fdr", traits)
+fig4_heatmap(range_m, "Range", star = !is.na(het_m) & het_m < 0.05)
+```
+
+## c. SCADS scores of all cells
+
+One bar per cell, with the height of its score; cells with FDR ≥ 0.05 have height 0. Cells are ordered by cell type
+and, within a cell type, by their score for asthma.
+
+```{r panel-c, fig.width=7, fig.height=3.95, dpi=150}
+fig4_bars(cells, traits)
+```

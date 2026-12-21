@@ -1,0 +1,215 @@
+---
+title: "Figure 5: IBD relevance in CD8+ central memory T cells"
+output: workflowr::wflow_html
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, dpi = 150)
+```
+
+Figure 5 follows the SCADS score for inflammatory bowel disease (IBD) into the CD8+ central memory (CM) T cells of
+the healthy hematopoiesis scATAC-seq data. Panel **a** shows the score on the UMAP of all cells, with the CD8+ CM
+cells enlarged; panel **b** orders the CD8+ CM cells by score and shows the loadings of the topics that follow it.
+Fine-mapped IBD variants whose accessibility changes steadily across five score bins of these cells are linked to
+their target genes, which are tested for enrichment in TF regulons (panel **c**). Panel **d** shows one such variant,
+rs7933433 near *ETS1*: its fine-mapping and its accessibility in four score bins.
+
+```{r packages}
+library(data.table); library(ggplot2); library(patchwork); library(knitr)
+source("code/figure5/fig5_plots.R")      # plot definitions of all panels
+d5 <- "output/figure5"                   # processed results read by this page
+```
+
+<details><summary>Plot definitions (<code>code/figure5/fig5_plots.R</code>)</summary>
+
+```{r plot-defs, eval = FALSE, code = readLines("code/figure5/fig5_plots.R")}
+```
+
+</details>
+
+## Inputs
+
+* **scATAC-seq:** healthy human hematopoiesis (Granja et al. 2019, GEO GSE139369): counts of 452,004 peaks in
+  33,819 cells of bone marrow, CD34+ and peripheral blood samples, with the authors' UMAP coordinates and cell-type
+  labels (CD8+ CM T cells: `24_CD8.CM`), and the per-sample fragment files for panel d. All coordinates are hg19.
+* **IBD GWAS:** de Lange et al. 2017 (GWAS Catalog GCST004131; 25,042 cases and 34,915 controls of European
+  ancestry), summary statistics from IEU OpenGWAS (`ebi-a-GCST004131`).
+* **LD references:** 1000 Genomes Phase 3 Europeans with the baseline-LD v2.2 model for S-LDSC; UK Biobank LD
+  matrices (b37, distributed with PolyFun) with the baseline-MAF-LD model for fine-mapping.
+* **TF regulons:** DoRothEA TF-target pairs of confidence levels A to C, from OmniPath (429 TFs, 32,286 pairs;
+  `output/figure5/dorothea_ABC.tsv`).
+* **Variant-to-gene links** for the fine-mapped variants (`output/figure5/fig5c_v2g_links.tsv`): ENCODE-rE2G
+  enhancer-gene predictions in 11 CD8+ T-cell biosamples (score ≥ 0.6), cS2G (score ≥ 0.5), CD8+ T-cell eQTLs
+  (TenK10K, OneK1K, DICE, sc-eQTLGen and the eQTL Catalogue) and the nearest genes.
+
+## Running SCADS and the variant analyses
+
+These steps ran on a computing cluster. The scripts are in `code/figure5/`, whose `README.md` lists the order, the
+commands and the packages; each step writes the small tables in `output/figure5/` that the panels below are drawn
+from. The code in this section is shown, not run.
+
+**1. SCADS.** `01_scads_workflow/` is a Snakemake workflow that runs `scads::scads()` on the hematopoiesis counts
+and the IBD summary statistics: a topic model with K = 25 topics (fastTopics), the peaks specific to each topic, and
+S-LDSC on each topic's peaks with the baseline-LD v2.2 model.
+
+```{bash scads-run, eval = FALSE}
+snakemake -s code/figure5/01_scads_workflow/Snakefile --configfile code/figure5/01_scads_workflow/config_IBD_hema.yaml -j 1
+```
+
+**2. Cell scores** (`02_cell_scores.R`). Each cell's score combines its topic loadings with the raw S-LDSC
+enrichments of the 25 topics; the test of the score is one-sided and uses the block-jackknife covariance of the
+enrichment estimates. Cells with Benjamini-Hochberg (BH) FDR < 0.05 are significant.
+
+```{r cell-scores, eval = FALSE}
+jk <- ldsc_jackknife_cov(ldsc_res_dir = RUN, trait = "IBD", nTopics = 25, baseline_prefix = BASELINE_PREFIX,
+                         frq_prefix = FRQ_PREFIX)
+cs_res <- get_cs(topic_res = out1, ldsc_res_dir = RUN, trait = "IBD", nTopics = 25, Sigma = jk$Sigma,
+                 alternative = "greater", baseline_prefix = BASELINE_PREFIX, frq_prefix = FRQ_PREFIX, fdr_draws = 0)
+fdr <- p.adjust(cs_res$p_cell, "BH")
+```
+
+**3. Fine-mapping** (`03_finemapping/`, Snakemake). PolyFun estimates per-SNP priors from the baseline-MAF-LD
+annotations and the peaks of the 19 topics whose S-LDSC enrichment for IBD has p < 0.05; SuSiE (L = 5) then
+fine-maps the 134 regions with a genome-wide significant SNP (p < 5 × 10^-8^; European LD blocks,
+`output/figure5/IBD_finemapping_loci.txt`) with UK Biobank LD and N = 59,957. A SNP in more than one region keeps
+its largest posterior inclusion probability (PIP).
+
+```{bash finemapping, eval = FALSE}
+snakemake -s code/figure5/03_finemapping/polyfun_susie_pipeline.smk \
+  --configfile code/figure5/03_finemapping/config_IBD_hema_ukbLD.yaml --jobs 80 --latency-wait 60
+```
+
+**4. Accessibility across score bins** (`04_variant_bins.R`). The 1,685 CD8+ CM cells in the window of panel a's
+inset are split by SCADS score into five equal-sized bins. Every fine-mapped variant with PIP > 0.3 that lies in a
+peak with at least 10 reads in these cells is tested: in each bin, CPM is the number of reads of the variant's peak
+per million reads in peaks of the bin, and r is the Pearson correlation of the five CPMs with the bin order 1 to 5.
+Variants with CPM ≥ 5 in at least two bins and |r| > 0.8 are kept.
+
+```{r variant-bins, eval = FALSE}
+bins <- ntile(score, 5)                                     # five equal-sized score bins
+binlib <- tapply(lib, bins, sum)                            # lib: reads in peaks of each cell
+cpm <- as.numeric(tapply(y, bins, sum) / binlib * 1e6)      # y: reads of the variant's peak in each cell
+r <- cor(1:5, cpm)
+selected <- sum(cpm >= 5) >= 2 & abs(r) > 0.8
+```
+
+**5. Target genes and regulon enrichment** (`05_target_genes_regulons.R`). Each selected variant takes the
+protein-coding genes linked to it by CD8+ T-cell ENCODE-rE2G, cS2G or CD8+ T-cell eQTLs (a variant without such a
+link would take its nearest protein-coding gene). The target genes are tested for enrichment in each DoRothEA
+regulon with a hypergeometric test against all genes of the collection (`clusterProfiler::enricher`), for regulons
+of 5 to 3,000 genes, with BH FDR over all of these regulons.
+
+```{r regulons, eval = FALSE}
+e <- enricher(G, TERM2GENE = dorothea, minGSSize = 5, maxGSSize = 3000, pvalueCutoff = 1, qvalueCutoff = 1)
+x <- as.data.table(e@result)
+x[, FDR := p.adjust(pvalue, "BH", n = n_eligible)]          # n_eligible: regulons of 5-3,000 genes
+```
+
+**6. Panel d.** `06_rs7933433_insertions.R` reads the Tn5 insertion sites (both ends of each fragment) within 5 kb
+of rs7933433 for the 1,685 cells from the fragment files; `07_pip_track.R` draws the PIP track with locuszoomr (code
+under panel d).
+
+## Panels
+
+```{r load}
+ab <- readRDS(file.path(d5, "fig5ab_cells.rds"))                  # 02_cell_scores.R
+cells <- ab$cells; L <- ab$L_cd8cm
+vb <- fread(file.path(d5, "fig5c_variant_bins.tsv"))              # 04_variant_bins.R
+tg <- fread(file.path(d5, "fig5c_target_genes.tsv"))              # 05_target_genes_regulons.R
+en <- fread(file.path(d5, "fig5c_dorothea_enrichment.tsv"))       # 05_target_genes_regulons.R
+cd8 <- fread(file.path(d5, "fig5d_cd8cm_cells.tsv"))              # 04_variant_bins.R
+ins <- fread(file.path(d5, "fig5d_rs7933433_insertions.tsv"))     # 06_rs7933433_insertions.R
+pk <- as.integer(strsplit(vb[SNP == "rs7933433"]$peak, "_")[[1]][2:3])   # the peak containing rs7933433
+n_dor <- as.integer(tstrsplit(en$GeneRatio[1], "/")[[2]])          # target genes in DoRothEA
+```
+
+### a
+
+`r format(sum(cells$fdr < 0.05), big.mark = ",")` of the `r format(nrow(cells), big.mark = ",")` cells are
+significant (FDR < 0.05) and coloured by score; the others are grey (NS). The pink box marks the window (UMAP1 7 to
+15, UMAP2 −2 to 4) whose `r format(sum(in_win(cells)), big.mark = ",")` CD8+ CM cells are enlarged in the inset,
+coloured over their own score range.
+
+```{r fig5a, fig.width = 7, fig.height = 5.2}
+pm <- fig5a_main(cells, size = 0.12, stroke = 0.35) +
+  guides(colour = guide_colourbar(order = 1, barheight = unit(1.3, "in"), barwidth = unit(0.15, "in"))) +
+  theme(legend.justification = c(0, 0.1))
+pi <- fig5a_inset(cells, size = 0.5, stroke = 0.25, base = 9) +
+  guides(colour = guide_colourbar(barheight = unit(0.75, "in"), barwidth = unit(0.12, "in"))) +
+  theme(plot.background = element_rect(colour = PINK, linewidth = 1.2, fill = "white"), plot.margin = margin(3, 3, 3, 3))
+pm + inset_element(pi, left = 0.47, bottom = 0.64, right = 1, top = 1, align_to = "full")
+```
+
+### b
+
+All `r format(nrow(L), big.mark = ",")` cells labelled CD8+ CM (`24_CD8.CM`; the inset of panel a shows those in the
+window), ordered by score. Below the score are the loadings of the topics whose correlation with the score across
+these cells has |r| ≥ 0.22:
+
+```{r fig5b-topics}
+kable(head(topic_cor(cells, L), 5)[, .(Topic = sub("^k", "", topic), `Pearson r with the score` = round(r, 2))],
+      caption = "The five topics most correlated with the score across the CD8+ CM cells.")
+```
+
+```{r fig5b, fig.width = 6, fig.height = 4}
+fig5b(cells, L)
+```
+
+### c
+
+Of the `r nrow(vb)` fine-mapped variants (PIP > 0.3) in a peak with at least 10 reads, `r sum(vb$cpm_filter)` pass
+the CPM filter and `r sum(vb$selected)` have |r| > 0.8 (`r sum(vb$selected & vb$r > 0)` rising and
+`r sum(vb$selected & vb$r < 0)` falling with the score). Their target genes:
+
+```{r fig5c-genes}
+kable(tg[, .(Variant = SNP, Chr = CHR, `Position (hg19)` = format(BP, big.mark = ","), PIP = round(PIP, 2),
+             r = round(r, 2), `Target genes (sources)` = sources)],
+      caption = sprintf("The %d selected variants and their %d target genes.", nrow(tg),
+                        uniqueN(unlist(strsplit(tg$genes, ";")))))
+```
+
+`r n_dor` of the target genes are in DoRothEA. Regulons with FDR < 0.1 are shown;
+x is the fold enrichment (k / n) / (K / N), with k of the n target genes in DoRothEA in the regulon and K of all N
+DoRothEA genes; ETS-family regulons are in red.
+
+```{r fig5c, fig.width = 6, fig.height = 6.2}
+fig5c(en)
+```
+
+```{r fig5c-table}
+ratio <- function(x) { p <- tstrsplit(x, "/"); as.numeric(p[[1]]) / as.numeric(p[[2]]) }
+kable(en[FDR < 0.1][, .(Regulon = term, k, `k / n` = GeneRatio, `K / N` = BgRatio,
+                        `Fold enrichment` = round(ratio(GeneRatio) / ratio(BgRatio), 1),
+                        p = formatC(pvalue, format = "g", digits = 2), FDR = formatC(FDR, format = "g", digits = 2),
+                        `Target genes` = gsub("/", ", ", genes))],
+      caption = "Regulons with FDR < 0.1.")
+```
+
+### d
+
+**Upper part.** PIPs of the fine-mapped variants at chr11:128.19-128.38 Mb, with rs7933433 (PIP
+`r round(vb[SNP == "rs7933433"]$PIP, 2)`) as the red diamond and the *ETS1* gene model below. Drawn on the cluster
+by `07_pip_track.R` (locuszoomr), shown here from its PNG:
+
+```{r fig5d-pip-code, eval = FALSE}
+fm <- fread(FM)[, .(rsid = snp, chrom = chr, pos, other_allele = a1, effect_allele = a2, PIP = as.numeric(susie_pip))]
+fm <- fm[order(-PIP)][!duplicated(rsid)][, p := 10^(-PIP)]      # locus_plot() plots -log10 p, here the PIP
+loc <- locus(data = as.data.frame(fm), index_snp = "rs7933433", flank = 3e6, ens_db = "EnsDb.Hsapiens.v75")
+loc$xrange <- c(128190000, 128380000)
+locus_plot(loc, filter_gene_name = "ETS1", heights = c(3, 1.7), text_pos = "left", ylab = "PIP", ylim = c(0, 0.4),
+           yaxp = c(0, 0.4, 2), labels = "index", label_x = 3, label_y = 0, cex.axis = 1, cex.lab = 1.1, cex.text = 0.9)
+```
+
+```{r fig5d-pip, fig.width = 6, fig.height = 3, dpi = 300, out.width = "75%"}
+grid::grid.raster(png::readPNG(file.path(d5, "fig5d_pip_track.png")))
+```
+
+**Lower part.** Accessibility at rs7933433 in the 1,685 CD8+ CM cells, split by score into four equal-sized bins
+(score range in brackets). Each track counts the Tn5 insertions within 75 bp of each position, per 100 bp and per
+million reads in peaks of the bin, on a common scale; the dotted red line marks rs7933433. ATAC (CPM): insertions in
+the peak containing rs7933433 (chr11:`r paste(format(pk, big.mark = ","), collapse = "-")`) per
+million reads in peaks of the bin. Across the five bins of step 4 this peak has r = `r round(vb[SNP == "rs7933433"]$r, 2)`.
+
+```{r fig5d-tracks, fig.width = 3.5, fig.height = 1.83, dpi = 300, out.width = "60%"}
+fig5d_tracks(cd8, ins, pk)
+```

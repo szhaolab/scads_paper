@@ -1,0 +1,40 @@
+# Setting 3 (Figure 2g-i): two causal topics (k1 and k3). code/Snakefile simulates one causal topic; see README.md for the
+# phenotype step of this setting (the other steps are those of the Snakefile with this configuration).
+# Edit the paths first. The scATAC-seq simulation is the same in all three settings (simulate_scATAC.R uses a fixed seed).
+
+# --- Input data ---
+ref_dir: "/path/to/scATAC-Healthy-Hematopoiesis-191120.rds"   # reference scATAC-seq data (hg19)
+bulk_dir: "/path/to/GSE74912_ATACseq_counts.rds"              # bulk ATAC-seq counts (peaks x samples)
+geno_root_dir: "/path/to/UKBiobank/genotype/"
+geno_list_file: "/path/to/ukb-s80.45_pgenfs.txt"              # one .pgen path per line (45,000 individuals)
+plink2_path: "plink2"
+
+# --- Output ---
+out_dir: "/path/to/setting3/"
+R_code: "/path/to/scads_paper/code/"
+
+# --- Liftover chain files ---
+liftover_chain_hg19_to_hg38: "/path/to/hg19ToHg38.over.chain"
+liftover_chain_hg38_to_hg19: "/path/to/hg38ToHg19.over.chain.gz"
+
+# --- scATAC-seq simulation ---
+num_cells: 7500
+num_peaks: 260000
+num_topics_sim: 5
+num_threads: 6
+use_bulk: TRUE
+bulk_col_to_use: "10,12,13,14,15"
+alpha: "0.2"
+open_threshold: "2,5,5,5,5"
+
+# --- GWAS simulation ---
+trait: "SIM"
+causal_topics: ["k1", "k3"]
+data_tag: "ukb-s80.45/"
+sim_tag: "2annot_qx/"
+h2: 0.5
+sig2_e: 1
+seed: 48
+pi_k: [2.5e-4, 2.5e-3, 2.5e-3]   # pi_b, pi_k of k1 and of k3: 10-fold each
+GWAS_n_samp: "45000"
+sumstats_columns: "chrom,pos,b,SE,alt,ref,id,p"

@@ -1,0 +1,9 @@
+label	trait	name	study	source
+SLE	SLE	Systemic lupus erythematosus	Khunsriraksakul et al. 2023	https://www.nature.com/articles/s41467-023-36306-5
+HTD	HypoThy	Hypothyroidism	Figuerêdo et al. 2024	https://www.ebi.ac.uk/gwas/studies/GCST90319320
+IBD	IBD	Inflammatory bowel disease	de Lange et al. 2017	https://www.ebi.ac.uk/gwas/studies/GCST004131
+RA	RA_Ishigaki	Rheumatoid arthritis	Ishigaki et al. 2022 (European)	https://www.ebi.ac.uk/gwas/studies/GCST90132223
+PBC	PBC	Primary biliary cholangitis	Cordell et al. 2021	https://www.ebi.ac.uk/gwas/studies/GCST90061440
+T1D	T1D	Type 1 diabetes	Chiou et al. 2021	https://www.ebi.ac.uk/gwas/studies/GCST90014023
+eczema	Eczema	Atopic dermatitis (eczema)	Oliva et al. 2025	https://www.nature.com/articles/s41467-025-58310-7
+asthma	Asthma	Asthma	Han et al. 2020	https://www.ebi.ac.uk/gwas/studies/GCST010042
